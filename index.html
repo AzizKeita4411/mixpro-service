@@ -140,6 +140,21 @@ nav.main a.on{color:var(--fg); background:color-mix(in srgb,var(--blue) 20%,tran
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-family:var(--mono);font-size:.66rem;padding:4px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
 .more{font-family:var(--mono);font-size:.72rem;color:var(--orange);letter-spacing:.08em}
+.media{margin:-24px -24px 16px;height:168px;overflow:hidden;position:relative;background:#0a1224}
+.media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.card:hover .media img{transform:scale(1.05)}
+.media .media-ico{position:absolute;left:14px;bottom:14px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(8,16,36,.78);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)}
+.media .media-ico svg{width:18px;height:18px;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.thumb{height:168px;border-radius:15px;margin:-4px 0 15px;position:relative;overflow:hidden;display:grid;place-items:center;font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:rgba(255,255,255,.85)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.card:hover .thumb img{transform:scale(1.05)}
+.about-visual{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);min-height:280px}
+.about-visual img{width:100%;height:100%;min-height:280px;object-fit:cover;display:block}
+.form-status{font-family:var(--mono);font-size:.8rem;margin-top:12px}
+.form-status.ok{color:#4ADE80}
+.form-status.err{color:#F87171}
+.form-status.wait{color:var(--amber)}
+.btn[disabled]{opacity:.55;cursor:wait;transform:none!important}
 
 /* team */
 .person{text-align:left}
@@ -154,7 +169,6 @@ nav.main a.on{color:var(--fg); background:color-mix(in srgb,var(--blue) 20%,tran
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .filters button{padding:8px 15px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;transition:.18s}
 .filters button.on,.filters button:hover{color:var(--fg);border-color:var(--orange);background:color-mix(in srgb,var(--orange) 12%,transparent)}
-.thumb{height:150px;border-radius:15px;margin:-4px 0 15px;position:relative;overflow:hidden;display:grid;place-items:center;font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:rgba(255,255,255,.85)}
 
 /* pricing */
 .price-card{display:flex;flex-direction:column}
@@ -339,7 +353,7 @@ const ICONS = {
 };
 
 const SERVICES = [
-  {id:'maintenance',ico:'wrench',c:'#2563FF',
+  {id:'maintenance',ico:'wrench',c:'#2563FF',img:'assets/svc-maintenance.jpg',
    fr:{n:"Maintenance informatique",d:"Un parc qui tombe en panne coûte plus cher qu'un parc entretenu. Nous prenons en charge vos postes, serveurs et périphériques, en préventif comme en curatif.",
        b:["Diagnostic complet du parc sous 48 h","Intervention sur site à Mbour, Dakar et Thiès","Support à distance illimité selon contrat","Sauvegarde automatisée et plan de restauration","Rapport mensuel d'état du parc"],
        t:["Windows 10/11","Windows Server","Linux","TeamViewer","AnyDesk","Veeam","Acronis"],
@@ -351,7 +365,7 @@ const SERVICES = [
        p:["Audit and inventory","Maintenance plan and schedule","Scheduled preventive work","Corrective support under SLA","Reporting and recommendations"],
        f:[["How fast do you respond?","Within 4 working hours remotely, 24 hours on site in the Thiès region for active contracts."],["Do you service hardware you didn't sell?","Yes, any existing equipment regardless of origin."],["Are annual contracts available?","Yes, with volume pricing above 10 workstations."]]}},
 
-  {id:'apps',ico:'code',c:'#38BDF8',
+  {id:'apps',ico:'code',c:'#38BDF8',img:'assets/svc-apps.jpg',
    fr:{n:"Développement d'applications",d:"Des applications web, mobiles et métier construites sur vos processus réels, pas sur un modèle générique acheté sur étagère.",
        b:["Applications Android et iOS avec une base de code unique","ERP, CRM et outils métier sur mesure","Mode hors ligne et synchronisation","Tableaux de bord et exports","Maintenance évolutive après livraison"],
        t:["Flutter","React Native","Next.js","Node.js","PostgreSQL","Firebase","REST & GraphQL"],
@@ -363,7 +377,7 @@ const SERVICES = [
        p:["Scoping workshops and process mapping","Clickable mockups approved before coding","Two-week development sprints","Acceptance testing with your team","Go-live and training"],
        f:[["How long for a mobile app?","8 to 16 weeks depending on scope. A focused MVP can ship in 6 weeks."],["Do we own the code?","Yes. Full source code is transferred on delivery."],["Do you handle store publishing?","Yes, Play Store and App Store, developer accounts included."]]}},
 
-  {id:'web',ico:'globe',c:'#6D9BFF',
+  {id:'web',ico:'globe',c:'#6D9BFF',img:'assets/svc-web.jpg',
    fr:{n:"Création de sites web",d:"Site vitrine, boutique en ligne, plateforme scolaire ou marketplace : un site rapide, référencé et que vous pouvez mettre à jour vous-même.",
        b:["Chargement sous 2 secondes en 3G","Administration simple sans compétence technique","Paiement Wave, Orange Money et carte bancaire","Référencement Google configuré dès la mise en ligne","Hébergement et nom de domaine gérés"],
        t:["Next.js","WordPress","Tailwind CSS","Stripe","PayDunya","Vercel"],
@@ -375,7 +389,7 @@ const SERVICES = [
        p:["Content and sitemap workshop","Art direction and mockups","Build and integration","SEO and performance tuning","Launch and admin training"],
        f:[["Can I edit the site myself?","Yes. Every site ships with an admin panel and a one-hour training session."],["Is the domain included?","The first year of domain and hosting is included in all packs."],["Do you support mobile money?","Yes, Wave and Orange Money on request."]]}},
 
-  {id:'reseaux',ico:'net',c:'#22C55E',
+  {id:'reseaux',ico:'net',c:'#22C55E',img:'assets/svc-reseaux.jpg',
    fr:{n:"Réseaux et systèmes",d:"Câblage, WiFi, pare-feu, serveurs et vidéosurveillance : une infrastructure documentée que n'importe quel technicien peut reprendre.",
        b:["Câblage structuré et baie de brassage étiquetée","WiFi couvrant réellement tout le bâtiment","Pare-feu et segmentation du réseau","Serveurs, NAS et virtualisation","Caméras IP et accès à distance"],
        t:["MikroTik","Ubiquiti","pfSense","Cisco","Proxmox","Synology","Hikvision"],
@@ -387,7 +401,7 @@ const SERVICES = [
        p:["Site survey and coverage study","Network diagram and hardware quote","Installation and cabling","Configuration and load testing","Documentation handover"],
        f:[["Do you supply hardware?","Yes, or we install yours. Quotes always separate hardware from labour."],["Do you work outside Mbour?","Yes, nationwide. Travel costs are itemised in the quote."],["Do we get network documentation?","Always: diagram, IP plan and sealed credentials."]]}},
 
-  {id:'formation',ico:'cap',c:'#FFB020',
+  {id:'formation',ico:'cap',c:'#FFB020',img:'assets/svc-formation.jpg',
    fr:{n:"Formation informatique",d:"Des sessions courtes et pratiques, en présentiel à Mbour ou à distance, avec un projet concret livré à la fin.",
        b:["Groupes de 6 à 12 personnes maximum","70 % de pratique sur poste","Support de cours et exercices fournis","Attestation de fin de formation","Suivi post-formation pendant 30 jours"],
        t:["Bureautique","Python","Flutter","Linux","Cybersécurité","SQL","Git","Cloud","IA"],
@@ -399,7 +413,7 @@ const SERVICES = [
        p:["Skill assessment","Programme tailored to the role","Supervised practical sessions","Graded final project","Certificate and review"],
        f:[["Do you train on site?","Yes, we come to your offices with equipment if needed."],["Are courses certified?","We issue a Mix Pro Service certificate and prepare for vendor exams."],["What's the schedule?","5-day intensive or evening classes over 6 weeks."]]}},
 
-  {id:'cyber',ico:'shield',c:'#EF4444',
+  {id:'cyber',ico:'shield',c:'#EF4444',img:'assets/svc-cyber.jpg',
    fr:{n:"Cybersécurité",d:"Test d'intrusion, durcissement des postes et sensibilisation des équipes. La majorité des incidents commencent par un clic, pas par une faille.",
        b:["Audit de vulnérabilités et rapport priorisé","Sécurisation des accès et double authentification","Politique de mots de passe et de sauvegarde","Simulation de phishing sur vos équipes","Plan de réponse aux incidents"],
        t:["Nmap","Wazuh","Fortinet","Bitwarden","Microsoft 365 Defender"],
@@ -411,7 +425,7 @@ const SERVICES = [
        p:["Attack surface mapping","Technical testing and config review","Report ranked by severity","Guided remediation","90-day verification check"],
        f:[["Will an audit disrupt operations?","No. Intrusive tests are scheduled outside working hours."],["What's in the report?","An executive summary plus technical detail and a fix per vulnerability."],["Do you train staff?","Yes, a half-day awareness session is included in the full audit."]]}},
 
-  {id:'cloud',ico:'cloud',c:'#38BDF8',
+  {id:'cloud',ico:'cloud',c:'#38BDF8',img:'assets/svc-cloud.jpg',
    fr:{n:"Cloud et hébergement",d:"Migration de vos fichiers, messageries et applications vers le cloud, avec une facture maîtrisée et des sauvegardes vérifiées.",
        b:["Messagerie professionnelle à votre nom de domaine","Fichiers partagés accessibles partout","Sauvegardes testées, pas seulement programmées","Réduction des coûts d'infrastructure","Migration sans coupure de service"],
        t:["Microsoft 365","Google Workspace","AWS","Nextcloud","Cloudflare"],
@@ -423,7 +437,7 @@ const SERVICES = [
        p:["Data and usage inventory","Target platform and cost estimate","Pilot migration of one service","Planned full cutover","Training and handover"],
        f:[["Will we lose email during migration?","No. Dual delivery runs until you confirm the switch."],["What does cloud cost per month?","Roughly 3,500 to 7,000 FCFA per user depending on the plan."],["Is our data private?","Yes, encrypted at rest and in transit with named access."]]}},
 
-  {id:'audit',ico:'audit',c:'#A78BFA',
+  {id:'audit',ico:'audit',c:'#A78BFA',img:'assets/svc-audit.jpg',
    fr:{n:"Audit et conseil",d:"Un état des lieux honnête de votre système d'information, avec un plan d'action chiffré sur douze mois.",
        b:["Inventaire matériel, logiciel et licences","Analyse des coûts et des doublons","Évaluation des risques et de la conformité","Feuille de route priorisée et budgétée","Restitution devant la direction"],
        t:["ITIL","COBIT","Excel","Power BI"],
@@ -435,7 +449,7 @@ const SERVICES = [
        p:["Team interviews","Technical data collection","Analysis and market benchmarking","Report writing","Presentation and decisions"],
        f:[["How long does an audit take?","5 to 15 working days depending on size."],["Are you tied to vendors?","No. Recommendations are independent of any reseller."],["Is the report usable internally?","Yes, written for executives without unnecessary jargon."]]}},
 
-  {id:'bi',ico:'chart',c:'#F97316',
+  {id:'bi',ico:'chart',c:'#F97316',img:'assets/svc-bi.jpg',
    fr:{n:"Business Intelligence",d:"Vos ventes, stocks et charges réunis dans un tableau de bord unique, mis à jour automatiquement chaque matin.",
        b:["Connexion à vos fichiers Excel et à vos logiciels","Indicateurs définis avec vous, pas imposés","Actualisation automatique quotidienne","Accès mobile pour la direction","Alertes sur les seuils critiques"],
        t:["Power BI","Metabase","PostgreSQL","Python","Excel"],
@@ -447,7 +461,7 @@ const SERVICES = [
        p:["Define key indicators","Collect and clean data","Build the model","Dashboards and alerts","User training"],
        f:[["Our data is on paper, is that possible?","Yes, we first set up structured data entry, then the dashboard."],["Do we need paid software?","No, open tools like Metabase cover most needs."],["Who updates the figures?","Nobody: refresh is automatic once sources are connected."]]}},
 
-  {id:'ia',ico:'brain',c:'#8B5CF6',
+  {id:'ia',ico:'brain',c:'#8B5CF6',img:'assets/svc-ia.jpg',
    fr:{n:"Intelligence artificielle",d:"Assistants conversationnels, lecture automatique de documents et automatisation des tâches répétitives, branchés sur vos propres données.",
        b:["Assistant client disponible 24 h/24","Extraction automatique depuis factures et bons","Rédaction assistée des réponses courantes","Modèles hébergés ou API selon votre politique","Contrôle humain sur les décisions sensibles"],
        t:["OpenAI API","Claude API","LangChain","Python","Vector DB"],
@@ -459,7 +473,7 @@ const SERVICES = [
        p:["Identify automatable tasks","Prototype on a real case","Measure time saved","Industrialise","Monitor and improve"],
        f:[["Is our data used to train models?","No. We use offerings that exclude customer-data reuse."],["Where should we start?","With one repetitive, measurable task such as sorting inbound requests."],["What's the return?","We measure time spent before and after, with figures."]]}},
 
-  {id:'design',ico:'pen',c:'#EC4899',
+  {id:'design',ico:'pen',c:'#EC4899',img:'assets/svc-design.jpg',
    fr:{n:"UI/UX et infographie",d:"Identité visuelle, maquettes d'interface et supports de communication conçus pour être imprimés et affichés, pas seulement admirés sur écran.",
        b:["Logo et charte graphique complète","Maquettes cliquables avant développement","Affiches, flyers, roll-up et cartes de visite","Déclinaisons réseaux sociaux","Fichiers sources livrés"],
        t:["Figma","Illustrator","Photoshop","Canva Pro"],
@@ -471,7 +485,7 @@ const SERVICES = [
        p:["Brief and visual research","Three creative directions","Iterations on the chosen one","Rollout across all media","Source file handover"],
        f:[["How many revision rounds?","Three rounds on the selected direction."],["Do we get editable files?","Yes, all source files belong to you."],["Do you handle printing?","We prepare print-ready files and can coordinate the printer."]]}},
 
-  {id:'auto',ico:'bolt',c:'#14B8A6',
+  {id:'auto',ico:'bolt',c:'#14B8A6',img:'assets/svc-integration.jpg',
    fr:{n:"Automatisation et API",d:"Vos logiciels se parlent enfin. Facturation, stock, comptabilité et messagerie connectés, sans ressaisie manuelle.",
        b:["Suppression des doubles saisies","Connexion entre logiciels existants","Rapports envoyés automatiquement","API documentées pour vos partenaires","Journal des erreurs et alertes"],
        t:["Node.js","Python","n8n","REST","Webhooks","Zapier"],
@@ -497,21 +511,21 @@ const TEAM = [
 ];
 
 const WORKS = [
-  {cat:'web',c:'#2563FF',fr:{n:"Plateforme scolaire",cl:"Groupe scolaire privé, Mbour",d:"Inscriptions, notes et bulletins en ligne, accès parents.",r:"Temps de saisie des bulletins divisé par quatre.",t:["Next.js","PostgreSQL"]},en:{n:"School platform",cl:"Private school group, Mbour",d:"Online enrolment, grades and reports, parent access.",r:"Report card entry time cut by four.",t:["Next.js","PostgreSQL"]}},
-  {cat:'web',c:'#FF7A18',fr:{n:"Boutique e-commerce",cl:"Distributeur de cosmétiques, Dakar",d:"Catalogue, paiement Wave et suivi de livraison.",r:"Première vente en ligne 48 h après la mise en ligne.",t:["Next.js","Wave API"]},en:{n:"E-commerce store",cl:"Cosmetics distributor, Dakar",d:"Catalogue, Wave payment and delivery tracking.",r:"First online sale 48 hours after launch.",t:["Next.js","Wave API"]}},
-  {cat:'apps',c:'#38BDF8',fr:{n:"Application de gestion de stock",cl:"Quincaillerie, Saly",d:"Application Android avec scan code-barres et mode hors ligne.",r:"Inventaire mensuel ramené de deux jours à trois heures.",t:["Flutter","Firebase"]},en:{n:"Stock management app",cl:"Hardware store, Saly",d:"Android app with barcode scanning and offline mode.",r:"Monthly inventory cut from two days to three hours.",t:["Flutter","Firebase"]}},
-  {cat:'apps',c:'#8B5CF6',fr:{n:"CRM pour agence immobilière",cl:"Agence immobilière, Mbour",d:"Suivi des biens, des visites et des commissions.",r:"Aucun dossier perdu depuis la mise en service.",t:["React","Node.js"]},en:{n:"Real estate CRM",cl:"Real estate agency, Mbour",d:"Property, viewing and commission tracking.",r:"No lost files since going live.",t:["React","Node.js"]}},
-  {cat:'reseaux',c:'#22C55E',fr:{n:"Réseau et vidéosurveillance",cl:"Hôtel 40 chambres, Petite Côte",d:"WiFi couvrant chambres et extérieurs, 16 caméras IP.",r:"Plaintes clients sur le WiFi ramenées à zéro.",t:["Ubiquiti","Hikvision"]},en:{n:"Network and CCTV",cl:"40-room hotel, Petite Côte",d:"WiFi covering rooms and grounds, 16 IP cameras.",r:"WiFi complaints down to zero.",t:["Ubiquiti","Hikvision"]}},
-  {cat:'reseaux',c:'#0EA5E9',fr:{n:"Infrastructure serveur",cl:"Cabinet comptable, Thiès",d:"Serveur virtualisé, sauvegarde locale et distante.",r:"Restauration testée en 22 minutes.",t:["Proxmox","Veeam"]},en:{n:"Server infrastructure",cl:"Accounting firm, Thiès",d:"Virtualised server, local and offsite backup.",r:"Restore tested in 22 minutes.",t:["Proxmox","Veeam"]}},
-  {cat:'cyber',c:'#EF4444',fr:{n:"Audit de sécurité",cl:"Institution de microfinance",d:"Test d'intrusion et sensibilisation de 45 employés.",r:"Onze vulnérabilités critiques corrigées en six semaines.",t:["Nmap","Wazuh"]},en:{n:"Security audit",cl:"Microfinance institution",d:"Penetration test and awareness for 45 staff.",r:"Eleven critical vulnerabilities fixed in six weeks.",t:["Nmap","Wazuh"]}},
-  {cat:'design',c:'#EC4899',fr:{n:"Identité visuelle complète",cl:"Restaurant, Saly",d:"Logo, carte, enseigne et visuels réseaux sociaux.",r:"Cohérence de marque sur tous les supports.",t:["Figma","Illustrator"]},en:{n:"Full brand identity",cl:"Restaurant, Saly",d:"Logo, menu, signage and social media visuals.",r:"Consistent brand across every medium.",t:["Figma","Illustrator"]}}
+  {cat:'web',c:'#2563FF',img:'assets/work-school.jpg',fr:{n:"Plateforme scolaire",cl:"Groupe scolaire privé, Mbour",d:"Inscriptions, notes et bulletins en ligne, accès parents.",r:"Temps de saisie des bulletins divisé par quatre.",t:["Next.js","PostgreSQL"]},en:{n:"School platform",cl:"Private school group, Mbour",d:"Online enrolment, grades and reports, parent access.",r:"Report card entry time cut by four.",t:["Next.js","PostgreSQL"]}},
+  {cat:'web',c:'#FF7A18',img:'assets/work-shop.jpg',fr:{n:"Boutique e-commerce",cl:"Distributeur de cosmétiques, Dakar",d:"Catalogue, paiement Wave et suivi de livraison.",r:"Première vente en ligne 48 h après la mise en ligne.",t:["Next.js","Wave API"]},en:{n:"E-commerce store",cl:"Cosmetics distributor, Dakar",d:"Catalogue, Wave payment and delivery tracking.",r:"First online sale 48 hours after launch.",t:["Next.js","Wave API"]}},
+  {cat:'apps',c:'#38BDF8',img:'assets/work-stock.jpg',fr:{n:"Application de gestion de stock",cl:"Quincaillerie, Saly",d:"Application Android avec scan code-barres et mode hors ligne.",r:"Inventaire mensuel ramené de deux jours à trois heures.",t:["Flutter","Firebase"]},en:{n:"Stock management app",cl:"Hardware store, Saly",d:"Android app with barcode scanning and offline mode.",r:"Monthly inventory cut from two days to three hours.",t:["Flutter","Firebase"]}},
+  {cat:'apps',c:'#8B5CF6',img:'assets/work-crm.jpg',fr:{n:"CRM pour agence immobilière",cl:"Agence immobilière, Mbour",d:"Suivi des biens, des visites et des commissions.",r:"Aucun dossier perdu depuis la mise en service.",t:["React","Node.js"]},en:{n:"Real estate CRM",cl:"Real estate agency, Mbour",d:"Property, viewing and commission tracking.",r:"No lost files since going live.",t:["React","Node.js"]}},
+  {cat:'reseaux',c:'#22C55E',img:'assets/work-hotel.jpg',fr:{n:"Réseau et vidéosurveillance",cl:"Hôtel 40 chambres, Petite Côte",d:"WiFi couvrant chambres et extérieurs, 16 caméras IP.",r:"Plaintes clients sur le WiFi ramenées à zéro.",t:["Ubiquiti","Hikvision"]},en:{n:"Network and CCTV",cl:"40-room hotel, Petite Côte",d:"WiFi covering rooms and grounds, 16 IP cameras.",r:"WiFi complaints down to zero.",t:["Ubiquiti","Hikvision"]}},
+  {cat:'reseaux',c:'#0EA5E9',img:'assets/work-server.jpg',fr:{n:"Infrastructure serveur",cl:"Cabinet comptable, Thiès",d:"Serveur virtualisé, sauvegarde locale et distante.",r:"Restauration testée en 22 minutes.",t:["Proxmox","Veeam"]},en:{n:"Server infrastructure",cl:"Accounting firm, Thiès",d:"Virtualised server, local and offsite backup.",r:"Restore tested in 22 minutes.",t:["Proxmox","Veeam"]}},
+  {cat:'cyber',c:'#EF4444',img:'assets/work-security.jpg',fr:{n:"Audit de sécurité",cl:"Institution de microfinance",d:"Test d'intrusion et sensibilisation de 45 employés.",r:"Onze vulnérabilités critiques corrigées en six semaines.",t:["Nmap","Wazuh"]},en:{n:"Security audit",cl:"Microfinance institution",d:"Penetration test and awareness for 45 staff.",r:"Eleven critical vulnerabilities fixed in six weeks.",t:["Nmap","Wazuh"]}},
+  {cat:'design',c:'#EC4899',img:'assets/work-brand.jpg',fr:{n:"Identité visuelle complète",cl:"Restaurant, Saly",d:"Logo, carte, enseigne et visuels réseaux sociaux.",r:"Cohérence de marque sur tous les supports.",t:["Figma","Illustrator"]},en:{n:"Full brand identity",cl:"Restaurant, Saly",d:"Logo, menu, signage and social media visuals.",r:"Consistent brand across every medium.",t:["Figma","Illustrator"]}}
 ];
 
 const POSTS = [
-  {d:"2026-07-18",cat:"Cybersécurité",c:'#EF4444',fr:{t:"Cinq réflexes qui évitent 80 % des piratages en PME",e:"La plupart des intrusions n'exploitent aucune faille sophistiquée. Elles passent par un mot de passe réutilisé, une pièce jointe ouverte trop vite ou un compte d'ancien employé jamais désactivé."},en:{t:"Five habits that prevent 80% of SME breaches",e:"Most intrusions exploit no sophisticated flaw. They come through a reused password, an attachment opened too quickly, or a former employee's account left active."}},
-  {d:"2026-06-30",cat:"Développement",c:'#38BDF8',fr:{t:"Site vitrine ou application web : comment choisir",e:"Si vos visiteurs se contentent de lire, un site vitrine suffit. Dès qu'ils doivent saisir, réserver ou consulter un compte, vous avez besoin d'une application."},en:{t:"Website or web app: how to choose",e:"If visitors only read, a website is enough. As soon as they must submit, book or check an account, you need an application."}},
-  {d:"2026-06-12",cat:"Réseaux",c:'#22C55E',fr:{t:"Pourquoi votre WiFi ne couvre pas tout le bâtiment",e:"Ajouter un répéteur est rarement la solution. Le problème vient presque toujours du placement des bornes et du choix des canaux, pas de la puissance d'émission."},en:{t:"Why your WiFi doesn't cover the whole building",e:"Adding a repeater is rarely the answer. The issue is almost always access point placement and channel choice, not transmit power."}},
-  {d:"2026-05-28",cat:"Transformation digitale",c:'#FF7A18',fr:{t:"Numériser une entreprise sans bloquer son activité",e:"La bonne méthode consiste à changer un processus à la fois, en gardant l'ancien système actif jusqu'à ce que le nouveau ait fait ses preuves sur un cycle complet."},en:{t:"Going digital without stopping the business",e:"The right method is one process at a time, keeping the old system running until the new one has proven itself over a full cycle."}}
+  {d:"2026-07-18",cat:"Cybersécurité",c:'#EF4444',img:'assets/blog-cyber.jpg',fr:{t:"Cinq réflexes qui évitent 80 % des piratages en PME",e:"La plupart des intrusions n'exploitent aucune faille sophistiquée. Elles passent par un mot de passe réutilisé, une pièce jointe ouverte trop vite ou un compte d'ancien employé jamais désactivé."},en:{t:"Five habits that prevent 80% of SME breaches",e:"Most intrusions exploit no sophisticated flaw. They come through a reused password, an attachment opened too quickly, or a former employee's account left active."}},
+  {d:"2026-06-30",cat:"Développement",c:'#38BDF8',img:'assets/blog-digital.jpg',fr:{t:"Site vitrine ou application web : comment choisir",e:"Si vos visiteurs se contentent de lire, un site vitrine suffit. Dès qu'ils doivent saisir, réserver ou consulter un compte, vous avez besoin d'une application."},en:{t:"Website or web app: how to choose",e:"If visitors only read, a website is enough. As soon as they must submit, book or check an account, you need an application."}},
+  {d:"2026-06-12",cat:"Réseaux",c:'#22C55E',img:'assets/blog-wifi.jpg',fr:{t:"Pourquoi votre WiFi ne couvre pas tout le bâtiment",e:"Ajouter un répéteur est rarement la solution. Le problème vient presque toujours du placement des bornes et du choix des canaux, pas de la puissance d'émission."},en:{t:"Why your WiFi doesn't cover the whole building",e:"Adding a repeater is rarely the answer. The issue is almost always access point placement and channel choice, not transmit power."}},
+  {d:"2026-05-28",cat:"Transformation digitale",c:'#FF7A18',img:'assets/blog-backup.jpg',fr:{t:"Numériser une entreprise sans bloquer son activité",e:"La bonne méthode consiste à changer un processus à la fois, en gardant l'ancien système actif jusqu'à ce que le nouveau ait fait ses preuves sur un cycle complet."},en:{t:"Going digital without stopping the business",e:"The right method is one process at a time, keeping the old system running until the new one has proven itself over a full cycle."}}
 ];
 
 const PACKS = [
@@ -569,7 +583,11 @@ const T = {
     'footer.pitch':"Solutions informatiques professionnelles pour les entreprises, écoles et commerces du Sénégal.",
     'footer.nav':"Navigation",'footer.svc':"Services",'footer.contact':"Contact",'footer.legal':"Mentions légales · Politique de confidentialité · CGV",
     'm.benefits':"Ce que vous obtenez",'m.tech':"Technologies",'m.process':"Déroulement",'m.faq':"Questions fréquentes",
-    'sent':"Message envoyé. Nous vous répondons sous 24 h ouvrées."
+    'sent':"Message envoyé. Nous vous répondons sous 24 h ouvrées.",
+    'sending':"Envoi en cours…",
+    'senderr':"Envoi impossible. Écrivez-nous à azizkeita4411@gmail.com ou WhatsApp.",
+    'quote.send':"Envoyer la demande par e-mail",
+    'quote.sent':"Demande de devis envoyée. Nous vous rappelons sous 24 h."
   },
   en:{
     'nav.home':"Home",'nav.about':"About",'nav.services':"Services",'nav.team':"Leadership",'nav.work':"Work",'nav.pricing':"Pricing",'nav.blog':"Blog",'nav.contact':"Contact",
@@ -610,7 +628,11 @@ const T = {
     'footer.pitch':"Professional IT solutions for businesses, schools and shops across Senegal.",
     'footer.nav':"Navigation",'footer.svc':"Services",'footer.contact':"Contact",'footer.legal':"Legal notice · Privacy policy · Terms",
     'm.benefits':"What you get",'m.tech':"Technologies",'m.process':"How it runs",'m.faq':"Frequent questions",
-    'sent':"Message sent. We reply within 24 working hours."
+    'sent':"Message sent. We reply within 24 working hours.",
+    'sending':"Sending…",
+    'senderr':"Could not send. Email azizkeita4411@gmail.com or WhatsApp.",
+    'quote.send':"Send quote request by email",
+    'quote.sent':"Quote request sent. We will call you within 24h."
   }
 };
 let L = 'fr';
@@ -624,7 +646,8 @@ const NAVMAP = [['accueil','nav.home'],['apropos','nav.about'],['services','nav.
 function svcCard(s){
   const o = s[L];
   return `<article class="card rv" data-svc="${s.id}" role="button" tabindex="0">
-    <div class="ico" style="border-color:${s.c}55"><svg viewBox="0 0 24 24" style="stroke:${s.c}">${ICONS[s.ico]}</svg></div>
+    <div class="media"><img src="${s.img}" alt="${o.n}" loading="lazy" width="600" height="340">
+      <div class="media-ico"><svg viewBox="0 0 24 24" style="stroke:${s.c}">${ICONS[s.ico]}</svg></div></div>
     <h3>${o.n}</h3><p>${o.d}</p>
     <div class="chips">${o.t.slice(0,4).map(x=>`<span class="chip">${x}</span>`).join('')}</div>
     <div class="more" style="margin-top:14px">${t('cta.detail')} →</div>
@@ -697,13 +720,13 @@ function pageApropos(){
   return `<section class="block"><div class="wrap">
     <span class="tag">${t('about.tag')}</span>
     <h2 style="margin:14px 0 22px;max-width:20ch">${t('about.h')}</h2>
-    <div class="grid g2" style="align-items:start">
+    <div class="grid g2" style="align-items:start;margin-bottom:28px">
       <div><p class="lede">${t('about.p1')}</p><p class="lede">${t('about.p2')}</p></div>
-      <div class="grid" style="gap:14px">
-        ${['mission','vision','values'].map(k=>`<div class="card rv"><div class="mini-title">${t('about.'+k)}</div><p style="margin:0;color:var(--muted)">${t('about.'+k+'t')}</p></div>`).join('')}
-      </div>
+      <div class="about-visual rv"><img src="assets/about-team.jpg" alt="Mix Pro Service" loading="lazy" width="800" height="520"></div>
     </div>
-    <div style="height:40px"></div>
+    <div class="grid g3" style="gap:14px;margin-bottom:28px">
+      ${['mission','vision','values'].map(k=>`<div class="card rv"><div class="mini-title">${t('about.'+k)}</div><p style="margin:0;color:var(--muted)">${t('about.'+k+'t')}</p></div>`).join('')}
+    </div>
     <div class="grid g4">${[1,2,3,4].map(i=>`<div class="card rv"><h3>${t('why.'+i)}</h3><p style="margin-bottom:0">${t('why.'+i+'t')}</p></div>`).join('')}</div>
   </div></section>`;
 }
@@ -735,7 +758,7 @@ function pageDirection(){
 function workCard(w){
   const o=w[L];
   return `<article class="card rv">
-    <div class="thumb" style="background:linear-gradient(135deg,${w.c},${w.c}22)">${o.n.toUpperCase().slice(0,18)}</div>
+    <div class="thumb"><img src="${w.img}" alt="${o.n}" loading="lazy" width="600" height="340"></div>
     <h3>${o.n}</h3>
     <p style="margin:6px 0 4px"><span style="font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;color:var(--orange)">${t('work.client')}</span> · ${o.cl}</p>
     <p>${o.d}</p>
@@ -793,8 +816,8 @@ function pageBlog(){
     <div class="field" style="max-width:360px;margin-bottom:24px"><input id="bsearch" placeholder="${L==='fr'?'Rechercher un article':'Search articles'}"></div>
     <div class="grid g2" id="bloglist">${POSTS.map(p=>`
       <article class="card rv" data-title="${p[L].t.toLowerCase()}">
-        <div class="thumb" style="height:90px;background:linear-gradient(135deg,${p.c},${p.c}22)">${p.cat.toUpperCase()}</div>
-        <div style="font-family:var(--mono);font-size:.68rem;color:var(--muted);letter-spacing:.1em">${new Date(p.d).toLocaleDateString(L==='fr'?'fr-FR':'en-GB',{day:'2-digit',month:'long',year:'numeric'})}</div>
+        <div class="thumb"><img src="${p.img}" alt="${p[L].t}" loading="lazy" width="700" height="340"></div>
+        <div style="font-family:var(--mono);font-size:.68rem;color:var(--muted);letter-spacing:.1em">${new Date(p.d).toLocaleDateString(L==='fr'?'fr-FR':'en-GB',{day:'2-digit',month:'long',year:'numeric'})} · ${p.cat}</div>
         <h3 style="margin:8px 0">${p[L].t}</h3>
         <p>${p[L].e}</p>
         <span class="more">${t('blog.read')} →</span>
@@ -842,7 +865,9 @@ function pageDevis(){
           <div class="est-total" id="q-total">0 FCFA</div>
           <div style="font-family:var(--mono);font-size:.68rem;color:var(--muted);margin-bottom:16px">${t('quote.excl')}</div>
           <div id="q-lines"></div>
-          <button class="btn primary" style="width:100%;justify-content:center;margin-top:18px" id="q-pdf">${t('quote.gen')}</button>
+          <button class="btn primary" style="width:100%;justify-content:center;margin-top:18px" id="q-send">${t('quote.send')}</button>
+          <button class="btn ghost" style="width:100%;justify-content:center;margin-top:10px" id="q-pdf">${t('quote.gen')}</button>
+          <p id="qstatus" class="form-status" style="display:none" role="status"></p>
           <p style="font-size:.82rem;color:var(--muted);margin:12px 0 0">${t('quote.note')}</p>
         </div>
       </div>
@@ -858,19 +883,19 @@ function pageContact(){
     <div class="grid g2" style="align-items:start">
       <div class="card">
         <form id="cform">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
           <div class="row2">
-            <div class="field"><label>${t('f.name')}</label><input required placeholder="Aïssatou Ndiaye"></div>
-            <div class="field"><label>${t('f.company')}</label><input placeholder="Nom de la structure"></div>
+            <div class="field"><label>${t('f.name')}</label><input name="name" required placeholder="Aïssatou Ndiaye"></div>
+            <div class="field"><label>${t('f.company')}</label><input name="company" placeholder="Nom de la structure"></div>
           </div>
           <div class="row2">
-            <div class="field"><label>${t('f.email')}</label><input type="email" required placeholder="contact@entreprise.sn"></div>
-            <div class="field"><label>${t('f.phone')}</label><input placeholder="+221 ..."></div>
+            <div class="field"><label>${t('f.email')}</label><input name="email" type="email" required placeholder="contact@entreprise.sn"></div>
+            <div class="field"><label>${t('f.phone')}</label><input name="phone" placeholder="+221 ..."></div>
           </div>
-          <div class="field"><label>${t('f.subject')}</label><input placeholder="${L==='fr'?'Objet de votre demande':'Subject of your request'}"></div>
-          <div class="field"><label>${t('f.msg')}</label><textarea required></textarea></div>
-          <div class="field"><label>${t('f.file')}</label><input type="file"></div>
-          <button class="btn primary" type="submit">${t('cta.send')}</button>
-          <p id="cok" style="display:none;color:#4ADE80;font-family:var(--mono);font-size:.8rem;margin-top:12px">${t('sent')}</p>
+          <div class="field"><label>${t('f.subject')}</label><input name="subject" placeholder="${L==='fr'?'Objet de votre demande':'Subject of your request'}"></div>
+          <div class="field"><label>${t('f.msg')}</label><textarea name="message" required></textarea></div>
+          <button class="btn primary" type="submit" id="csubmit">${t('cta.send')}</button>
+          <p id="cstatus" class="form-status" style="display:none" role="status"></p>
         </form>
       </div>
       <div class="grid" style="gap:14px">
@@ -957,11 +982,57 @@ function wire(page){
     });
   }
   if(page==='devis') wireQuote();
-  if(page==='contact'){
-    document.getElementById('cform').addEventListener('submit',e=>{
-      e.preventDefault(); document.getElementById('cok').style.display='block'; e.target.reset();
+  if(page==='contact') wireContact();
+}
+
+const INBOX = 'azizkeita4411@gmail.com';
+
+async function sendToInbox(payload, statusEl, btn){
+  const prev = btn ? btn.textContent : '';
+  if(btn){ btn.disabled = true; btn.textContent = t('sending'); }
+  if(statusEl){ statusEl.style.display='block'; statusEl.className='form-status wait'; statusEl.textContent=t('sending'); }
+  try{
+    const res = await fetch('https://formsubmit.co/ajax/'+INBOX, {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify({
+        ...payload,
+        _template:'table',
+        _captcha:'false'
+      })
     });
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    if(statusEl){ statusEl.className='form-status ok'; statusEl.textContent=t('sent'); }
+    return true;
+  }catch(err){
+    if(statusEl){ statusEl.className='form-status err'; statusEl.textContent=t('senderr'); }
+    return false;
+  }finally{
+    if(btn){ btn.disabled=false; btn.textContent=prev; }
   }
+}
+
+function wireContact(){
+  const form = document.getElementById('cform');
+  const status = document.getElementById('cstatus');
+  const btn = document.getElementById('csubmit');
+  form.addEventListener('submit', async e=>{
+    e.preventDefault();
+    if(form.querySelector('[name="_gotcha"]').value) return;
+    const fd = new FormData(form);
+    const ok = await sendToInbox({
+      _subject: 'Mix Pro Service — Contact : '+(fd.get('subject')||'Nouvelle demande'),
+      name: fd.get('name'),
+      company: fd.get('company')||'—',
+      email: fd.get('email'),
+      _replyto: fd.get('email'),
+      phone: fd.get('phone')||'—',
+      subject: fd.get('subject')||'—',
+      message: fd.get('message'),
+      source: 'Page Contact — '+location.href
+    }, status, btn);
+    if(ok) form.reset();
+  });
 }
 
 /* modal service */
@@ -970,6 +1041,7 @@ function openService(id){
   const o = s[L];
   document.getElementById('modal-body').innerHTML = `
     <button class="icon-btn close" id="mclose" aria-label="Fermer">✕</button>
+    <div class="media" style="margin:0 0 18px;border-radius:16px;height:200px"><img src="${s.img}" alt="${o.n}" width="800" height="400"></div>
     <div class="ico" style="width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(140deg,${s.c}33,${s.c}11);border:1px solid ${s.c}55;margin-bottom:16px">
       <svg viewBox="0 0 24 24" style="width:24px;height:24px;stroke:${s.c};fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round">${ICONS[s.ico]}</svg></div>
     <h2>${o.n}</h2>
@@ -1014,6 +1086,33 @@ function wireQuote(){
   [svc,scope,delay].forEach(e=>e.addEventListener('change',calc));
   opts.forEach(o=>o.addEventListener('change',()=>{o.parentElement.classList.toggle('on',o.checked);calc()}));
   calc();
+
+  document.getElementById('q-send').addEventListener('click', async ()=>{
+    const d=calc();
+    const g=id=>document.getElementById(id).value.trim();
+    const name=g('q-name'), email=g('q-mail'), phone=g('q-tel');
+    const status=document.getElementById('qstatus');
+    const btn=document.getElementById('q-send');
+    if(!name || !email){
+      status.style.display='block'; status.className='form-status err';
+      status.textContent=L==='fr'?'Indiquez au moins votre nom et votre e-mail.':'Please enter at least your name and email.';
+      return;
+    }
+    const ok = await sendToInbox({
+      _subject:'Mix Pro Service — Demande de devis',
+      name, email, _replyto:email,
+      phone: phone||'—',
+      company: g('q-comp')||'—',
+      service: SERVICES.find(s=>s.id===d.k)[L].n,
+      estimation: money(d.sum),
+      scope: document.getElementById('q-scope').selectedOptions[0].textContent,
+      delay: document.getElementById('q-delay').selectedOptions[0].textContent,
+      options: d.extras.map(e=>e.n).join(', ')||'—',
+      description: g('q-desc')||'—',
+      source:'Page Devis — '+location.href
+    }, status, btn);
+    if(ok) status.textContent=t('quote.sent');
+  });
 
   document.getElementById('q-pdf').addEventListener('click',()=>{
     const d=calc();
