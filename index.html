@@ -10,6 +10,9 @@
 <meta property="og:title" content="Mix Pro Service — Solutions Informatiques Professionnelles">
 <meta property="og:description" content="Maintenance, développement, réseaux, cybersécurité et formation. Mbour, Sénégal.">
 <meta property="og:locale" content="fr_SN">
+<meta property="og:image" content="assets/logo.png">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -22,8 +25,8 @@
   --ink:#04070F; --ink-2:#080D1C;
   --panel:rgba(15,24,48,.62); --panel-solid:#0C1428;
   --line:rgba(122,152,220,.18);
-  --blue:#2563FF; --blue-soft:#6D9BFF; --cyan:#38BDF8;
-  --orange:#FF7A18; --amber:#FFB020;
+  --blue:#0B4F8A; --blue-soft:#3B82C4; --cyan:#38BDF8;
+  --orange:#F39200; --amber:#FFB020;
   --fg:#EAF0FF; --muted:#8FA2C6;
   --shadow:0 24px 60px -24px rgba(0,10,40,.9);
   --r:16px; --r-lg:26px;
@@ -74,7 +77,12 @@ section.block.tight{padding:56px 0}
 header{position:sticky; top:0; z-index:60; backdrop-filter:blur(18px); background:color-mix(in srgb,var(--ink) 78%,transparent); border-bottom:1px solid var(--line)}
 .bar{max-width:var(--maxw); margin:0 auto; padding:12px 22px; display:flex; align-items:center; gap:18px}
 .brand{display:flex; align-items:center; gap:11px; font-family:var(--display); font-weight:700; letter-spacing:-.03em; font-size:1.06rem}
-.mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(140deg,var(--blue),var(--cyan) 55%,var(--orange));display:grid;place-items:center;color:#fff;font-family:var(--display);font-size:.82rem;font-weight:700;box-shadow:0 8px 22px -8px rgba(37,99,255,.9)}
+.brand img.logo{width:44px;height:44px;object-fit:contain;border-radius:10px;background:#fff;padding:3px;box-shadow:0 8px 22px -10px rgba(11,79,138,.55)}
+.brand .brand-text{display:flex;flex-direction:column;line-height:1.1;gap:2px}
+.brand .brand-text b{font-size:1.02rem}
+.brand .brand-text b .pro{color:var(--orange)}
+.brand .brand-text small{font-family:var(--mono);font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(140deg,var(--blue),var(--cyan) 55%,var(--orange));display:grid;place-items:center;color:#fff;font-family:var(--display);font-size:.82rem;font-weight:700;box-shadow:0 8px 22px -8px rgba(11,79,138,.9)}
 nav.main{display:flex; gap:4px; margin-left:auto; flex-wrap:wrap}
 nav.main a{padding:8px 12px; border-radius:9px; font-size:.9rem; color:var(--muted); transition:.18s}
 nav.main a:hover{color:var(--fg); background:color-mix(in srgb,var(--blue) 14%,transparent)}
@@ -135,7 +143,11 @@ nav.main a.on{color:var(--fg); background:color-mix(in srgb,var(--blue) 20%,tran
 
 /* team */
 .person{text-align:left}
-.avatar{width:62px;height:62px;border-radius:19px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.22rem;color:#fff;margin-bottom:14px;letter-spacing:-.02em}
+.avatar{width:62px;height:62px;border-radius:19px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.22rem;color:#fff;margin-bottom:14px;letter-spacing:-.02em;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.person .portrait{width:100%;aspect-ratio:1/1.05;border-radius:18px;overflow:hidden;margin-bottom:16px;border:1px solid var(--line);background:linear-gradient(160deg,#0B4F8A,#081328)}
+.person .portrait img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.person:hover .portrait img{transform:scale(1.04)}
 .role{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-top:4px;display:block}
 
 /* filters */
@@ -253,7 +265,10 @@ footer a:hover{color:var(--orange)}
 <div class="shell">
 <header>
   <div class="bar">
-    <a class="brand" href="#/accueil"><span class="mark">MPS</span> Mix&nbsp;Pro&nbsp;Service</a>
+    <a class="brand" href="#/accueil" aria-label="Mix Pro Service">
+      <img class="logo" src="assets/logo.png" alt="Mix Pro Service" width="44" height="44">
+      <span class="brand-text"><b>MIX <span class="pro">PRO</span></b><small>Service</small></span>
+    </a>
     <nav class="main" id="nav"></nav>
     <div class="utils">
       <button class="icon-btn burger" id="burger" aria-label="Menu">≡</button>
@@ -270,7 +285,10 @@ footer a:hover{color:var(--orange)}
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <div class="brand" style="margin-bottom:12px"><span class="mark">MPS</span> Mix Pro Service</div>
+        <div class="brand" style="margin-bottom:12px">
+          <img class="logo" src="assets/logo.png" alt="Mix Pro Service" width="44" height="44">
+          <span class="brand-text"><b>MIX <span class="pro">PRO</span></b><small>Service</small></span>
+        </div>
         <p style="color:var(--muted);font-size:.92rem;max-width:34ch" data-i18n="footer.pitch">Solutions informatiques professionnelles pour les entreprises, écoles et commerces du Sénégal.</p>
       </div>
       <div><div class="mini-title" data-i18n="footer.nav">Navigation</div><div id="fnav"></div></div>
@@ -467,16 +485,13 @@ const SERVICES = [
 ];
 
 const TEAM = [
-  {i:'AK',c:'linear-gradient(140deg,#2563FF,#38BDF8)',n:"Abdoul Aziz Keïta",r:"Chief Operations Officer",
-   fr:"Pilote les opérations et la relation client. Il cadre chaque projet, garantit les délais annoncés et reste l'interlocuteur unique du client du premier échange jusqu'à la livraison.",
-   en:"Runs operations and client relations. He scopes every project, holds the promised deadlines and stays the client's single point of contact from first call to delivery."},
-  {i:'MD',c:'linear-gradient(140deg,#FF7A18,#FFB020)',n:"Moussa Théodore Diouf",r:"Chief Operations Officer",
+  {photo:'assets/aziz.png',n:"Abdoul Aziz Keïta",r:"Chief Executive Officer",
+   fr:"Fondateur et dirigeant. Il cadre chaque projet, garantit les délais annoncés et reste l'interlocuteur unique du client du premier échange jusqu'à la livraison.",
+   en:"Founder and CEO. He scopes every project, holds the promised deadlines and stays the client's single point of contact from first call to delivery."},
+  {photo:'assets/moussa.png',n:"Moussa Théodore Diouf",r:"Chief Operations Officer",
    fr:"Supervise les interventions terrain et la logistique technique. Il coordonne les équipes de maintenance et d'installation réseau sur l'ensemble des chantiers.",
    en:"Oversees field operations and technical logistics. He coordinates maintenance and network installation teams across all sites."},
-  {i:'AK',c:'linear-gradient(140deg,#8B5CF6,#2563FF)',n:"Abdoul A. Keïta",r:"Chief Technology Officer",
-   fr:"Responsable du développement logiciel, de la cybersécurité et de l'innovation. Il définit les choix techniques et valide la qualité du code livré.",
-   en:"Head of software development, cybersecurity and innovation. He sets the technical direction and signs off on delivered code quality."},
-  {i:'IK',c:'linear-gradient(140deg,#22C55E,#38BDF8)',n:"Ibrahima Kamara",r:"Chief Marketing Officer",
+  {photo:'assets/ibrahima.png',n:"Ibrahima Kamara",r:"Chief Marketing Officer",
    fr:"Dirige le marketing digital et la communication. Il construit la visibilité des clients en ligne et mesure ce que chaque action rapporte réellement.",
    en:"Leads digital marketing and communication. He builds client visibility online and measures what each action actually returns."}
 ];
@@ -535,7 +550,7 @@ const T = {
     'why.2':"Des délais écrits",'why.2t':"La date de livraison figure au devis. Un retard de notre fait donne lieu à une remise.",
     'why.3':"Vous restez propriétaire",'why.3t':"Codes sources, mots de passe, accès et documentation vous sont remis intégralement.",
     'why.4':"Formation incluse",'why.4t':"Aucun livrable n'est déposé sans que quelqu'un chez vous sache s'en servir.",
-    'team.tag':"Direction",'team.h':"Les quatre personnes qui répondent",'team.p':"Une structure courte : le décideur que vous rencontrez est celui qui suit votre projet.",
+    'team.tag':"Direction",'team.h':"Les trois personnes qui répondent",'team.p':"Une structure courte : le décideur que vous rencontrez est celui qui suit votre projet.",
     'work.tag':"Réalisations",'work.h':"Ce que nous avons livré",'work.p':"Sélection de projets représentatifs. Références détaillées communiquées sur demande.",
     'work.all':"Tous",'work.result':"Résultat",'work.client':"Client",
     'price.tag':"Tarifs",'price.h':"Des prix affichés, pas négociés à la tête",'price.p':"Tarifs indicatifs hors taxes en francs CFA. Le devis final dépend du périmètre exact, établi après un premier échange gratuit.",
@@ -576,7 +591,7 @@ const T = {
     'why.2':"Deadlines in writing",'why.2t':"The delivery date is in the quote. A delay on our side means a discount.",
     'why.3':"You stay the owner",'why.3t':"Source code, passwords, access and documentation are handed over in full.",
     'why.4':"Training included",'why.4t':"Nothing is delivered until someone on your side knows how to use it.",
-    'team.tag':"Leadership",'team.h':"The four people who answer",'team.p':"A short structure: the decision-maker you meet is the one who follows your project.",
+    'team.tag':"Leadership",'team.h':"The three people who answer",'team.p':"A short structure: the decision-maker you meet is the one who follows your project.",
     'work.tag':"Work",'work.h':"What we have delivered",'work.p':"A selection of representative projects. Detailed references available on request.",
     'work.all':"All",'work.result':"Result",'work.client':"Client",
     'price.tag':"Pricing",'price.h':"Published prices, not made up on the spot",'price.p':"Indicative prices excluding tax, in CFA francs. The final quote depends on exact scope, set after a free first conversation.",
@@ -707,9 +722,9 @@ function pageDirection(){
     <span class="tag">${t('team.tag')}</span>
     <h2 style="margin:14px 0 12px">${t('team.h')}</h2>
     <p class="lede" style="margin-bottom:30px">${t('team.p')}</p>
-    <div class="grid g4">${TEAM.map(p=>`
+    <div class="grid g3">${TEAM.map(p=>`
       <div class="card person rv">
-        <div class="avatar" style="background:${p.c}">${p.i}</div>
+        <div class="portrait"><img src="${p.photo}" alt="${p.n}" loading="lazy" width="400" height="420"></div>
         <h3>${p.n}</h3><span class="role">${p.r}</span>
         <p style="margin-top:12px">${p[L]}</p>
         <a class="more" href="#/contact">${t('cta.talk')} →</a>

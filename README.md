@@ -35,10 +35,9 @@ C'est tout — pas de build, pas de serveur.
 
 - **Chiffres du bandeau statistiques** : 127 projets / 64 clients / 7 ans / 92 % de renouvellement sont des **valeurs à confirmer ou corriger**.
 - **Réalisations** : les 8 projets sont décrits de façon générique (« Groupe scolaire privé, Mbour »). À remplacer par de vraies références, avec accord écrit des clients cités.
-- **Doublon de titre** : Abdoul Aziz Keïta et Moussa Théodore Diouf portent tous deux le titre de COO dans la source. À arbitrer (ex. COO / Directeur des opérations terrain).
 - **Adresse e-mail** : `azizkeita4411@gmail.com` est une adresse personnelle. Une adresse `contact@mixproservice.sn` renforcerait nettement la crédibilité commerciale.
 - **Tarifs** : les montants en FCFA sont des ordres de grandeur cohérents avec le marché sénégalais, à valider avant publication.
-- **Logo** : le monogramme MPS remplace le logo. Fournir le fichier vectoriel pour substitution.
+- **Titres direction** : actuellement CEO (A. Keïta), COO (M. Diouf), CMO (I. Kamara) — à confirmer.
 
 ---
 
