@@ -98,8 +98,8 @@ export function SectorExplorer() {
                     className={cn(
                       "group flex w-full items-center gap-3.5 rounded-2xl border px-4 py-3.5 text-left transition-all duration-300",
                       selected
-                        ? "border-accent-500/55 bg-[#081022] text-white shadow-[0_18px_40px_-22px_rgba(242,147,58,0.45)]"
-                        : "glass-chip text-white hover:border-accent-500/35 hover:bg-white/[0.07]",
+                        ? "border-accent-500/55 bg-white text-navy-900 shadow-[0_18px_40px_-24px_rgba(20,33,61,0.3)]"
+                        : "glass-chip text-navy-900 hover:border-accent-500/35 hover:bg-white",
                     )}
                   >
                     <span
@@ -107,7 +107,7 @@ export function SectorExplorer() {
                         "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors duration-300",
                         selected
                           ? "bg-accent-500 text-navy-950"
-                          : "bg-white/[0.06] text-navy-200 group-hover:bg-accent-500/15 group-hover:text-accent-300",
+                          : "bg-navy-900/[0.06] text-navy-600 group-hover:bg-accent-500/15 group-hover:text-accent-700",
                       )}
                     >
                       <Icon name={sector.icon} className="h-[1.1rem] w-[1.1rem]" />
@@ -116,7 +116,7 @@ export function SectorExplorer() {
                       <span
                         className={cn(
                           "block font-mono text-[0.6rem] tracking-[0.2em]",
-                          selected ? "text-accent-400" : "text-navy-300",
+                          selected ? "text-accent-700" : "text-ink-soft",
                         )}
                       >
                         {sector.number}
@@ -130,8 +130,8 @@ export function SectorExplorer() {
                       className={cn(
                         "h-4 w-4 shrink-0 transition-all duration-300",
                         selected
-                          ? "translate-x-0 text-accent-400"
-                          : "-translate-x-1 text-navy-300 opacity-0 group-hover:translate-x-0 group-hover:opacity-100",
+                          ? "translate-x-0 text-accent-600"
+                          : "-translate-x-1 text-navy-400 opacity-0 group-hover:translate-x-0 group-hover:opacity-100",
                       )}
                     />
                   </button>
@@ -146,7 +146,7 @@ export function SectorExplorer() {
               id="sector-panel"
               role="tabpanel"
               aria-labelledby={`sector-tab-${active.slug}`}
-              className="glass-card relative isolate flex h-full min-h-[480px] flex-col overflow-hidden rounded-[30px] bg-[#060d1c]/80 p-7 text-white sm:p-10"
+              className="glass-card relative isolate flex h-full min-h-[480px] flex-col overflow-hidden rounded-[30px] bg-white/80 p-7 text-navy-900 sm:p-10"
             >
               <TechBackdrop variant="network" seed={19} stars={20} />
               <span
@@ -169,7 +169,7 @@ export function SectorExplorer() {
                     <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent-500 text-navy-950">
                       <Icon name={active.icon} className="h-5 w-5" />
                     </span>
-                    <p className="font-mono text-[0.66rem] uppercase tracking-[0.22em] text-accent-400">
+                    <p className="font-mono text-[0.66rem] uppercase tracking-[0.22em] text-accent-700">
                       Secteur {active.number}
                     </p>
                   </div>
@@ -177,21 +177,21 @@ export function SectorExplorer() {
                   <h3 className="mt-6 max-w-md font-display text-[1.7rem] font-semibold leading-[1.12] tracking-[-0.03em] sm:text-[2rem]">
                     {active.name}
                   </h3>
-                  <p className="mt-4 max-w-xl text-[0.95rem] font-medium leading-relaxed text-accent-100/90">
+                  <p className="mt-4 max-w-xl text-[0.95rem] font-medium leading-relaxed text-accent-700">
                     {active.summary}
                   </p>
-                  <p className="mt-4 max-w-xl text-[0.95rem] leading-relaxed text-navy-200">
+                  <p className="mt-4 max-w-xl text-[0.95rem] leading-relaxed text-ink-soft">
                     {active.description}
                   </p>
 
                   <div className="mt-8">
-                    <p className="font-mono text-[0.64rem] uppercase tracking-[0.22em] text-white/45">
+                    <p className="font-mono text-[0.64rem] uppercase tracking-[0.22em] text-ink-soft">
                       Ce que nous pouvons mettre en place
                     </p>
                     <ul className="mt-4 grid gap-2.5">
                       {active.answers.map((answer) => (
-                        <li key={answer} className="flex items-start gap-3 text-[0.92rem] leading-snug text-white/85">
-                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-500/15 text-accent-400">
+                        <li key={answer} className="flex items-start gap-3 text-[0.92rem] leading-snug text-navy-800">
+                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-500/15 text-accent-700">
                             <Check aria-hidden="true" className="h-3 w-3" strokeWidth={2.6} />
                           </span>
                           {answer}
@@ -213,7 +213,7 @@ export function SectorExplorer() {
                     </Link>
                     <Link
                       href="/expertises"
-                      className="link-underline text-sm font-medium text-white/75 transition-colors hover:text-white"
+                      className="link-underline text-sm font-medium text-navy-700 transition-colors hover:text-navy-950"
                     >
                       Voir nos expertises
                     </Link>

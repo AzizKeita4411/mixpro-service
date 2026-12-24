@@ -8,20 +8,20 @@ import { TechBackdrop } from "@/components/ui/TechBackdrop";
 
 /**
  * Section « Pourquoi MIXPRO-SERVICE » : cinq engagements concrets
- * et une carte d’appel à l’action, dans une grille bento sur fond sombre.
+ * et une carte d’appel à l’action, dans une grille bento sur fond clair.
  */
 export function ReasonsSection() {
   return (
     <section
       id="pourquoi"
-      className="relative isolate overflow-hidden py-20 text-white sm:py-24 lg:py-28"
+      className="relative isolate overflow-hidden py-20 text-navy-900 sm:py-24 lg:py-28"
     >
       <TechBackdrop variant="aurora" seed={9} />
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-navy-900/10 to-transparent" />
 
       <div className="shell relative">
         <SectionHeading
-          theme="dark"
+          theme="light"
           eyebrow="Pourquoi MIXPRO-SERVICE"
           title={
             <>
@@ -35,23 +35,23 @@ export function ReasonsSection() {
         <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {reasons.map((reason, index) => (
             <Reveal key={reason.number} delay={0.06 * index} className="h-full">
-              <article className="group card-dark relative flex h-full flex-col overflow-hidden rounded-[26px] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-accent-500/35 hover:bg-white/[0.06] sm:p-8">
+              <article className="group card-dark relative flex h-full flex-col overflow-hidden rounded-[26px] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-accent-500/35 hover:bg-white sm:p-8">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-accent-500/[0.09] opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
                 />
                 <div className="flex items-start justify-between gap-4">
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-accent-500/25 bg-accent-500/10 text-accent-400 transition-colors duration-300 group-hover:bg-accent-500 group-hover:text-navy-950">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-accent-500/25 bg-accent-500/10 text-accent-600 transition-colors duration-300 group-hover:bg-accent-500 group-hover:text-navy-950">
                     <Icon name={reason.icon} className="h-5 w-5" />
                   </span>
-                  <span className="font-mono text-[0.68rem] tracking-[0.2em] text-white/30">
+                  <span className="font-mono text-[0.68rem] tracking-[0.2em] text-navy-900/35">
                     {reason.number}
                   </span>
                 </div>
-                <h3 className="mt-6 font-display text-[1.22rem] font-semibold leading-snug tracking-[-0.02em] text-white">
+                <h3 className="mt-6 font-display text-[1.22rem] font-semibold leading-snug tracking-[-0.02em] text-navy-900">
                   {reason.title}
                 </h3>
-                <p className="mt-3 text-[0.93rem] leading-relaxed text-navy-200">
+                <p className="mt-3 text-[0.93rem] leading-relaxed text-ink-soft">
                   {reason.text}
                 </p>
               </article>

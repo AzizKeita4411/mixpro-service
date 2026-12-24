@@ -29,11 +29,11 @@ export function Footer() {
   const contact = siteConfig.contact;
 
   return (
-    <footer className="relative isolate overflow-hidden bg-navy-950 text-white">
+    <footer className="relative isolate overflow-hidden border-t border-navy-900/10 bg-mist text-navy-900">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-blueprint-dark opacity-40" />
-        <div className="absolute -left-40 bottom-0 h-96 w-96 rounded-full bg-accent-500/10 blur-[120px]" />
-        <div className="absolute right-0 top-0 h-80 w-80 rounded-full bg-[#2E6FE3]/10 blur-[120px]" />
+        <div className="absolute inset-0 bg-blueprint-dark opacity-45" />
+        <div className="absolute -left-40 bottom-0 h-96 w-96 rounded-full bg-accent-500/[0.08] blur-[120px]" />
+        <div className="absolute right-0 top-0 h-80 w-80 rounded-full bg-[#2E6FE3]/[0.07] blur-[120px]" />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent-500/50 to-transparent" />
       </div>
 
@@ -42,18 +42,18 @@ export function Footer() {
           {/* Marque */}
           <div className="lg:col-span-4">
             <Link href="/" aria-label="MIXPRO-SERVICE — Accueil" className="inline-flex rounded-xl">
-              <Logo tone="dark" showTagline />
+              <Logo tone="light" showTagline />
             </Link>
-            <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-navy-200">
+            <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-ink-soft">
               {siteConfig.description}
             </p>
-            <p className="mt-5 font-display text-sm font-medium text-accent-400">
+            <p className="mt-5 font-display text-sm font-medium text-accent-700">
               « {siteConfig.slogan} »
             </p>
 
             {socialEntries.length > 0 ? (
               <div className="mt-7">
-                <p className="font-mono text-[0.65rem] uppercase tracking-[0.22em] text-white/40">
+                <p className="font-mono text-[0.65rem] uppercase tracking-[0.22em] text-navy-900/45">
                   Réseaux sociaux
                 </p>
                 <ul className="mt-3 flex flex-wrap gap-2">
@@ -64,7 +64,7 @@ export function Footer() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${siteConfig.name} sur ${socialLabels[name]}`}
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-white/[0.03] text-white/70 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-500/60 hover:bg-accent-500 hover:text-navy-950"
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-navy-900/12 bg-white text-navy-600 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-500/60 hover:bg-accent-500 hover:text-navy-950"
                       >
                         <SocialIcon name={name} className="h-[1.05rem] w-[1.05rem]" />
                       </a>
@@ -78,7 +78,7 @@ export function Footer() {
           {/* Colonnes de liens */}
           <div className="grid gap-10 sm:grid-cols-2 lg:col-span-8 xl:grid-cols-[0.78fr_1.02fr_1.05fr_1.15fr] xl:gap-10">
             <div>
-              <h2 className="font-mono text-[0.65rem] font-medium uppercase tracking-[0.22em] text-white/40">
+              <h2 className="font-mono text-[0.65rem] font-medium uppercase tracking-[0.22em] text-navy-900/45">
                 Navigation
               </h2>
               <ul className="mt-4 space-y-2.5 text-sm">
@@ -86,7 +86,7 @@ export function Footer() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="link-underline text-navy-200 transition-colors hover:text-white"
+                      className="link-underline text-navy-700 transition-colors hover:text-navy-950"
                     >
                       {item.label}
                     </Link>
@@ -96,7 +96,7 @@ export function Footer() {
             </div>
 
             <div>
-              <h2 className="font-mono text-[0.65rem] font-medium uppercase tracking-[0.22em] text-white/40">
+              <h2 className="font-mono text-[0.65rem] font-medium uppercase tracking-[0.22em] text-navy-900/45">
                 Expertises
               </h2>
               <ul className="mt-4 space-y-2.5 text-sm">
@@ -104,7 +104,7 @@ export function Footer() {
                   <li key={expertise.slug}>
                     <Link
                       href={`/expertises/${expertise.slug}`}
-                      className="link-underline text-navy-200 transition-colors hover:text-white"
+                      className="link-underline text-navy-700 transition-colors hover:text-navy-950"
                     >
                       {expertise.shortTitle}
                     </Link>
@@ -113,7 +113,7 @@ export function Footer() {
                 <li>
                   <Link
                     href="/expertises"
-                    className="inline-flex items-center gap-1.5 whitespace-nowrap font-medium text-accent-400 transition-colors hover:text-accent-300"
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap font-medium text-accent-700 transition-colors hover:text-accent-600"
                   >
                     Toutes nos expertises
                     <span aria-hidden="true">→</span>
@@ -123,7 +123,7 @@ export function Footer() {
             </div>
 
             <div>
-              <h2 className="font-mono text-[0.65rem] font-medium uppercase tracking-[0.22em] text-white/40">
+              <h2 className="font-mono text-[0.65rem] font-medium uppercase tracking-[0.22em] text-navy-900/45">
                 Produits
               </h2>
               <ul className="mt-4 space-y-2.5 text-sm">
@@ -133,14 +133,14 @@ export function Footer() {
                         ainsi collée au nom du produit même lorsqu’il passe sur deux lignes. */}
                     <Link
                       href={`/solutions/${product.slug}`}
-                      className="link-underline text-navy-200 transition-colors hover:text-white"
+                      className="link-underline text-navy-700 transition-colors hover:text-navy-950"
                     >
                       {product.name}
                       {product.status === "live" ? (
                         <span
                           aria-label="En ligne"
                           title="En ligne"
-                          className="ml-2 inline-block h-1.5 w-1.5 -translate-y-px rounded-full bg-emerald-400 align-middle"
+                          className="ml-2 inline-block h-1.5 w-1.5 -translate-y-px rounded-full bg-emerald-500 align-middle"
                         />
                       ) : null}
                     </Link>
@@ -149,7 +149,7 @@ export function Footer() {
                 <li>
                   <Link
                     href="/solutions"
-                    className="inline-flex items-center gap-1.5 whitespace-nowrap font-medium text-accent-400 transition-colors hover:text-accent-300"
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap font-medium text-accent-700 transition-colors hover:text-accent-600"
                   >
                     Toutes nos solutions
                     <span aria-hidden="true">→</span>
@@ -159,14 +159,14 @@ export function Footer() {
             </div>
 
             <div>
-              <h2 className="font-mono text-[0.65rem] font-medium uppercase tracking-[0.22em] text-white/40">
+              <h2 className="font-mono text-[0.65rem] font-medium uppercase tracking-[0.22em] text-navy-900/45">
                 Coordonnées
               </h2>
-              <ul className="mt-4 space-y-3 text-sm text-navy-200">
+              <ul className="mt-4 space-y-3 text-sm text-navy-700">
                 <li>
                   <a
                     href={`mailto:${contact.email}`}
-                    className="link-underline break-words transition-colors hover:text-white"
+                    className="link-underline break-words transition-colors hover:text-navy-950"
                   >
                     {contact.email}
                   </a>
@@ -175,7 +175,7 @@ export function Footer() {
                   <li>
                     <a
                       href={`tel:${contact.phone.replace(/\s+/g, "")}`}
-                      className="link-underline transition-colors hover:text-white"
+                      className="link-underline transition-colors hover:text-navy-950"
                     >
                       {contact.phone}
                     </a>
@@ -190,20 +190,20 @@ export function Footer() {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 transition-colors hover:text-white"
+                      className="inline-flex items-center gap-2 transition-colors hover:text-navy-950"
                     >
-                      <SocialIcon name="whatsapp" className="h-4 w-4 text-emerald-400" />
+                      <SocialIcon name="whatsapp" className="h-4 w-4 text-emerald-600" />
                       WhatsApp
                     </a>
                   </li>
                 ) : null}
                 {isConfigured(contact.address) ? (
-                  <li className="text-navy-300">{contact.address}</li>
+                  <li className="text-ink-soft">{contact.address}</li>
                 ) : null}
                 <li className="pt-1">
                   <Link
                     href="/contact"
-                    className="inline-flex items-center gap-1.5 font-medium text-accent-400 transition-colors hover:text-accent-300"
+                    className="inline-flex items-center gap-1.5 font-medium text-accent-700 transition-colors hover:text-accent-600"
                   >
                     Démarrer un projet
                     <span aria-hidden="true">→</span>
@@ -214,14 +214,14 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-5 border-t border-white/10 py-7 text-[0.78rem] text-white/45 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-14 flex flex-col gap-5 border-t border-navy-900/10 py-7 text-[0.78rem] text-ink-soft lg:flex-row lg:items-center lg:justify-between">
           <p>
             © {year} {siteConfig.name}. Tous droits réservés.
           </p>
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {legalLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="transition-colors hover:text-white">
+                <Link href={link.href} className="transition-colors hover:text-navy-950">
                   {link.label}
                 </Link>
               </li>

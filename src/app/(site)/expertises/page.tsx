@@ -71,20 +71,20 @@ export default function ExpertisesPage() {
                     className="glass-card group flex h-full flex-col rounded-[24px] p-6 transition-all duration-500 hover:-translate-y-1 hover:border-accent-500/40 hover:shadow-lift"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-accent-500/25 bg-accent-500/10 text-accent-300 transition-colors duration-300 group-hover:bg-accent-500 group-hover:text-navy-950">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-accent-500/25 bg-accent-500/10 text-accent-700 transition-colors duration-300 group-hover:bg-accent-500 group-hover:text-navy-950">
                         <Icon name={pole.icon} className="h-5 w-5" />
                       </span>
-                      <span className="font-mono text-[0.64rem] tracking-[0.2em] text-navy-300">
+                      <span className="font-mono text-[0.64rem] tracking-[0.2em] text-ink-soft">
                         {pole.number} / 04
                       </span>
                     </div>
-                    <h2 className="mt-5 font-display text-[1.12rem] font-semibold leading-snug tracking-[-0.02em] text-white">
+                    <h2 className="mt-5 font-display text-[1.12rem] font-semibold leading-snug tracking-[-0.02em] text-navy-900">
                       {pole.title}
                     </h2>
                     <p className="mt-2 text-[0.86rem] leading-relaxed text-ink-soft">
                       {pole.shortDescription}
                     </p>
-                    <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[0.8rem] font-semibold text-accent-400">
+                    <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[0.8rem] font-semibold text-accent-700">
                       {getExpertisesByPole(pole.id).length} domaine
                       {getExpertisesByPole(pole.id).length > 1 ? "s" : ""}
                       <ArrowRight
@@ -104,17 +104,17 @@ export default function ExpertisesPage() {
                 return (
                   <div key={pole.id} id={`pole-${pole.id}`} className="scroll-mt-40">
                     <Reveal>
-                      <div className="flex flex-col gap-5 border-b border-white/10 pb-7 sm:flex-row sm:items-end sm:justify-between">
+                      <div className="flex flex-col gap-5 border-b border-navy-900/10 pb-7 sm:flex-row sm:items-end sm:justify-between">
                         <div className="max-w-2xl">
-                          <p className="eyebrow text-accent-400">Pôle {pole.number}</p>
-                          <h2 className="mt-4 font-display text-[1.9rem] font-semibold leading-[1.1] tracking-[-0.035em] text-white sm:text-[2.35rem]">
+                          <p className="eyebrow text-accent-700">Pôle {pole.number}</p>
+                          <h2 className="mt-4 font-display text-[1.9rem] font-semibold leading-[1.1] tracking-[-0.035em] text-navy-900 sm:text-[2.35rem]">
                             {pole.title}
                           </h2>
                           <p className="mt-3 text-[0.98rem] leading-relaxed text-ink-soft">
                             {pole.shortDescription}
                           </p>
                         </div>
-                        <span className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-navy-100 sm:flex">
+                        <span className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-navy-900/10 bg-white text-navy-700 sm:flex">
                           <Icon name={pole.icon} className="h-7 w-7" />
                         </span>
                       </div>
@@ -131,27 +131,27 @@ export default function ExpertisesPage() {
                             {/* En-tête du domaine */}
                             <div className="flex flex-col gap-4 p-7 sm:flex-row sm:items-start sm:justify-between sm:gap-8 lg:p-10 lg:pb-8">
                               <div className="flex items-start gap-4 sm:gap-5">
-                                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-accent-500/25 bg-accent-500/10 text-accent-300 shadow-[0_16px_30px_-16px_rgba(242,147,58,0.55)]">
+                                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-accent-500/25 bg-accent-500/10 text-accent-700 shadow-[0_16px_30px_-18px_rgba(242,147,58,0.45)]">
                                   <Icon name={expertise.icon} className="h-6 w-6" />
                                 </span>
                                 <div>
-                                  <p className="font-mono text-[0.64rem] uppercase tracking-[0.2em] text-accent-300">
+                                  <p className="font-mono text-[0.64rem] uppercase tracking-[0.2em] text-accent-700">
                                     Domaine {expertise.number} · {pole.title}
                                   </p>
                                   <h3
                                     id={`${expertise.slug}-title`}
-                                    className="mt-2 font-display text-[1.5rem] font-semibold leading-[1.15] tracking-[-0.03em] text-white sm:text-[1.85rem]"
+                                    className="mt-2 font-display text-[1.5rem] font-semibold leading-[1.15] tracking-[-0.03em] text-navy-900 sm:text-[1.85rem]"
                                   >
                                     {expertise.title}
                                   </h3>
-                                  <p className="mt-2 max-w-2xl text-[0.95rem] font-medium leading-relaxed text-navy-100">
+                                  <p className="mt-2 max-w-2xl text-[0.95rem] font-medium leading-relaxed text-navy-700">
                                     {expertise.tagline}
                                   </p>
                                 </div>
                               </div>
                               <Link
                                 href={`/expertises/${expertise.slug}`}
-                                className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-[0.8rem] font-semibold text-white backdrop-blur-md transition-all duration-300 hover:border-accent-400/60 hover:bg-accent-500/15 hover:text-accent-100"
+                                className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-navy-900/15 bg-white px-4 py-2 text-[0.8rem] font-semibold text-navy-900 backdrop-blur-md transition-all duration-300 hover:border-accent-500/50 hover:bg-accent-500/10 hover:text-navy-950"
                               >
                                 Fiche complète
                                 <ArrowUpRight
@@ -161,7 +161,7 @@ export default function ExpertisesPage() {
                               </Link>
                             </div>
 
-                            <div className="grid border-t border-white/[0.08] lg:grid-cols-12">
+                            <div className="grid border-t border-navy-900/10 lg:grid-cols-12">
                               {/* Description et prestations */}
                               <div className="p-7 sm:p-8 lg:col-span-7 lg:p-10">
                                 <div className="space-y-4">
@@ -175,14 +175,14 @@ export default function ExpertisesPage() {
                                   ))}
                                 </div>
 
-                                <h4 className="mt-8 font-mono text-[0.64rem] uppercase tracking-[0.22em] text-navy-300">
+                                <h4 className="mt-8 font-mono text-[0.64rem] uppercase tracking-[0.22em] text-ink-soft">
                                   Ce que nous prenons en charge
                                 </h4>
                                 <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
                                   {expertise.services.map((service) => (
                                     <li
                                       key={service}
-                                      className="flex items-start gap-2.5 text-[0.89rem] leading-snug text-white"
+                                      className="flex items-start gap-2.5 text-[0.89rem] leading-snug text-navy-800"
                                     >
                                       <span className="mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-accent-500 text-navy-950">
                                         <Check aria-hidden="true" className="h-2.5 w-2.5" strokeWidth={3} />
@@ -194,16 +194,16 @@ export default function ExpertisesPage() {
                               </div>
 
                               {/* Applications concrètes */}
-                              <div className="relative isolate overflow-hidden border-t border-white/[0.08] bg-[#060d1c]/55 p-7 sm:p-8 lg:col-span-5 lg:border-l lg:border-t-0 lg:p-10">
+                              <div className="relative isolate overflow-hidden border-t border-navy-900/10 bg-[#eef3fb] p-7 sm:p-8 lg:col-span-5 lg:border-l lg:border-t-0 lg:p-10">
                                 <TechBackdrop variant="network" seed={95} stars={12} glow="warm" />
-                                <h4 className="font-mono text-[0.64rem] uppercase tracking-[0.22em] text-accent-400">
+                                <h4 className="font-mono text-[0.64rem] uppercase tracking-[0.22em] text-accent-700">
                                   Applications concrètes
                                 </h4>
                                 <ul className="mt-4 space-y-2.5">
                                   {expertise.applications.map((application) => (
                                     <li
                                       key={application}
-                                      className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3 text-[0.88rem] leading-snug text-white"
+                                      className="flex items-start gap-3 rounded-2xl border border-navy-900/10 bg-white/80 px-4 py-3 text-[0.88rem] leading-snug text-navy-800"
                                     >
                                       <span
                                         aria-hidden="true"
@@ -215,14 +215,14 @@ export default function ExpertisesPage() {
                                 </ul>
 
                                 <div className="mt-6">
-                                  <p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-navy-300">
+                                  <p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-ink-soft">
                                     Technologies &amp; outils
                                   </p>
                                   <ul className="mt-2.5 flex flex-wrap gap-1.5">
                                     {expertise.technologies.map((technology) => (
                                       <li
                                         key={technology}
-                                        className="rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-1 font-mono text-[0.64rem] text-navy-200"
+                                        className="rounded-full border border-navy-900/10 bg-white px-2.5 py-1 font-mono text-[0.64rem] text-navy-700"
                                       >
                                         {technology}
                                       </li>
@@ -240,7 +240,7 @@ export default function ExpertisesPage() {
                                   </Button>
                                   <Link
                                     href={`/expertises/${expertise.slug}`}
-                                    className="link-underline text-[0.82rem] font-semibold text-navy-100 transition-colors hover:text-accent-300"
+                                    className="link-underline text-[0.82rem] font-semibold text-navy-700 transition-colors hover:text-accent-700"
                                   >
                                     En savoir plus
                                   </Link>
@@ -257,10 +257,10 @@ export default function ExpertisesPage() {
             </div>
 
             {/* Questions fréquentes */}
-            <div className="mt-20 grid gap-10 border-t border-white/10 pt-16 lg:mt-24 lg:grid-cols-12 lg:gap-14">
+            <div className="mt-20 grid gap-10 border-t border-navy-900/10 pt-16 lg:mt-24 lg:grid-cols-12 lg:gap-14">
               <div className="lg:col-span-5">
-                <p className="eyebrow text-accent-400">Questions fréquentes</p>
-                <h2 className="mt-5 font-display text-[1.9rem] font-semibold leading-[1.1] tracking-[-0.035em] text-white sm:text-[2.3rem]">
+                <p className="eyebrow text-accent-700">Questions fréquentes</p>
+                <h2 className="mt-5 font-display text-[1.9rem] font-semibold leading-[1.1] tracking-[-0.035em] text-navy-900 sm:text-[2.3rem]">
                   Vous vous posez peut-être ces questions.
                 </h2>
                 <p className="mt-4 text-[0.96rem] leading-relaxed text-ink-soft">

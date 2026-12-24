@@ -53,12 +53,12 @@ export default function ActualitesPage() {
         <div className="shell relative">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="eyebrow text-accent-400">Le journal</p>
-              <h2 className="mt-4 font-display text-[1.8rem] font-semibold leading-tight tracking-[-0.035em] text-white sm:text-[2.2rem]">
+              <p className="eyebrow text-accent-700">Le journal</p>
+              <h2 className="mt-4 font-display text-[1.8rem] font-semibold leading-tight tracking-[-0.035em] text-navy-900 sm:text-[2.2rem]">
                 Nos derniers articles
               </h2>
             </div>
-            <p className="font-mono text-[0.64rem] uppercase tracking-[0.2em] text-navy-300">
+            <p className="font-mono text-[0.64rem] uppercase tracking-[0.2em] text-ink-soft">
               {String(posts.length).padStart(2, "0")} articles · Rédigés par l’équipe
             </p>
           </div>
@@ -72,12 +72,12 @@ export default function ActualitesPage() {
           </div>
 
           <div className="glass-chip mt-12 rounded-[24px] px-6 py-5 text-[0.9rem] leading-relaxed text-ink-soft">
-            <strong className="font-semibold text-white">À propos de ce journal :</strong> les
+            <strong className="font-semibold text-navy-900">À propos de ce journal :</strong> les
             articles publiés ici reflètent l’expérience et l’avis de l’équipe MIXPRO-SERVICE. Ils ne
             remplacent pas un accompagnement adapté à votre situation ; pour cela,{" "}
             <a
               href="/contact"
-              className="font-semibold text-white underline decoration-accent-500/60 underline-offset-4 transition-colors hover:text-accent-300"
+              className="font-semibold text-navy-900 underline decoration-accent-500/60 underline-offset-4 transition-colors hover:text-accent-700"
             >
               parlons de votre projet
             </a>

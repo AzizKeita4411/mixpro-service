@@ -44,16 +44,16 @@ export function ExpertisesPreview() {
             return (
               <Reveal key={pole.id} delay={0.06 * index}>
                 <article className="group glass-card relative flex h-full flex-col overflow-hidden rounded-[28px] transition-all duration-500 hover:-translate-y-1.5 hover:border-accent-500/35 hover:shadow-lift">
-                  <div className="relative h-[210px] overflow-hidden bg-[#060c1a]">
+                  <div className="relative h-[210px] overflow-hidden bg-[#eef3fb]">
                     <PoleIllustration
                       type={pole.illustration}
                       className="transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]"
                     />
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent"
+                      className="absolute inset-0 bg-gradient-to-t from-white/55 via-transparent to-transparent"
                     />
-                    <span className="absolute left-6 top-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-navy-950/55 px-3 py-1 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-white/70 backdrop-blur-md">
+                    <span className="absolute left-6 top-5 inline-flex items-center gap-2 rounded-full border border-navy-900/12 bg-white/85 px-3 py-1 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-navy-700 backdrop-blur-md">
                       Pôle {pole.number}
                     </span>
                   </div>
@@ -62,12 +62,12 @@ export function ExpertisesPreview() {
                     <h3 className="font-display text-[1.45rem] font-semibold leading-tight tracking-[-0.03em] text-ink sm:text-[1.6rem]">
                       <Link
                         href={pole.href}
-                        className="inline-flex items-start gap-2 transition-colors hover:text-accent-300"
+                        className="inline-flex items-start gap-2 transition-colors hover:text-accent-700"
                       >
                         {pole.title}
                         <ArrowUpRight
                           aria-hidden="true"
-                          className="mt-1 h-4 w-4 shrink-0 text-navy-300 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-300"
+                          className="mt-1 h-4 w-4 shrink-0 text-navy-400 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-600"
                         />
                       </Link>
                     </h3>
@@ -80,9 +80,9 @@ export function ExpertisesPreview() {
                         <li key={expertise.slug}>
                           <Link
                             href={`/expertises/${expertise.slug}`}
-                            className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[0.8rem] font-medium text-navy-100 transition-all duration-300 hover:border-accent-500/50 hover:bg-accent-500/15 hover:text-accent-100"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-navy-900/10 bg-white/70 px-3.5 py-1.5 text-[0.8rem] font-medium text-navy-700 transition-all duration-300 hover:border-accent-500/50 hover:bg-accent-500/10 hover:text-accent-800"
                           >
-                            <span className="font-mono text-[0.62rem] text-accent-400">
+                            <span className="font-mono text-[0.62rem] text-accent-700">
                               {expertise.number}
                             </span>
                             {expertise.shortTitle}

@@ -64,7 +64,7 @@ export function Header() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-500",
         solid
-          ? "border-b border-white/[0.08] bg-navy-950/85 shadow-[0_12px_40px_-20px_rgba(0,0,0,0.7)] backdrop-blur-xl"
+          ? "border-b border-navy-900/10 bg-white/85 shadow-[0_12px_40px_-24px_rgba(20,33,61,0.28)] backdrop-blur-xl"
           : "border-b border-transparent bg-transparent",
       )}
     >
@@ -75,7 +75,7 @@ export function Header() {
           className="relative z-50 rounded-xl"
           onClick={closeMenu}
         >
-          <Logo tone="dark" />
+          <Logo tone="light" />
         </Link>
 
         <nav aria-label="Navigation principale" className="hidden items-center gap-0.5 xl:flex">
@@ -88,7 +88,7 @@ export function Header() {
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "relative rounded-full px-3.5 py-2 text-[0.875rem] font-medium transition-colors duration-300",
-                  active ? "text-white" : "text-white/65 hover:text-white",
+                  active ? "text-navy-900" : "text-navy-700 hover:text-navy-950",
                 )}
               >
                 {item.label}
@@ -122,7 +122,7 @@ export function Header() {
           aria-controls="mobile-menu"
           aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
           onClick={() => setOpen((value) => !value)}
-          className="relative z-50 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white backdrop-blur transition-colors hover:border-white/35 hover:bg-white/[0.1] xl:hidden"
+          className="relative z-50 inline-flex h-11 w-11 items-center justify-center rounded-full border border-navy-900/15 bg-white/70 text-navy-900 backdrop-blur transition-colors hover:border-navy-900/35 hover:bg-white xl:hidden"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -140,12 +140,12 @@ export function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-x-0 bottom-0 top-[76px] z-40 overflow-y-auto overscroll-contain bg-navy-950 xl:hidden"
+            className="fixed inset-x-0 bottom-0 top-[76px] z-40 overflow-y-auto overscroll-contain bg-white xl:hidden"
           >
             <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-              <div className="absolute inset-0 bg-blueprint-dark opacity-50" />
-              <div className="absolute -right-24 top-10 h-80 w-80 rounded-full bg-accent-500/15 blur-[100px]" />
-              <div className="absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-[#2E6FE3]/20 blur-[110px]" />
+              <div className="absolute inset-0 bg-blueprint-dark opacity-60" />
+              <div className="absolute -right-24 top-10 h-80 w-80 rounded-full bg-accent-500/10 blur-[100px]" />
+              <div className="absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-[#2E6FE3]/10 blur-[110px]" />
             </div>
 
             <div className="shell relative flex min-h-full flex-col py-8">
@@ -163,7 +163,7 @@ export function Header() {
                           duration: 0.4,
                           ease: [0.22, 1, 0.36, 1],
                         }}
-                        className="border-b border-white/[0.07]"
+                        className="border-b border-navy-900/10"
                       >
                         <Link
                           href={item.href}
@@ -178,7 +178,7 @@ export function Header() {
                             <span
                               className={cn(
                                 "font-display text-[1.65rem] font-medium leading-tight tracking-[-0.03em] transition-colors sm:text-3xl",
-                                active ? "text-accent-400" : "text-white group-hover:text-accent-300",
+                                active ? "text-accent-600" : "text-navy-900 group-hover:text-accent-600",
                               )}
                             >
                               {item.label}
@@ -186,7 +186,7 @@ export function Header() {
                           </span>
                           <ArrowUpRight
                             aria-hidden="true"
-                            className="h-5 w-5 text-white/30 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-400"
+                            className="h-5 w-5 text-navy-900/35 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-600"
                           />
                         </Link>
                       </motion.li>
@@ -229,15 +229,15 @@ export function Header() {
                 ) : null}
               </motion.div>
 
-              <div className="mt-auto flex flex-col gap-2 border-t border-white/10 pt-5 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
+              <div className="mt-auto flex flex-col gap-2 border-t border-navy-900/10 pt-5 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between">
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  className="inline-flex items-center gap-2 transition-colors hover:text-white"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-navy-950"
                 >
-                  <Mail aria-hidden="true" className="h-4 w-4 text-accent-400" />
+                  <Mail aria-hidden="true" className="h-4 w-4 text-accent-600" />
                   {siteConfig.contact.email}
                 </a>
-                <span className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-white/35">
+                <span className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-navy-900/40">
                   {siteConfig.slogan}
                 </span>
               </div>

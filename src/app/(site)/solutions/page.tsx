@@ -81,19 +81,19 @@ export default function SolutionsPage() {
           {/* Légende honnête */}
           <div className="mt-12 grid gap-4 md:grid-cols-2">
             <Reveal className="h-full">
-              <div className="flex h-full gap-4 rounded-[24px] border border-emerald-400/25 bg-emerald-400/10 p-6">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-400/15 text-emerald-300">
+              <div className="flex h-full gap-4 rounded-[24px] border border-emerald-500/25 bg-emerald-500/10 p-6">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-700">
                   <CheckCircle2 aria-hidden="true" className="h-5 w-5" />
                 </span>
                 <div>
-                  <h2 className="font-display text-[1.08rem] font-semibold tracking-[-0.02em] text-white">
+                  <h2 className="font-display text-[1.08rem] font-semibold tracking-[-0.02em] text-navy-900">
                     Réalisations en ligne
                   </h2>
                   <p className="mt-2 text-[0.9rem] leading-relaxed text-ink-soft">
-                    <strong className="font-semibold text-white">KOPAR</strong>,{" "}
-                    <strong className="font-semibold text-white">FACTURO</strong>,{" "}
-                    <strong className="font-semibold text-white">OMNIA AI</strong> et{" "}
-                    <strong className="font-semibold text-white">Gestion Colombophile Sénégal</strong>{" "}
+                    <strong className="font-semibold text-navy-900">KOPAR</strong>,{" "}
+                    <strong className="font-semibold text-navy-900">FACTURO</strong>,{" "}
+                    <strong className="font-semibold text-navy-900">OMNIA AI</strong> et{" "}
+                    <strong className="font-semibold text-navy-900">Gestion Colombophile Sénégal</strong>{" "}
                     sont des produits disponibles en ligne. Les informations présentées sont issues
                     de leurs sites officiels respectifs.
                   </p>
@@ -102,15 +102,15 @@ export default function SolutionsPage() {
             </Reveal>
             <Reveal delay={0.06} className="h-full">
               <div className="flex h-full gap-4 rounded-[24px] border border-accent-500/25 bg-accent-500/10 p-6">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-accent-500/15 text-accent-400">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-accent-500/15 text-accent-700">
                   <FlaskConical aria-hidden="true" className="h-5 w-5" />
                 </span>
                 <div>
-                  <h2 className="font-display text-[1.08rem] font-semibold tracking-[-0.02em] text-white">
+                  <h2 className="font-display text-[1.08rem] font-semibold tracking-[-0.02em] text-navy-900">
                     Concept en développement
                   </h2>
                   <p className="mt-2 text-[0.9rem] leading-relaxed text-ink-soft">
-                    <strong className="font-semibold text-white">LIFELINK</strong> est un projet en
+                    <strong className="font-semibold text-navy-900">LIFELINK</strong> est un projet en
                     cours de conception et de développement chez MIXPRO-SERVICE. Il n’est pas encore
                     disponible et aucune date de lancement n’est communiquée.
                   </p>
@@ -122,14 +122,14 @@ export default function SolutionsPage() {
       </section>
 
       {/* Passerelle vers l’expertise */}
-      <section className="relative isolate overflow-hidden border-y border-white/[0.06] bg-mist/45 py-16 backdrop-blur-[2px] sm:py-20">
+      <section className="relative isolate overflow-hidden border-y border-navy-900/10 bg-mist/45 py-16 backdrop-blur-[2px] sm:py-20">
         <TechBackdrop variant="orbit" seed={119} stars={26} />
         <div className="shell relative">
           <Reveal>
             <div className="glass-card grid items-center gap-8 rounded-[32px] p-7 sm:p-10 lg:grid-cols-12">
               <div className="lg:col-span-8">
-                <p className="eyebrow text-accent-400">Vous avez une idée de produit ?</p>
-                <h2 className="mt-4 font-display text-[1.7rem] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[2.1rem]">
+                <p className="eyebrow text-accent-700">Vous avez une idée de produit ?</p>
+                <h2 className="mt-4 font-display text-[1.7rem] font-semibold leading-[1.12] tracking-[-0.03em] text-navy-900 sm:text-[2.1rem]">
                   Nous concevons aussi votre plateforme, du cadrage au lancement.
                 </h2>
                 <p className="mt-3 max-w-2xl text-[0.96rem] leading-relaxed text-ink-soft">
@@ -144,7 +144,7 @@ export default function SolutionsPage() {
                 </Button>
                 <Link
                   href="/contact"
-                  className="link-underline text-sm font-semibold text-navy-100 transition-colors hover:text-accent-300"
+                  className="link-underline text-sm font-semibold text-navy-700 transition-colors hover:text-accent-700"
                 >
                   Discuter d’un projet de produit
                 </Link>

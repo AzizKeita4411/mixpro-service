@@ -77,7 +77,7 @@ export default function AboutPage() {
                 />
                 <Reveal delay={0.12}>
                   <div className="glass-card mt-8 rounded-3xl p-6">
-                    <p className="font-mono text-[0.64rem] uppercase tracking-[0.22em] text-accent-400">
+                    <p className="font-mono text-[0.64rem] uppercase tracking-[0.22em] text-accent-700">
                       En quelques repères
                     </p>
                     <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-5">
@@ -85,7 +85,7 @@ export default function AboutPage() {
                         <div key={figure.label}>
                           <dt className="sr-only">{figure.label}</dt>
                           <dd>
-                            <span className="block font-display text-[2rem] font-semibold leading-none tracking-[-0.04em] text-white">
+                            <span className="block font-display text-[2rem] font-semibold leading-none tracking-[-0.04em] text-navy-900">
                               {figure.value}
                             </span>
                             <span className="mt-2 block text-[0.8rem] leading-snug text-ink-soft">
@@ -107,7 +107,7 @@ export default function AboutPage() {
                     <p
                       className={
                         index === 0
-                          ? "text-[1.1rem] font-medium leading-[1.8] text-white sm:text-[1.2rem]"
+                          ? "text-[1.1rem] font-medium leading-[1.8] text-navy-900 sm:text-[1.2rem]"
                           : "text-[1rem] leading-[1.85] text-ink-soft sm:text-[1.05rem]"
                       }
                     >
@@ -122,13 +122,13 @@ export default function AboutPage() {
                 {missionVision.map((item, index) => (
                   <Reveal key={item.label} delay={0.08 * index} className="h-full">
                     <article className="glass-card group relative flex h-full flex-col overflow-hidden rounded-[26px] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-accent-500/35 hover:shadow-lift">
-                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-accent-500/25 bg-accent-500/10 text-accent-300 transition-colors duration-300 group-hover:bg-accent-500 group-hover:text-navy-950">
+                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-accent-500/25 bg-accent-500/10 text-accent-700 transition-colors duration-300 group-hover:bg-accent-500 group-hover:text-navy-950">
                         <Icon name={item.icon} className="h-5 w-5" />
                       </span>
-                      <p className="mt-6 font-mono text-[0.64rem] uppercase tracking-[0.22em] text-accent-300">
+                      <p className="mt-6 font-mono text-[0.64rem] uppercase tracking-[0.22em] text-accent-700">
                         {item.label}
                       </p>
-                      <h3 className="mt-2 font-display text-[1.3rem] font-semibold leading-snug tracking-[-0.025em] text-white">
+                      <h3 className="mt-2 font-display text-[1.3rem] font-semibold leading-snug tracking-[-0.025em] text-navy-900">
                         {item.title}
                       </h3>
                       <p className="mt-3 text-[0.93rem] leading-relaxed text-ink-soft">
@@ -144,9 +144,9 @@ export default function AboutPage() {
       </section>
 
       {/* Le fondateur */}
-      <section className="relative isolate overflow-hidden py-20 text-white sm:py-24 lg:py-28">
+      <section className="relative isolate overflow-hidden py-20 text-navy-900 sm:py-24 lg:py-28">
         <TechBackdrop variant="network" seed={45} stars={40} />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-navy-900/10 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-accent-500/25 to-transparent" />
 
         <div className="shell relative grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
@@ -161,7 +161,7 @@ export default function AboutPage() {
                 aria-hidden="true"
                 className="absolute -right-5 -top-5 -z-10 h-28 w-28 bg-dots-dark opacity-70"
               />
-              <figure className="relative overflow-hidden rounded-[30px] border border-white/10 bg-navy-900 shadow-[0_50px_90px_-30px_rgba(0,0,0,0.85)]">
+              <figure className="relative overflow-hidden rounded-[30px] border border-navy-900/10 bg-navy-50 shadow-[0_50px_90px_-40px_rgba(20,33,61,0.28)]">
                 <img
                   src={founder.photo}
                   alt={`${founder.name}, ${founder.role.toLowerCase()}, en costume bleu nuit portant le logo MIXPRO-SERVICE`}
@@ -194,7 +194,7 @@ export default function AboutPage() {
 
           <div className="lg:col-span-7">
             <Reveal>
-              <p className="eyebrow text-accent-400">Le fondateur</p>
+              <p className="eyebrow text-accent-700">Le fondateur</p>
             </Reveal>
             <Reveal delay={0.06}>
               <h2 className="mt-5 font-display text-[2.1rem] font-semibold leading-[1.08] tracking-[-0.035em] sm:text-[2.7rem] lg:text-[3rem]">
@@ -202,12 +202,12 @@ export default function AboutPage() {
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
-              <p className="mt-3 font-mono text-[0.7rem] uppercase tracking-[0.22em] text-accent-400">
+              <p className="mt-3 font-mono text-[0.7rem] uppercase tracking-[0.22em] text-accent-700">
                 Entrepreneur · Porteur de projets · {founder.role}
               </p>
             </Reveal>
             <Reveal delay={0.16}>
-              <div className="mt-7 space-y-5 text-[1rem] leading-[1.85] text-navy-200 sm:text-[1.05rem]">
+              <div className="mt-7 space-y-5 text-[1rem] leading-[1.85] text-ink-soft sm:text-[1.05rem]">
                 <p>
                   Abdou Aziz Keita est entrepreneur et porteur de projets. Il fonde MIXPRO-SERVICE
                   avec une ambition : réunir sous un même toit le développement, l’intelligence
@@ -223,10 +223,10 @@ export default function AboutPage() {
             </Reveal>
             <Reveal delay={0.22}>
               <blockquote className="mt-8 border-l-2 border-accent-500 pl-5">
-                <p className="font-display text-[1.25rem] font-medium leading-snug tracking-[-0.02em] text-white sm:text-[1.45rem]">
+                <p className="font-display text-[1.25rem] font-medium leading-snug tracking-[-0.02em] text-navy-900 sm:text-[1.45rem]">
                   « {siteConfig.slogan} »
                 </p>
-                <footer className="mt-2 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-white/40">
+                <footer className="mt-2 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-ink-soft">
                   {founder.name} — {founder.role}
                 </footer>
               </blockquote>
@@ -265,14 +265,14 @@ export default function AboutPage() {
               <Reveal key={value.number} delay={0.05 * index} className="h-full">
                 <article className="glass-card group relative flex h-full flex-col overflow-hidden rounded-[26px] p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-accent-500/35 hover:shadow-lift">
                   <div className="flex items-start justify-between gap-4">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-accent-500/25 bg-accent-500/10 text-accent-300 transition-colors duration-300 group-hover:bg-accent-500 group-hover:text-navy-950">
+                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-accent-500/25 bg-accent-500/10 text-accent-700 transition-colors duration-300 group-hover:bg-accent-500 group-hover:text-navy-950">
                       <Icon name={value.icon} className="h-5 w-5" />
                     </span>
-                    <span className="font-display text-[2.2rem] font-bold leading-none tracking-[-0.05em] text-white/20 transition-colors duration-300 group-hover:text-accent-300">
+                    <span className="font-display text-[2.2rem] font-bold leading-none tracking-[-0.05em] text-navy-900/20 transition-colors duration-300 group-hover:text-accent-600">
                       {value.number}
                     </span>
                   </div>
-                  <h3 className="mt-6 font-display text-[1.25rem] font-semibold tracking-[-0.02em] text-white">
+                  <h3 className="mt-6 font-display text-[1.25rem] font-semibold tracking-[-0.02em] text-navy-900">
                     {value.title}
                   </h3>
                   <p className="mt-3 text-[0.93rem] leading-relaxed text-ink-soft">{value.text}</p>
@@ -284,7 +284,7 @@ export default function AboutPage() {
       </section>
 
       {/* Notre approche */}
-      <section className="relative isolate overflow-hidden border-y border-white/[0.06] bg-mist/45 py-20 backdrop-blur-[2px] sm:py-24 lg:py-28">
+      <section className="relative isolate overflow-hidden border-y border-navy-900/10 bg-mist/45 py-20 backdrop-blur-[2px] sm:py-24 lg:py-28">
         <TechBackdrop variant="data" seed={49} stars={24} />
         <div className="shell relative">
           <SectionHeading
@@ -302,11 +302,11 @@ export default function AboutPage() {
             {approachPillars.map((pillar, index) => (
               <Reveal key={pillar.number} delay={0.06 * index} className="h-full">
                 <article className="glass-card flex h-full gap-5 rounded-[26px] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-accent-500/35 hover:shadow-lift sm:gap-7 sm:p-8">
-                  <span className="font-display text-[2.4rem] font-bold leading-none tracking-[-0.05em] text-accent-400">
+                  <span className="font-display text-[2.4rem] font-bold leading-none tracking-[-0.05em] text-accent-700">
                     {pillar.number}
                   </span>
                   <div>
-                    <h3 className="font-display text-[1.25rem] font-semibold leading-snug tracking-[-0.025em] text-white">
+                    <h3 className="font-display text-[1.25rem] font-semibold leading-snug tracking-[-0.025em] text-navy-900">
                       {pillar.title}
                     </h3>
                     <p className="mt-2.5 text-[0.94rem] leading-relaxed text-ink-soft">
@@ -324,33 +324,33 @@ export default function AboutPage() {
       <section className="relative py-20 sm:py-24">
         <div className="shell relative">
           <Reveal>
-            <div className="grid overflow-hidden rounded-[32px] border border-accent-500/25 bg-[#070e1d] text-white shadow-[0_40px_100px_-40px_rgba(242,147,58,0.3)] lg:grid-cols-12">
-              <div className="relative isolate overflow-hidden p-8 sm:p-10 lg:col-span-5 lg:p-12">
+            <div className="grid overflow-hidden rounded-[32px] border border-accent-500/25 bg-white text-navy-900 shadow-[0_40px_100px_-48px_rgba(20,33,61,0.3)] lg:grid-cols-12">
+              <div className="relative isolate overflow-hidden bg-[#eef3fb] p-8 sm:p-10 lg:col-span-5 lg:p-12">
                 <TechBackdrop variant="aurora" seed={51} stars={24} glow="warm" />
-                <p className="eyebrow relative text-accent-400">Notre engagement</p>
+                <p className="eyebrow relative text-accent-700">Notre engagement</p>
                 <h2 className="mt-5 font-display text-[1.9rem] font-semibold leading-[1.1] tracking-[-0.035em] sm:text-[2.3rem]">
                   Une technologie enracinée dans les usages africains.
                 </h2>
-                <p className="mt-5 font-display text-[0.98rem] font-medium text-accent-300">
+                <p className="mt-5 font-display text-[0.98rem] font-medium text-accent-700">
                   « Nous concevons les solutions numériques de demain. »
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link
                     href="/realisations"
-                    className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-navy-950 shadow-[0_14px_34px_-16px_rgba(255,255,255,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-50"
+                    className="inline-flex items-center gap-2 rounded-full bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_14px_34px_-18px_rgba(11,20,40,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-500 hover:text-navy-950"
                   >
                     Voir nos réalisations
                     <ArrowRight aria-hidden="true" className="h-4 w-4" />
                   </Link>
                 </div>
               </div>
-              <div className="space-y-4 bg-white/[0.025] p-8 text-ink-soft sm:p-10 lg:col-span-7 lg:p-12">
+              <div className="space-y-4 p-8 text-ink-soft sm:p-10 lg:col-span-7 lg:p-12">
                 {africaEngagement.map((paragraph, index) => (
                   <p
                     key={paragraph}
                     className={
                       index === 0
-                        ? "text-[1rem] font-medium leading-[1.85] text-white sm:text-[1.05rem]"
+                        ? "text-[1rem] font-medium leading-[1.85] text-navy-900 sm:text-[1.05rem]"
                         : "text-[0.96rem] leading-[1.85]"
                     }
                   >

@@ -61,14 +61,14 @@ const serviceOptions = [
 const MESSAGE_MIN = 20;
 
 const fieldBase =
-  "w-full rounded-xl border bg-white/[0.04] px-4 text-[0.95rem] text-white shadow-none backdrop-blur-sm transition-all duration-200 placeholder:text-white/35 focus:outline-none focus:ring-4 disabled:cursor-not-allowed disabled:bg-white/[0.02] disabled:opacity-70";
+  "w-full rounded-xl border bg-white px-4 text-[0.95rem] text-navy-900 shadow-none backdrop-blur-sm transition-all duration-200 placeholder:text-navy-400 focus:outline-none focus:ring-4 disabled:cursor-not-allowed disabled:bg-navy-50 disabled:opacity-70";
 
 function fieldClass(hasError: boolean, ...extra: Array<string | false | undefined>) {
   return cn(
     fieldBase,
     hasError
-      ? "border-red-400/70 focus:border-red-400 focus:ring-red-400/20"
-      : "border-white/12 hover:border-white/25 focus:border-accent-500 focus:ring-accent-500/15",
+      ? "border-red-500/60 focus:border-red-500 focus:ring-red-500/15"
+      : "border-navy-900/15 hover:border-navy-900/30 focus:border-accent-500 focus:ring-accent-500/15",
     ...extra,
   );
 }
@@ -348,10 +348,10 @@ function ContactFormState({ prefill }: { prefill: Prefill }) {
               className={cn(
                 "flex h-16 w-16 items-center justify-center rounded-2xl",
                 status === "success"
-                  ? "bg-emerald-400/15 text-emerald-300"
+                  ? "bg-emerald-500/15 text-emerald-700"
                   : status === "whatsapp"
-                    ? "bg-emerald-400/15 text-emerald-300"
-                    : "bg-accent-500/12 text-accent-400",
+                    ? "bg-emerald-500/15 text-emerald-700"
+                    : "bg-accent-500/15 text-accent-700",
               )}
             >
               {status === "success" ? (
@@ -363,7 +363,7 @@ function ContactFormState({ prefill }: { prefill: Prefill }) {
               )}
             </span>
 
-            <p className="mt-6 font-mono text-[0.66rem] font-medium uppercase tracking-[0.22em] text-accent-400">
+            <p className="mt-6 font-mono text-[0.66rem] font-medium uppercase tracking-[0.22em] text-accent-700">
               {status === "success"
                 ? "Message envoyé"
                 : status === "whatsapp"
@@ -373,13 +373,13 @@ function ContactFormState({ prefill }: { prefill: Prefill }) {
 
             {status === "success" ? (
               <>
-                <h3 className="mt-4 font-display text-[1.8rem] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[2.1rem]">
+                <h3 className="mt-4 font-display text-[1.8rem] font-semibold leading-[1.12] tracking-[-0.03em] text-navy-900 sm:text-[2.1rem]">
                   Merci{firstName ? ` ${firstName}` : ""}, votre message est bien parti.
                 </h3>
                 <p className="mt-4 max-w-lg text-[0.97rem] leading-relaxed text-ink-soft">
                   Votre demande a été transmise à l’équipe MIXPRO-SERVICE. Nous la lisons avec
                   attention et revenons vers vous à l’adresse{" "}
-                  <strong className="font-semibold text-white">{values.email.trim()}</strong>.
+                  <strong className="font-semibold text-navy-900">{values.email.trim()}</strong>.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <Button
@@ -400,7 +400,7 @@ function ContactFormState({ prefill }: { prefill: Prefill }) {
 
             {status === "whatsapp" ? (
               <>
-                <h3 className="mt-4 font-display text-[1.8rem] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[2.1rem]">
+                <h3 className="mt-4 font-display text-[1.8rem] font-semibold leading-[1.12] tracking-[-0.03em] text-navy-900 sm:text-[2.1rem]">
                   Votre message est prêt dans WhatsApp.
                 </h3>
                 <p className="mt-4 max-w-lg text-[0.97rem] leading-relaxed text-ink-soft">
@@ -434,12 +434,12 @@ function ContactFormState({ prefill }: { prefill: Prefill }) {
 
             {status === "email" ? (
               <>
-                <h3 className="mt-4 font-display text-[1.8rem] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[2.1rem]">
+                <h3 className="mt-4 font-display text-[1.8rem] font-semibold leading-[1.12] tracking-[-0.03em] text-navy-900 sm:text-[2.1rem]">
                   Votre message est prêt à être envoyé.
                 </h3>
                 <p className="mt-4 max-w-lg text-[0.97rem] leading-relaxed text-ink-soft">
                   Votre logiciel de messagerie s’est ouvert avec le message prérempli à destination
-                  de <strong className="font-semibold text-white">{email}</strong>. S’il ne s’est
+                  de <strong className="font-semibold text-navy-900">{email}</strong>. S’il ne s’est
                   pas ouvert, utilisez le bouton ci-dessous.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -460,7 +460,7 @@ function ContactFormState({ prefill }: { prefill: Prefill }) {
                   Vous préférez écrire directement ? Écrivez à{" "}
                   <a
                     href={`mailto:${email}`}
-                    className="font-semibold text-accent-400 underline decoration-accent-500/50 underline-offset-4"
+                    className="font-semibold text-accent-700 underline decoration-accent-500/50 underline-offset-4"
                   >
                     {email}
                   </a>
@@ -479,12 +479,12 @@ function ContactFormState({ prefill }: { prefill: Prefill }) {
           >
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="eyebrow text-accent-400">Formulaire de contact</p>
-                <h2 className="mt-4 font-display text-[1.65rem] font-semibold leading-tight tracking-[-0.03em] text-white sm:text-[2rem]">
+                <p className="eyebrow text-accent-700">Formulaire de contact</p>
+                <h2 className="mt-4 font-display text-[1.65rem] font-semibold leading-tight tracking-[-0.03em] text-navy-900 sm:text-[2rem]">
                   Parlez-nous de votre projet
                 </h2>
               </div>
-              <p className="shrink-0 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-navy-300">
+              <p className="shrink-0 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-ink-soft">
                 Champs * obligatoires
               </p>
             </div>
@@ -496,7 +496,7 @@ function ContactFormState({ prefill }: { prefill: Prefill }) {
             {status === "error" ? (
               <div
                 role="alert"
-                className="mt-6 flex items-start gap-3 rounded-2xl border border-red-400/30 bg-red-500/10 px-4 py-3.5 text-[0.9rem] leading-relaxed text-red-200"
+                className="mt-6 flex items-start gap-3 rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3.5 text-[0.9rem] leading-relaxed text-red-700"
               >
                 <AlertCircle aria-hidden="true" className="mt-0.5 h-4.5 w-4.5 shrink-0" />
                 <div>
@@ -651,8 +651,8 @@ function ContactFormState({ prefill }: { prefill: Prefill }) {
                         aria-describedby={errors.service ? "contact-service-error" : undefined}
                         className={fieldClass(
                           Boolean(errors.service),
-                          "h-12 appearance-none pr-11 [&_option]:bg-[#0b152b] [&_option]:text-white",
-                          !values.service && "text-navy-300",
+                          "h-12 appearance-none pr-11 [&_option]:bg-white [&_option]:text-navy-900",
+                          !values.service && "text-navy-400",
                         )}
                       >
                         <option value="" disabled>
@@ -672,7 +672,7 @@ function ContactFormState({ prefill }: { prefill: Prefill }) {
                       </select>
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-navy-300"
+                        className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-navy-500"
                       >
                         <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4">
                           <path
@@ -736,7 +736,7 @@ function ContactFormState({ prefill }: { prefill: Prefill }) {
                     aria-required="true"
                     aria-invalid={Boolean(errors.consent)}
                     aria-describedby={errors.consent ? "contact-consent-error" : undefined}
-                    className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded border-white/25 bg-white/[0.06] accent-accent-500"
+                    className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded border-navy-900/25 bg-white accent-accent-500"
                   />
                   <span className="text-[0.88rem] leading-relaxed text-ink-soft">
                     J’accepte que les informations saisies soient utilisées par MIXPRO-SERVICE pour
@@ -744,7 +744,7 @@ function ContactFormState({ prefill }: { prefill: Prefill }) {
                     prospection non sollicitée.{" "}
                     <Link
                       href="/politique-de-confidentialite"
-                      className="font-semibold text-white underline decoration-accent-500/60 underline-offset-4 transition-colors hover:text-accent-300"
+                      className="font-semibold text-navy-900 underline decoration-accent-500/60 underline-offset-4 transition-colors hover:text-accent-700"
                     >
                       Politique de confidentialité
                     </Link>
@@ -755,7 +755,7 @@ function ContactFormState({ prefill }: { prefill: Prefill }) {
                   <p
                     id="contact-consent-error"
                     role="alert"
-                    className="mt-2 flex items-start gap-1.5 text-[0.82rem] font-medium text-red-300"
+                    className="mt-2 flex items-start gap-1.5 text-[0.82rem] font-medium text-red-600"
                   >
                     <AlertCircle aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                     {errors.consent}
@@ -786,7 +786,7 @@ function ContactFormState({ prefill }: { prefill: Prefill }) {
                   {status === "submitting" ? "Envoi en cours…" : "Envoyer le message"}
                 </Button>
                 <p className="flex items-start gap-2 text-[0.8rem] leading-relaxed text-ink-soft sm:max-w-xs">
-                  <Lock aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-navy-300" />
+                  <Lock aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-navy-400" />
                   {mode === "endpoint"
                     ? "Votre message est transmis de façon sécurisée via notre service de formulaire."
                     : mode === "whatsapp"
@@ -822,10 +822,10 @@ function Field({
   return (
     <div>
       <div className="mb-1.5 flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="text-[0.82rem] font-semibold text-white">
+        <label htmlFor={id} className="text-[0.82rem] font-semibold text-navy-900">
           {label}
           {required ? (
-            <span aria-hidden="true" className="ml-0.5 text-accent-400">
+            <span aria-hidden="true" className="ml-0.5 text-accent-700">
               *
             </span>
           ) : null}
@@ -833,7 +833,7 @@ function Field({
         {hint ? (
           <span
             id={`${id}-hint`}
-            className="text-right font-mono text-[0.6rem] uppercase tracking-[0.1em] text-navy-300"
+            className="text-right font-mono text-[0.6rem] uppercase tracking-[0.1em] text-ink-soft"
           >
             {hint}
           </span>
@@ -844,7 +844,7 @@ function Field({
         <p
           id={`${id}-error`}
           role="alert"
-          className="mt-1.5 flex items-start gap-1.5 text-[0.82rem] font-medium leading-snug text-red-300"
+          className="mt-1.5 flex items-start gap-1.5 text-[0.82rem] font-medium leading-snug text-red-600"
         >
           <AlertCircle aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           {error}

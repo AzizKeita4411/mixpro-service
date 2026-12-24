@@ -45,14 +45,14 @@ export default function NotFound() {
     <>
       <SiteBackdrop />
       <Header />
-      <main id="contenu" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden text-white">
+      <main id="contenu" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden text-navy-900">
         <TechBackdrop variant="network" seed={131} stars={46} />
-        <div className="absolute left-1/2 top-24 h-px w-[70%] -translate-x-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+        <div className="absolute left-1/2 top-24 h-px w-[70%] -translate-x-1/2 bg-gradient-to-r from-transparent via-navy-900/15 to-transparent" />
 
         <div className="shell flex flex-1 flex-col justify-center pb-16 pt-36 sm:pt-40">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="eyebrow text-accent-400">
+              <p className="eyebrow text-accent-700">
                 <SearchX aria-hidden="true" className="h-4 w-4" />
                 Erreur 404 — Page introuvable
               </p>
@@ -60,7 +60,7 @@ export default function NotFound() {
                 Cette page a pris{" "}
                 <span className="text-gradient-warm">un autre chemin.</span>
               </h1>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-navy-200 sm:text-lg">
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
                 L’adresse que vous avez suivie n’existe pas, a été déplacée ou contient une faute
                 de frappe. Pas d’inquiétude : tout le reste du site est à portée de clic.
               </p>
@@ -74,7 +74,7 @@ export default function NotFound() {
                 </Link>
                 <Link
                   href="/contact"
-                  className="group inline-flex h-14 items-center justify-center gap-2.5 rounded-full border border-white/20 bg-white/[0.045] px-7 text-[0.94rem] font-semibold text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/[0.09]"
+                  className="group inline-flex h-14 items-center justify-center gap-2.5 rounded-full border border-navy-900/15 bg-white/70 px-7 text-[0.94rem] font-semibold text-navy-900 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-navy-900/30 hover:bg-white"
                 >
                   Signaler un problème
                   <ArrowRight
@@ -93,14 +93,14 @@ export default function NotFound() {
                 404
               </p>
               <div aria-hidden="true" className="mx-auto mt-2 h-px w-40 bg-gradient-to-r from-transparent via-accent-500/70 to-transparent" />
-              <p className="mt-4 text-center font-mono text-[0.64rem] uppercase tracking-[0.24em] text-white/40">
+              <p className="mt-4 text-center font-mono text-[0.64rem] uppercase tracking-[0.24em] text-ink-soft">
                 Perdu dans le réseau ?
               </p>
             </div>
           </div>
 
-          <div className="mt-16 border-t border-white/10 pt-9">
-            <p className="font-mono text-[0.64rem] uppercase tracking-[0.22em] text-white/40">
+          <div className="mt-16 border-t border-navy-900/10 pt-9">
+            <p className="font-mono text-[0.64rem] uppercase tracking-[0.22em] text-ink-soft">
               Pistes pour retrouver votre chemin
             </p>
             <div className="mt-5 grid gap-4 sm:grid-cols-3">
@@ -110,22 +110,22 @@ export default function NotFound() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.035] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent-500/35 hover:bg-white/[0.07]"
+                    className="group flex items-center gap-4 rounded-2xl border border-navy-900/10 bg-white/70 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent-500/35 hover:bg-white"
                   >
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-accent-500/25 bg-accent-500/10 text-accent-300 transition-colors duration-300 group-hover:bg-accent-500 group-hover:text-navy-950">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-accent-500/25 bg-accent-500/10 text-accent-700 transition-colors duration-300 group-hover:bg-accent-500 group-hover:text-navy-950">
                       <ItemIcon aria-hidden="true" className="h-5 w-5" />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block font-display text-[1rem] font-semibold tracking-[-0.02em] text-white">
+                      <span className="block font-display text-[1rem] font-semibold tracking-[-0.02em] text-navy-900">
                         {item.label}
                       </span>
-                      <span className="mt-0.5 block text-[0.82rem] leading-snug text-white/50">
+                      <span className="mt-0.5 block text-[0.82rem] leading-snug text-ink-soft">
                         {item.description}
                       </span>
                     </span>
                     <ArrowUpRight
                       aria-hidden="true"
-                      className="h-4 w-4 shrink-0 text-white/30 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-400"
+                      className="h-4 w-4 shrink-0 text-navy-400 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-600"
                     />
                   </Link>
                 );

@@ -9,25 +9,25 @@ const accentStyles: Record<
   { header: string; glow: string; pill: string; text: string; icon: string }
 > = {
   orange: {
-    header: "from-[#1B2C55] via-[#14213D] to-[#4A2A12]",
-    glow: "bg-accent-500/40",
-    pill: "border-accent-300/35 bg-navy-950/50 text-accent-200",
-    text: "text-accent-400",
+    header: "from-[#FFF4E8] via-[#FFEAD5] to-[#FDE2C6]",
+    glow: "bg-accent-400/25",
+    pill: "border-accent-500/30 bg-white/70 text-accent-800",
+    text: "text-accent-700",
     icon: "bg-accent-500 text-navy-950",
   },
   emerald: {
-    header: "from-[#0E2A3A] via-[#0B1B33] to-[#0C3B31]",
-    glow: "bg-emerald-400/35",
-    pill: "border-emerald-300/35 bg-navy-950/50 text-emerald-200",
-    text: "text-emerald-300",
-    icon: "bg-emerald-400 text-navy-950",
+    header: "from-[#EAF8F2] via-[#DCF3EA] to-[#CBEDE0]",
+    glow: "bg-emerald-400/20",
+    pill: "border-emerald-500/30 bg-white/70 text-emerald-800",
+    text: "text-emerald-700",
+    icon: "bg-emerald-500 text-white",
   },
   violet: {
-    header: "from-[#221B4A] via-[#141A3A] to-[#3B1F52]",
-    glow: "bg-violet-400/35",
-    pill: "border-violet-300/35 bg-navy-950/50 text-violet-200",
-    text: "text-violet-300",
-    icon: "bg-violet-300 text-navy-950",
+    header: "from-[#F3EEFF] via-[#E9E0FF] to-[#F4E3F8]",
+    glow: "bg-violet-400/20",
+    pill: "border-violet-500/30 bg-white/70 text-violet-800",
+    text: "text-violet-700",
+    icon: "bg-violet-500 text-white",
   },
 };
 
@@ -60,7 +60,7 @@ export function PostCard({ post, className }: PostCardProps) {
           aria-hidden="true"
           className={cn("absolute -right-10 -top-10 h-44 w-44 rounded-full blur-[60px]", style.glow)}
         />
-        <div aria-hidden="true" className="absolute -bottom-14 -left-10 h-40 w-40 rounded-full border border-white/10" />
+        <div aria-hidden="true" className="absolute -bottom-14 -left-10 h-40 w-40 rounded-full border border-navy-900/10" />
         <div className="absolute inset-x-5 top-5 flex items-center justify-between gap-3">
           <span
             className={cn(
@@ -70,7 +70,7 @@ export function PostCard({ post, className }: PostCardProps) {
           >
             {post.category}
           </span>
-          <span className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-white/45">
+          <span className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-navy-600">
             {post.readingTime}
           </span>
         </div>
@@ -84,14 +84,14 @@ export function PostCard({ post, className }: PostCardProps) {
         </span>
         <span
           aria-hidden="true"
-          className="absolute bottom-5 right-5 font-display text-[2.5rem] font-bold leading-none tracking-[-0.06em] text-white/15"
+          className="absolute bottom-5 right-5 font-display text-[2.5rem] font-bold leading-none tracking-[-0.06em] text-navy-900/15"
         >
           {post.date.slice(8, 10)}.{post.date.slice(5, 7)}
         </span>
       </div>
 
       <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-navy-300">
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-ink-soft">
           <time dateTime={post.date}>{formatPostDate(post.date)}</time>
           <span aria-hidden="true">·</span>
           <span className="inline-flex items-center gap-1">
@@ -100,7 +100,7 @@ export function PostCard({ post, className }: PostCardProps) {
           </span>
         </p>
         <h2 className="mt-3 font-display text-[1.22rem] font-semibold leading-[1.25] tracking-[-0.025em] text-ink">
-          <Link href={href} className="transition-colors hover:text-accent-200">
+          <Link href={href} className="transition-colors hover:text-accent-700">
             {post.title}
           </Link>
         </h2>
@@ -109,7 +109,7 @@ export function PostCard({ post, className }: PostCardProps) {
           <Link
             href={href}
             aria-label={`Lire l’article : ${post.title}`}
-            className="group/link inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-accent-300"
+            className="group/link inline-flex items-center gap-2 text-sm font-semibold text-navy-900 transition-colors hover:text-accent-700"
           >
             Lire l’article
             <ArrowRight

@@ -63,7 +63,7 @@ export default function RealisationsPage() {
         <TechBackdrop variant="aurora" seed={109} stars={26} glow="cool" />
         <div className="shell relative">
           <Reveal>
-            <article className="relative isolate grid overflow-hidden rounded-[34px] border border-emerald-400/25 bg-[#06101c] text-white shadow-lift lg:grid-cols-12">
+            <article className="relative isolate grid overflow-hidden rounded-[34px] border border-emerald-500/25 bg-white text-navy-900 shadow-lift lg:grid-cols-12">
               <TechBackdrop variant="network" seed={111} stars={24} glow="cool" />
 
               <Link
@@ -78,7 +78,7 @@ export default function RealisationsPage() {
                   height={630}
                   loading="eager"
                   decoding="async"
-                  className="h-auto w-full rounded-2xl border border-white/10 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)] transition-transform duration-700 ease-out group-hover:scale-[1.015]"
+                  className="h-auto w-full rounded-2xl border border-white/10 shadow-[0_40px_80px_-32px_rgba(6,16,30,0.75)] transition-transform duration-700 ease-out group-hover:scale-[1.015]"
                 />
                 <span className="absolute left-6 top-6 inline-flex items-center gap-2 rounded-full border border-emerald-300/30 bg-navy-950/80 px-3 py-1.5 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-emerald-200 backdrop-blur-md">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_2px_rgba(52,211,153,0.6)]" />
@@ -87,16 +87,16 @@ export default function RealisationsPage() {
               </Link>
 
               <div className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-5 lg:p-11">
-                <p className="font-mono text-[0.66rem] font-medium uppercase tracking-[0.22em] text-emerald-300">
+                <p className="font-mono text-[0.66rem] font-medium uppercase tracking-[0.22em] text-emerald-700">
                   Réalisation · {kopar.category}
                 </p>
                 <h2 className="mt-4 font-display text-[2.2rem] font-semibold leading-none tracking-[-0.04em] sm:text-[2.7rem]">
                   {kopar.name}
                 </h2>
-                <p className="mt-4 text-[1.02rem] font-semibold leading-snug text-white">
+                <p className="mt-4 text-[1.02rem] font-semibold leading-snug text-navy-900">
                   {kopar.tagline}
                 </p>
-                <p className="mt-3 text-[0.95rem] leading-relaxed text-navy-200">
+                <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-soft">
                   {kopar.description}
                 </p>
 
@@ -104,7 +104,7 @@ export default function RealisationsPage() {
                   {kopar.highlights.map((highlight) => (
                     <li
                       key={highlight.title}
-                      className="rounded-full border border-white/12 bg-white/[0.05] px-3 py-1.5 text-[0.78rem] font-medium text-white/80"
+                      className="rounded-full border border-navy-900/12 bg-mist px-3 py-1.5 text-[0.78rem] font-medium text-navy-700"
                     >
                       {highlight.title}
                     </li>
@@ -127,7 +127,7 @@ export default function RealisationsPage() {
                     </Button>
                   ) : null}
                 </div>
-                <p className="mt-5 text-[0.78rem] leading-relaxed text-white/45">
+                <p className="mt-5 text-[0.78rem] leading-relaxed text-ink-soft">
                   Informations issues du site officiel {kopar.url?.replace(/^https?:\/\//, "")} —
                   KOPAR est le nouveau nom de SamaBusiness.
                 </p>
@@ -157,12 +157,12 @@ export default function RealisationsPage() {
           </div>
 
           <div className="mt-12 grid gap-4 md:grid-cols-2">
-            <div className="flex gap-4 rounded-[24px] border border-emerald-400/25 bg-emerald-400/10 p-6">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-400/15 text-emerald-300">
+            <div className="flex gap-4 rounded-[24px] border border-emerald-500/25 bg-emerald-500/10 p-6">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-700">
                 <CheckCircle2 aria-hidden="true" className="h-5 w-5" />
               </span>
               <div>
-                <h2 className="font-display text-[1.05rem] font-semibold tracking-[-0.02em] text-white">
+                <h2 className="font-display text-[1.05rem] font-semibold tracking-[-0.02em] text-navy-900">
                   Réalisations en ligne
                 </h2>
                 <p className="mt-2 text-[0.9rem] leading-relaxed text-ink-soft">
@@ -172,11 +172,11 @@ export default function RealisationsPage() {
               </div>
             </div>
             <div className="flex gap-4 rounded-[24px] border border-accent-500/25 bg-accent-500/10 p-6">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-accent-500/15 text-accent-400">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-accent-500/15 text-accent-700">
                 <FlaskConical aria-hidden="true" className="h-5 w-5" />
               </span>
               <div>
-                <h2 className="font-display text-[1.05rem] font-semibold tracking-[-0.02em] text-white">
+                <h2 className="font-display text-[1.05rem] font-semibold tracking-[-0.02em] text-navy-900">
                   Concept en développement
                 </h2>
                 <p className="mt-2 text-[0.9rem] leading-relaxed text-ink-soft">
@@ -191,7 +191,7 @@ export default function RealisationsPage() {
             Vous souhaitez voir comment nous travaillerions sur votre propre projet ?{" "}
             <Link
               href="/contact"
-              className="link-underline font-semibold text-white transition-colors hover:text-accent-300"
+              className="link-underline font-semibold text-navy-900 transition-colors hover:text-accent-700"
             >
               Parlons-en
             </Link>

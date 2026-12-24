@@ -25,10 +25,10 @@ export default function MentionsLegalesPage() {
       showIncompleteNotice
     >
       <div className="glass-card mb-10 rounded-[26px] p-6 sm:p-7">
-        <p className="font-mono text-[0.62rem] uppercase tracking-[0.22em] text-accent-300">
+        <p className="font-mono text-[0.62rem] uppercase tracking-[0.22em] text-accent-700">
           En bref
         </p>
-        <p className="mt-3 text-[0.95rem] leading-relaxed text-white">
+        <p className="mt-3 text-[0.95rem] leading-relaxed text-navy-900">
           Le site est édité par <strong className="font-semibold">{getPublisherLine()}</strong>.
         </p>
       </div>

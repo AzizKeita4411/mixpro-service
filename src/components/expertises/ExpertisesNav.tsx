@@ -43,10 +43,10 @@ export function ExpertisesNav() {
   return (
     <nav
       aria-label="Domaines d’expertise"
-      className="sticky top-[75px] z-30 border-b border-white/[0.08] bg-[#050b18]/85 backdrop-blur-xl"
+      className="sticky top-[75px] z-30 border-b border-navy-900/10 bg-white/85 backdrop-blur-xl"
     >
       <div className="shell flex items-center gap-4">
-        <span className="hidden shrink-0 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-navy-300 lg:inline">
+        <span className="hidden shrink-0 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-ink-soft lg:inline">
           Aller à
         </span>
         <div className="no-scrollbar -mx-1 flex flex-1 items-center gap-1.5 overflow-x-auto px-1 py-2.5">
@@ -61,14 +61,14 @@ export function ExpertisesNav() {
                 className={cn(
                   "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[0.78rem] font-medium transition-all duration-300",
                   current
-                    ? "border-accent-500/70 bg-accent-500/20 text-white shadow-[0_10px_24px_-14px_rgba(242,147,58,0.75)]"
-                    : "border-transparent text-navy-200 hover:bg-white/[0.06] hover:text-white",
+                    ? "border-accent-500/70 bg-accent-500/15 text-navy-900 shadow-[0_10px_24px_-16px_rgba(242,147,58,0.55)]"
+                    : "border-transparent text-navy-600 hover:bg-navy-900/[0.06] hover:text-navy-950",
                 )}
               >
                 <span
                   className={cn(
                     "font-mono text-[0.58rem] tracking-[0.08em]",
-                    current ? "text-accent-300" : "text-accent-400/80",
+                    current ? "text-accent-700" : "text-accent-700/80",
                   )}
                 >
                   {expertise.number}

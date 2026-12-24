@@ -12,12 +12,12 @@ const variants: Record<ButtonVariant, string> = {
   primary:
     "bg-accent-500 text-navy-950 shadow-[0_14px_34px_-14px_rgba(242,147,58,0.8)] hover:-translate-y-0.5 hover:bg-accent-400 hover:shadow-[0_20px_42px_-14px_rgba(242,147,58,0.65)]",
   secondary:
-    "border border-white/20 bg-white/[0.045] text-white backdrop-blur-md hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/[0.09]",
+    "border border-navy-900/15 bg-white/75 text-navy-900 shadow-[0_12px_30px_-22px_rgba(20,33,61,0.4)] backdrop-blur-md hover:-translate-y-0.5 hover:border-navy-900/30 hover:bg-white",
   outline:
-    "border border-accent-400/40 bg-accent-500/[0.08] text-accent-100 backdrop-blur-md hover:-translate-y-0.5 hover:border-accent-400/70 hover:bg-accent-500/[0.16] hover:text-white",
+    "border border-accent-500/45 bg-accent-500/10 text-accent-700 backdrop-blur-md hover:-translate-y-0.5 hover:border-accent-500/70 hover:bg-accent-500/16 hover:text-accent-800",
   light:
-    "bg-white text-navy-950 shadow-[0_14px_34px_-16px_rgba(0,0,0,0.55)] hover:-translate-y-0.5 hover:bg-navy-50",
-  ghost: "text-navy-100 hover:bg-white/[0.07] hover:text-white",
+    "bg-navy-900 text-white shadow-[0_14px_34px_-18px_rgba(11,20,40,0.55)] hover:-translate-y-0.5 hover:bg-navy-800",
+  ghost: "text-navy-700 hover:bg-navy-900/[0.06] hover:text-navy-950",
 };
 
 const sizes: Record<ButtonSize, string> = {

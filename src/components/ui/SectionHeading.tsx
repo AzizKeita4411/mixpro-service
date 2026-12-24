@@ -6,7 +6,7 @@ type SectionHeadingProps = {
   eyebrow: string;
   title: ReactNode;
   description?: ReactNode;
-  /** Conservé pour compatibilité : la scène est désormais sombre partout. */
+  /** Conservé pour compatibilité : la scène est désormais claire partout. */
   theme?: "light" | "dark";
   align?: "left" | "center";
   className?: string;
@@ -32,14 +32,14 @@ export function SectionHeading({
       )}
     >
       <Reveal>
-        <p className={cn("eyebrow text-accent-400", centered && "justify-center")}>
+        <p className={cn("eyebrow text-accent-700", centered && "justify-center")}>
           {eyebrow}
         </p>
       </Reveal>
       <Reveal delay={0.06}>
         <h2
           className={cn(
-            "mt-5 font-display text-[2rem] font-semibold leading-[1.08] tracking-[-0.035em] text-white sm:text-[2.5rem] lg:text-[3rem]",
+            "mt-5 font-display text-[2rem] font-semibold leading-[1.08] tracking-[-0.035em] text-navy-900 sm:text-[2.5rem] lg:text-[3rem]",
             titleClassName,
           )}
         >
@@ -50,7 +50,7 @@ export function SectionHeading({
         <Reveal delay={0.12}>
           <p
             className={cn(
-              "mt-5 text-base leading-relaxed text-navy-200 sm:text-[1.0625rem]",
+              "mt-5 text-base leading-relaxed text-ink-soft sm:text-[1.0625rem]",
               centered && "mx-auto",
             )}
           >

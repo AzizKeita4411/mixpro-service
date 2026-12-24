@@ -39,19 +39,19 @@ export function CtaSection({
     <section className="relative isolate overflow-hidden py-20 sm:py-24 lg:py-28">
       <div className="shell relative">
         <Reveal>
-          <div className="relative isolate overflow-hidden rounded-[32px] border border-accent-500/25 bg-[#070e1d] px-6 py-14 text-white shadow-[0_40px_100px_-40px_rgba(242,147,58,0.35)] sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+          <div className="relative isolate overflow-hidden rounded-[32px] border border-accent-500/30 bg-white px-6 py-14 text-navy-900 shadow-[0_40px_100px_-50px_rgba(20,33,61,0.35)] sm:px-12 sm:py-16 lg:px-16 lg:py-20">
             <TechBackdrop variant="aurora" seed={31} stars={30} />
-            <div className="absolute right-10 top-10 hidden h-56 w-56 rounded-full border border-white/[0.07] lg:block" />
+            <div className="absolute right-10 top-10 hidden h-56 w-56 rounded-full border border-navy-900/[0.07] lg:block" />
             <div className="absolute right-20 top-20 hidden h-36 w-36 rounded-full border border-accent-500/25 lg:block" />
             <div className="absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-accent-500/70 to-transparent" />
 
             <div className="relative grid items-center gap-10 lg:grid-cols-12">
               <div className="lg:col-span-8">
-                <p className="eyebrow text-accent-400">{eyebrow}</p>
+                <p className="eyebrow text-accent-700">{eyebrow}</p>
                 <h2 className="mt-5 max-w-3xl font-display text-[2rem] font-semibold leading-[1.08] tracking-[-0.035em] sm:text-[2.6rem] lg:text-[3.1rem]">
                   {title}
                 </h2>
-                <p className="mt-5 max-w-2xl text-base leading-relaxed text-navy-200">
+                <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft">
                   {description}
                 </p>
               </div>
@@ -103,7 +103,7 @@ export function CtaSection({
                     </Button>
                   ) : null}
                 </div>
-                <p className="font-mono text-[0.64rem] uppercase tracking-[0.18em] text-white/45 lg:text-right">
+                <p className="font-mono text-[0.64rem] uppercase tracking-[0.18em] text-ink-soft lg:text-right">
                   Échange confidentiel · sans engagement
                 </p>
               </div>

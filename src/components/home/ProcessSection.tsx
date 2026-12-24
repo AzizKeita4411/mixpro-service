@@ -61,7 +61,7 @@ export function ProcessSection() {
   return (
     <section
       id="methode"
-      className="relative isolate overflow-hidden border-y border-white/[0.06] bg-mist/45 py-20 backdrop-blur-[2px] sm:py-24 lg:py-28"
+      className="relative isolate overflow-hidden border-y border-navy-900/10 bg-mist/45 py-20 backdrop-blur-[2px] sm:py-24 lg:py-28"
     >
       <TechBackdrop variant="code" seed={23} />
       <div className="shell relative">
@@ -102,14 +102,14 @@ export function ProcessSection() {
                   className={cn(
                     "group relative overflow-hidden rounded-2xl border px-5 pb-5 pt-4 text-left transition-all duration-300",
                     selected
-                      ? "border-accent-500/55 bg-[#081022] text-white shadow-[0_20px_44px_-24px_rgba(242,147,58,0.45)]"
-                      : "glass-chip text-white hover:border-accent-500/35 hover:bg-white/[0.07]",
+                      ? "border-accent-500/55 bg-white text-navy-900 shadow-[0_20px_44px_-26px_rgba(20,33,61,0.3)]"
+                      : "glass-chip text-navy-900 hover:border-accent-500/35 hover:bg-white",
                   )}
                 >
                   <span
                     className={cn(
                       "font-mono text-[0.66rem] tracking-[0.2em] transition-colors",
-                      selected ? "text-accent-400" : "text-navy-300",
+                      selected ? "text-accent-700" : "text-ink-soft",
                     )}
                   >
                     Étape {step.number}
@@ -136,7 +136,7 @@ export function ProcessSection() {
             id="process-panel"
             role="tabpanel"
             aria-labelledby={`process-tab-${active.number}`}
-            className="glass-card overflow-hidden rounded-[32px] bg-[#060d1c]/70"
+            className="glass-card overflow-hidden rounded-[32px] bg-white/70"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
@@ -149,7 +149,7 @@ export function ProcessSection() {
               >
                 {/* Texte de l’étape */}
                 <div className="p-7 sm:p-10 lg:col-span-7 lg:p-12">
-                  <p className="font-mono text-[0.66rem] uppercase tracking-[0.22em] text-accent-400">
+                  <p className="font-mono text-[0.66rem] uppercase tracking-[0.22em] text-accent-700">
                     Étape {active.number} sur {String(processSteps.length).padStart(2, "0")}
                   </p>
                   <h3 className="mt-4 font-display text-[1.65rem] font-semibold leading-[1.15] tracking-[-0.03em] text-ink sm:text-[2rem]">
@@ -159,14 +159,14 @@ export function ProcessSection() {
                     {active.text}
                   </p>
 
-                  <p className="mt-8 font-mono text-[0.64rem] uppercase tracking-[0.22em] text-navy-300">
+                  <p className="mt-8 font-mono text-[0.64rem] uppercase tracking-[0.22em] text-ink-soft">
                     Livrables de l’étape
                   </p>
                   <ul className="mt-4 grid gap-2.5 sm:grid-cols-3">
                     {active.deliverables.map((deliverable) => (
                       <li
                         key={deliverable}
-                        className="flex items-start gap-2.5 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-[0.86rem] font-medium leading-snug text-navy-100"
+                        className="flex items-start gap-2.5 rounded-2xl border border-navy-900/10 bg-white px-4 py-3 text-[0.86rem] font-medium leading-snug text-navy-800"
                       >
                         <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-accent-500 text-navy-950">
                           <Check aria-hidden="true" className="h-2.5 w-2.5" strokeWidth={3} />
@@ -178,7 +178,7 @@ export function ProcessSection() {
                 </div>
 
                 {/* Visuel de l’étape */}
-                <div className="relative isolate min-h-[280px] overflow-hidden bg-[#060d1c]/80 p-7 text-white sm:p-10 lg:col-span-5 lg:p-10">
+                <div className="relative isolate min-h-[280px] overflow-hidden bg-[#eef3fb] p-7 text-navy-900 sm:p-10 lg:col-span-5 lg:p-10">
                   <TechBackdrop variant="network" seed={27} stars={18} />
                   <div className="relative flex items-start justify-between">
                     <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-500 text-navy-950 shadow-[0_18px_36px_-14px_rgba(242,147,58,0.75)]">
@@ -197,17 +197,17 @@ export function ProcessSection() {
                           key={step.number}
                           className={cn(
                             "h-1.5 flex-1 rounded-full transition-colors duration-500",
-                            index <= activeIndex ? "bg-accent-500" : "bg-white/12",
+                            index <= activeIndex ? "bg-accent-500" : "bg-navy-900/12",
                           )}
                         />
                       ))}
                     </div>
-                    <p className="mt-3 font-mono text-[0.64rem] uppercase tracking-[0.2em] text-white/45">
+                    <p className="mt-3 font-mono text-[0.64rem] uppercase tracking-[0.2em] text-ink-soft">
                       {activeIndex + 1} / {processSteps.length} — {active.shortTitle}
                     </p>
                   </div>
 
-                  <p className="mt-8 max-w-xs text-[0.92rem] leading-relaxed text-navy-200">
+                  <p className="mt-8 max-w-xs text-[0.92rem] leading-relaxed text-ink-soft">
                     {activeIndex === 0
                       ? "Nous écoutons avant de proposer. Votre contexte et vos contraintes guident tout le reste."
                       : activeIndex === 1
@@ -217,7 +217,7 @@ export function ProcessSection() {
                           : "Une mise en production accompagnée, une formation de vos équipes et un suivi dans la durée."}
                   </p>
 
-                  <p className="mt-8 font-mono text-[0.64rem] uppercase tracking-[0.2em] text-accent-400">
+                  <p className="mt-8 font-mono text-[0.64rem] uppercase tracking-[0.2em] text-accent-700">
                     Votre vision, notre expertise technologique.
                   </p>
                 </div>

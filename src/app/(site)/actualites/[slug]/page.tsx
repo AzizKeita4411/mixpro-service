@@ -75,14 +75,14 @@ export default async function PostPage({ params }: PageProps) {
         backdrop="code"
         backdropSeed={75}
       >
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.05] px-4 py-2 font-mono text-[0.64rem] uppercase tracking-[0.16em] text-white/70">
+        <span className="inline-flex items-center gap-2 rounded-full border border-navy-900/12 bg-white/70 px-4 py-2 font-mono text-[0.64rem] uppercase tracking-[0.16em] text-navy-700">
           <time dateTime={post.date}>{formatPostDate(post.date)}</time>
         </span>
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.05] px-4 py-2 font-mono text-[0.64rem] uppercase tracking-[0.16em] text-white/70">
-          <Clock aria-hidden="true" className="h-3.5 w-3.5 text-accent-400" />
+        <span className="inline-flex items-center gap-2 rounded-full border border-navy-900/12 bg-white/70 px-4 py-2 font-mono text-[0.64rem] uppercase tracking-[0.16em] text-navy-700">
+          <Clock aria-hidden="true" className="h-3.5 w-3.5 text-accent-700" />
           {post.readingTime} de lecture
         </span>
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.05] px-4 py-2 font-mono text-[0.64rem] uppercase tracking-[0.16em] text-white/70">
+        <span className="inline-flex items-center gap-2 rounded-full border border-navy-900/12 bg-white/70 px-4 py-2 font-mono text-[0.64rem] uppercase tracking-[0.16em] text-navy-700">
           Par {post.author}
         </span>
       </PageHero>
@@ -94,10 +94,10 @@ export default async function PostPage({ params }: PageProps) {
           <div className="lg:col-span-8">
             <article className="prose-mix max-w-none">{renderMarkdown(post.content)}</article>
 
-            <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-12 flex flex-col gap-4 border-t border-navy-900/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
               <Link
                 href="/actualites"
-                className="group inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-accent-300"
+                className="group inline-flex items-center gap-2 text-sm font-semibold text-navy-900 transition-colors hover:text-accent-700"
               >
                 <ArrowLeft
                   aria-hidden="true"
@@ -105,7 +105,7 @@ export default async function PostPage({ params }: PageProps) {
                 />
                 Tous les articles
               </Link>
-              <p className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-navy-300">
+              <p className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-ink-soft">
                 Publié le {formatPostDate(post.date)} · {post.category}
               </p>
             </div>
@@ -119,10 +119,10 @@ export default async function PostPage({ params }: PageProps) {
                 <div className="flex items-center gap-3">
                   <LogoMark tone="dark" className="h-11 w-11" />
                   <div>
-                    <p className="font-display text-[1rem] font-semibold leading-tight text-white">
+                    <p className="font-display text-[1rem] font-semibold leading-tight text-navy-900">
                       {post.author}
                     </p>
-                    <p className="mt-0.5 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-navy-300">
+                    <p className="mt-0.5 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-ink-soft">
                       Journal MIXPRO-SERVICE
                     </p>
                   </div>
@@ -133,7 +133,7 @@ export default async function PostPage({ params }: PageProps) {
                 </p>
                 <Link
                   href="/a-propos"
-                  className="link-underline mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-white transition-colors hover:text-accent-300"
+                  className="link-underline mt-4 inline-flex items-center gap-2 text-sm font-semibold text-navy-900 transition-colors hover:text-accent-700"
                 >
                   En savoir plus sur nous
                   <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
@@ -142,17 +142,17 @@ export default async function PostPage({ params }: PageProps) {
 
               {/* Passerelle expertise */}
               <div className="glass-card rounded-[28px] p-6 sm:p-7">
-                <p className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-accent-400">
+                <p className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-accent-700">
                   En lien avec cet article
                 </p>
                 <Link
                   href={`/expertises/${relatedService.slug}`}
-                  className="group mt-3 flex items-center justify-between gap-3 font-display text-[1.08rem] font-semibold tracking-[-0.02em] text-white transition-colors hover:text-accent-300"
+                  className="group mt-3 flex items-center justify-between gap-3 font-display text-[1.08rem] font-semibold tracking-[-0.02em] text-navy-900 transition-colors hover:text-accent-700"
                 >
                   {relatedService.label}
                   <ArrowUpRight
                     aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-navy-300 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-300"
+                    className="h-4 w-4 shrink-0 text-navy-400 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-600"
                   />
                 </Link>
                 <p className="mt-2 text-[0.88rem] leading-relaxed text-ink-soft">
@@ -161,12 +161,12 @@ export default async function PostPage({ params }: PageProps) {
               </div>
 
               {/* Carte d’action */}
-              <div className="relative isolate overflow-hidden rounded-[28px] border border-accent-500/25 bg-[#070e1d] p-6 text-white sm:p-7">
+              <div className="relative isolate overflow-hidden rounded-[28px] border border-accent-500/25 bg-[#eef3fb] p-6 text-navy-900 sm:p-7">
                 <TechBackdrop variant="network" seed={79} stars={14} glow="warm" />
                 <h2 className="font-display text-[1.25rem] font-semibold leading-snug tracking-[-0.02em]">
                   Ce sujet rejoint votre actualité ?
                 </h2>
-                <p className="mt-2.5 text-[0.9rem] leading-relaxed text-navy-200">
+                <p className="mt-2.5 text-[0.9rem] leading-relaxed text-ink-soft">
                   Échangeons sur votre situation : nous vous répondrons avec des pistes concrètes
                   et sans jargon.
                 </p>
@@ -203,19 +203,19 @@ export default async function PostPage({ params }: PageProps) {
       </section>
 
       {/* À lire aussi */}
-      <section className="relative isolate overflow-hidden border-t border-white/[0.06] bg-mist/45 py-16 backdrop-blur-[2px] sm:py-20">
+      <section className="relative isolate overflow-hidden border-t border-navy-900/10 bg-mist/45 py-16 backdrop-blur-[2px] sm:py-20">
         <TechBackdrop variant="data" seed={81} stars={20} />
         <div className="shell relative">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="eyebrow text-accent-400">À lire aussi</p>
-              <h2 className="mt-4 font-display text-[1.7rem] font-semibold leading-tight tracking-[-0.03em] text-white sm:text-[2.1rem]">
+              <p className="eyebrow text-accent-700">À lire aussi</p>
+              <h2 className="mt-4 font-display text-[1.7rem] font-semibold leading-tight tracking-[-0.03em] text-navy-900 sm:text-[2.1rem]">
                 Poursuivre la lecture
               </h2>
             </div>
             <Link
               href="/actualites"
-              className="link-underline inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-accent-300"
+              className="link-underline inline-flex items-center gap-2 text-sm font-semibold text-navy-900 transition-colors hover:text-accent-700"
             >
               Tous les articles
               <ArrowRight aria-hidden="true" className="h-4 w-4" />

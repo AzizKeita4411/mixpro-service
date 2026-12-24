@@ -15,7 +15,7 @@ export function SolutionsPreview() {
   return (
     <section
       id="solutions"
-      className="relative isolate overflow-hidden border-y border-white/[0.06] bg-mist/45 py-20 backdrop-blur-[2px] sm:py-24 lg:py-28"
+      className="relative isolate overflow-hidden border-y border-navy-900/10 bg-mist/45 py-20 backdrop-blur-[2px] sm:py-24 lg:py-28"
     >
       <TechBackdrop variant="orbit" seed={5} />
 
@@ -52,16 +52,16 @@ export function SolutionsPreview() {
 
         <Reveal delay={0.1}>
           <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.82rem] leading-relaxed text-ink-soft">
-            <span className="inline-flex items-center gap-2 font-medium text-navy-100">
+            <span className="inline-flex items-center gap-2 font-medium text-navy-800">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
               Réalisations en ligne
             </span>
-            <span className="text-navy-300">·</span>
-            <span className="inline-flex items-center gap-2 font-medium text-navy-100">
+            <span className="text-navy-400">·</span>
+            <span className="inline-flex items-center gap-2 font-medium text-navy-800">
               <span className="h-1.5 w-1.5 rounded-full bg-accent-500" />
               Concept en développement
             </span>
-            <span className="text-navy-300">
+            <span className="text-navy-500">
               — nous distinguons toujours ce qui est disponible de ce qui est à l’étude.
             </span>
           </p>

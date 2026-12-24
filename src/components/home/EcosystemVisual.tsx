@@ -82,7 +82,7 @@ export function EcosystemVisual() {
       aria-hidden="true"
     >
       {/* Halo lumineux */}
-      <div className="pointer-events-none absolute inset-[6%] rounded-full bg-[radial-gradient(circle_at_50%_48%,rgba(242,147,58,0.30),rgba(46,111,227,0.14)_46%,transparent_72%)] blur-2xl" />
+      <div className="pointer-events-none absolute inset-[6%] rounded-full bg-[radial-gradient(circle_at_50%_48%,rgba(242,147,58,0.18),rgba(46,111,227,0.1)_46%,transparent_72%)] blur-2xl" />
 
       {/* Scène à taille fixe, mise à l’échelle selon la largeur disponible */}
       <div
@@ -98,10 +98,10 @@ export function EcosystemVisual() {
           className="anim-spin-slow absolute inset-0 h-full w-full"
           fill="none"
         >
-          <circle cx="300" cy="300" r="284" stroke="rgba(255,255,255,0.07)" strokeWidth="1" strokeDasharray="2 10" />
-          <circle cx="300" cy="300" r="238" stroke="rgba(242,147,58,0.22)" strokeWidth="1" />
-          <path d="M300 62 A238 238 0 0 1 486 146" stroke="rgba(242,147,58,0.65)" strokeWidth="1.5" strokeLinecap="round" />
-          <g stroke="rgba(255,255,255,0.18)" strokeWidth="1">
+          <circle cx="300" cy="300" r="284" stroke="rgba(20,33,61,0.12)" strokeWidth="1" strokeDasharray="2 10" />
+          <circle cx="300" cy="300" r="238" stroke="rgba(242,147,58,0.32)" strokeWidth="1" />
+          <path d="M300 62 A238 238 0 0 1 486 146" stroke="rgba(242,147,58,0.75)" strokeWidth="1.5" strokeLinecap="round" />
+          <g stroke="rgba(20,33,61,0.2)" strokeWidth="1">
             {Array.from({ length: 48 }).map((_, index) => {
               const angle = (index * Math.PI * 2) / 48;
               const inner = index % 4 === 0 ? 272 : 278;
@@ -125,13 +125,13 @@ export function EcosystemVisual() {
           className="anim-spin-slower absolute inset-0 h-full w-full"
           fill="none"
         >
-          <circle cx="300" cy="300" r="192" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
-          <path d="M108 300 A192 192 0 0 1 192 133" stroke="rgba(127,209,255,0.5)" strokeWidth="1.5" strokeLinecap="round" />
-          <circle cx="108" cy="300" r="3" fill="#7FD1FF" />
+          <circle cx="300" cy="300" r="192" stroke="rgba(20,33,61,0.1)" strokeWidth="1" />
+          <path d="M108 300 A192 192 0 0 1 192 133" stroke="rgba(46,111,227,0.6)" strokeWidth="1.5" strokeLinecap="round" />
+          <circle cx="108" cy="300" r="3" fill="#2E6FE3" />
         </svg>
 
         {/* Libellé orbital */}
-        <div className="absolute left-1/2 top-[2px] flex -translate-x-1/2 items-center gap-2 whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.28em] text-white/40">
+        <div className="absolute left-1/2 top-[2px] flex -translate-x-1/2 items-center gap-2 whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.28em] text-ink-soft">
           <span className="h-1 w-1 rounded-full bg-accent-500" />
           Écosystème technologique
           <span className="h-1 w-1 rounded-full bg-accent-500" />
@@ -142,79 +142,79 @@ export function EcosystemVisual() {
           style={{ x: codeX, y: codeY }}
           className="absolute left-[22px] top-[92px] z-20 w-[488px]"
         >
-          <div className="overflow-hidden rounded-[22px] border border-white/[0.12] bg-navy-900/90 shadow-[0_50px_90px_-30px_rgba(0,0,0,0.85)] backdrop-blur-xl">
+          <div className="overflow-hidden rounded-[22px] border border-navy-900/10 bg-white shadow-[0_44px_90px_-36px_rgba(20,33,61,0.38)] backdrop-blur-xl">
             {/* Barre de titre */}
-            <div className="flex h-[42px] items-center justify-between border-b border-white/[0.08] bg-white/[0.03] px-4">
+            <div className="flex h-[42px] items-center justify-between border-b border-navy-900/10 bg-navy-50/70 px-4">
               <div className="flex items-center gap-3">
                 <div className="flex gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-[#FF6B5E]" />
                   <span className="h-2.5 w-2.5 rounded-full bg-[#F7C14B]" />
                   <span className="h-2.5 w-2.5 rounded-full bg-[#4ADE80]" />
                 </div>
-                <div className="flex h-[42px] items-center gap-2 border-b-2 border-accent-500 px-2 font-mono text-[10.5px] text-white/85">
-                  <span className="text-[#7FD1FF]">TS</span>
+                <div className="flex h-[42px] items-center gap-2 border-b-2 border-accent-500 px-2 font-mono text-[10.5px] text-navy-700">
+                  <span className="text-[#0369A1]">TS</span>
                   ecosystem.ts
                 </div>
               </div>
-              <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-white/45">
+              <span className="rounded-full border border-navy-900/10 bg-white px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-ink-soft">
                 mixpro / core
               </span>
             </div>
 
             {/* Code */}
-            <div className="px-4 py-3.5 font-mono text-[10.8px] leading-[19px] text-slate-200">
+            <div className="px-4 py-3.5 font-mono text-[10.8px] leading-[19px] text-navy-800">
               <CodeLine number={1}>
-                <span className="text-[#C792EA]">import</span> {"{ "}
-                <span className="text-white">createEcosystem</span>
-                {" }"} <span className="text-[#C792EA]">from</span>{" "}
-                <span className="text-[#F8B06C]">&quot;@mixpro/core&quot;</span>;
+                <span className="text-[#7E22CE]">import</span> {"{ "}
+                <span className="text-navy-900">createEcosystem</span>
+                {" }"} <span className="text-[#7E22CE]">from</span>{" "}
+                <span className="text-[#B45309]">&quot;@mixpro/core&quot;</span>;
               </CodeLine>
               <CodeLine number={2}>&nbsp;</CodeLine>
               <CodeLine number={3}>
-                <span className="text-[#C792EA]">const</span>{" "}
-                <span className="text-[#7FD1FF]">ecosystem</span> ={" "}
-                <span className="text-[#82AAFF]">createEcosystem</span>({"{"}
+                <span className="text-[#7E22CE]">const</span>{" "}
+                <span className="text-[#0369A1]">ecosystem</span> ={" "}
+                <span className="text-[#1D4ED8]">createEcosystem</span>({"{"}
               </CodeLine>
               <CodeLine number={4} indent={1}>
-                <span className="text-[#A5E075]">web</span>:{" "}
-                <span className="text-[#82AAFF]">stack</span>(
-                <span className="text-[#F8B06C]">&quot;Next.js&quot;</span>,{" "}
-                <span className="text-[#F8B06C]">&quot;TypeScript&quot;</span>),
+                <span className="text-[#15803D]">web</span>:{" "}
+                <span className="text-[#1D4ED8]">stack</span>(
+                <span className="text-[#B45309]">&quot;Next.js&quot;</span>,{" "}
+                <span className="text-[#B45309]">&quot;TypeScript&quot;</span>),
               </CodeLine>
               <CodeLine number={5} indent={1}>
-                <span className="text-[#A5E075]">ai</span>:{" "}
-                <span className="text-[#82AAFF]">agent</span>({"{"}{" "}
-                <span className="text-[#A5E075]">automation</span>:{" "}
-                <span className="text-[#F78C6C]">true</span> {"}"}),
+                <span className="text-[#15803D]">ai</span>:{" "}
+                <span className="text-[#1D4ED8]">agent</span>({"{"}{" "}
+                <span className="text-[#15803D]">automation</span>:{" "}
+                <span className="text-[#C2410C]">true</span> {"}"}),
               </CodeLine>
               <CodeLine number={6} indent={1}>
-                <span className="text-[#A5E075]">network</span>:{" "}
-                <span className="text-[#82AAFF]">mesh</span>({"{"}{" "}
-                <span className="text-[#A5E075]">encrypted</span>:{" "}
-                <span className="text-[#F78C6C]">true</span> {"}"}),
+                <span className="text-[#15803D]">network</span>:{" "}
+                <span className="text-[#1D4ED8]">mesh</span>({"{"}{" "}
+                <span className="text-[#15803D]">encrypted</span>:{" "}
+                <span className="text-[#C2410C]">true</span> {"}"}),
               </CodeLine>
               <CodeLine number={7} indent={1}>
-                <span className="text-[#A5E075]">apps</span>: [
-                <span className="text-[#F8B06C]">&quot;web&quot;</span>,{" "}
-                <span className="text-[#F8B06C]">&quot;mobile&quot;</span>,{" "}
-                <span className="text-[#F8B06C]">&quot;saas&quot;</span>],
+                <span className="text-[#15803D]">apps</span>: [
+                <span className="text-[#B45309]">&quot;web&quot;</span>,{" "}
+                <span className="text-[#B45309]">&quot;mobile&quot;</span>,{" "}
+                <span className="text-[#B45309]">&quot;saas&quot;</span>],
               </CodeLine>
               <CodeLine number={8}>{"});"}</CodeLine>
               <CodeLine number={9}>&nbsp;</CodeLine>
               <CodeLine number={10}>
-                <span className="text-[#C792EA]">await</span> ecosystem.
-                <span className="text-[#82AAFF]">launch</span>(project);
+                <span className="text-[#7E22CE]">await</span> ecosystem.
+                <span className="text-[#1D4ED8]">launch</span>(project);
               </CodeLine>
               <CodeLine number={11}>
-                <span className="text-[#5B6B85]">{"// → votre vision, livrée."}</span>
+                <span className="text-slate-500">{"// → votre vision, livrée."}</span>
                 <span className="anim-blink ml-1 inline-block h-[11px] w-[6px] translate-y-[1px] bg-accent-500" />
               </CodeLine>
             </div>
 
             {/* Barre d’état */}
-            <div className="flex h-[32px] items-center justify-between border-t border-white/[0.08] bg-white/[0.02] px-4 font-mono text-[9px] text-white/40">
+            <div className="flex h-[32px] items-center justify-between border-t border-navy-900/10 bg-navy-50/60 px-4 font-mono text-[9px] text-ink-soft">
               <span className="flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 build · prêt
               </span>
               <span>TypeScript · UTF-8</span>
@@ -227,11 +227,11 @@ export function EcosystemVisual() {
           style={{ x: chipX, y: chipY }}
           className="absolute left-[6px] top-[48px] z-30"
         >
-          <div className="anim-float flex items-center gap-2 rounded-full border border-white/[0.14] bg-navy-850/90 py-1.5 pl-1.5 pr-3.5 shadow-[0_18px_36px_-16px_rgba(0,0,0,0.8)] backdrop-blur-xl">
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300">
+          <div className="anim-float flex items-center gap-2 rounded-full border border-navy-900/10 bg-white/95 py-1.5 pl-1.5 pr-3.5 shadow-[0_18px_36px_-18px_rgba(20,33,61,0.32)] backdrop-blur-xl">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/12 text-emerald-700">
               <Check className="h-3 w-3" strokeWidth={2.4} />
             </span>
-            <span className="text-[10.5px] font-medium text-white/85">Déploiement réussi</span>
+            <span className="text-[10.5px] font-medium text-navy-800">Déploiement réussi</span>
           </div>
         </motion.div>
 
@@ -240,45 +240,45 @@ export function EcosystemVisual() {
           style={{ x: aiX, y: aiY }}
           className="absolute right-[-6px] top-[6px] z-30 w-[256px]"
         >
-          <div className="anim-float rounded-[20px] border border-white/[0.14] bg-navy-850/90 p-3.5 shadow-[0_30px_60px_-24px_rgba(0,0,0,0.85)] backdrop-blur-xl">
+          <div className="anim-float rounded-[20px] border border-navy-900/10 bg-white/95 p-3.5 shadow-[0_30px_60px_-28px_rgba(20,33,61,0.34)] backdrop-blur-xl">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-accent-500 text-navy-950 shadow-[0_8px_18px_-6px_rgba(242,147,58,0.8)]">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-accent-500 text-navy-950 shadow-[0_8px_18px_-6px_rgba(242,147,58,0.7)]">
                   <Sparkles className="h-4 w-4" strokeWidth={2} />
                 </span>
                 <span>
-                  <span className="block text-[12px] font-semibold leading-tight text-white">
+                  <span className="block text-[12px] font-semibold leading-tight text-navy-900">
                     Assistant IA
                   </span>
-                  <span className="block font-mono text-[8.5px] uppercase tracking-[0.18em] text-white/40">
+                  <span className="block font-mono text-[8.5px] uppercase tracking-[0.18em] text-ink-soft">
                     Automatisation
                   </span>
                 </span>
               </div>
-              <span className="flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2 py-0.5 font-mono text-[8px] uppercase tracking-[0.14em] text-emerald-300">
+              <span className="flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[8px] uppercase tracking-[0.14em] text-emerald-700">
                 <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-70 anim-pulse-soft" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-70 anim-pulse-soft" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 </span>
                 Actif
               </span>
             </div>
 
             <div className="mt-3 space-y-2">
-              <p className="ml-auto w-fit max-w-[190px] rounded-2xl rounded-br-md bg-white/[0.08] px-3 py-2 text-[10.5px] leading-snug text-white/85">
+              <p className="ml-auto w-fit max-w-[190px] rounded-2xl rounded-br-md bg-navy-900/[0.06] px-3 py-2 text-[10.5px] leading-snug text-navy-800">
                 Automatiser le suivi des commandes ?
               </p>
-              <div className="flex w-fit items-center gap-2.5 rounded-2xl rounded-bl-md border border-accent-500/25 bg-accent-500/[0.08] px-3 py-2.5">
+              <div className="flex w-fit items-center gap-2.5 rounded-2xl rounded-bl-md border border-accent-500/25 bg-accent-50/80 px-3 py-2.5">
                 <span className="flex h-6 items-end gap-[3px]" aria-hidden="true">
                   {[0.9, 0.5, 1.1, 0.7, 1.3].map((delay, index) => (
                     <span
                       key={index}
-                      className="eq-bar block h-3.5 w-[3px] rounded-full bg-accent-400"
+                      className="eq-bar block h-3.5 w-[3px] rounded-full bg-accent-500"
                       style={{ animationDelay: `${delay}s` }}
                     />
                   ))}
                 </span>
-                <span className="text-[10.5px] text-white/80">
+                <span className="text-[10.5px] text-navy-800">
                   Analyse du processus
                   <span className="ml-0.5 inline-flex gap-0.5">
                     <span className="anim-pulse-soft">.</span>
@@ -289,11 +289,11 @@ export function EcosystemVisual() {
               </div>
             </div>
 
-            <div className="mt-3 flex items-center justify-between border-t border-white/[0.08] pt-2.5 font-mono text-[8.5px] uppercase tracking-[0.12em] text-white/40">
+            <div className="mt-3 flex items-center justify-between border-t border-navy-900/10 pt-2.5 font-mono text-[8.5px] uppercase tracking-[0.12em] text-ink-soft">
               <span>Écouter</span>
-              <span className="h-px flex-1 mx-2 bg-gradient-to-r from-white/10 via-accent-500/50 to-white/10" />
-              <span className="text-accent-400">Analyser</span>
-              <span className="h-px flex-1 mx-2 bg-gradient-to-r from-white/10 via-accent-500/50 to-white/10" />
+              <span className="h-px flex-1 mx-2 bg-gradient-to-r from-navy-900/10 via-accent-500/50 to-navy-900/10" />
+              <span className="text-accent-700">Analyser</span>
+              <span className="h-px flex-1 mx-2 bg-gradient-to-r from-navy-900/10 via-accent-500/50 to-navy-900/10" />
               <span>Exécuter</span>
             </div>
           </div>
@@ -304,33 +304,33 @@ export function EcosystemVisual() {
           style={{ x: netX, y: netY }}
           className="absolute bottom-[18px] left-[-8px] z-30 w-[272px]"
         >
-          <div className="anim-float-delayed rounded-[20px] border border-white/[0.14] bg-navy-850/90 p-3.5 shadow-[0_30px_60px_-24px_rgba(0,0,0,0.85)] backdrop-blur-xl">
+          <div className="anim-float-delayed rounded-[20px] border border-navy-900/10 bg-white/95 p-3.5 shadow-[0_30px_60px_-28px_rgba(20,33,61,0.34)] backdrop-blur-xl">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#7FD1FF]/25 bg-[#7FD1FF]/10 text-[#7FD1FF]">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#2E6FE3]/25 bg-[#2E6FE3]/10 text-[#2E6FE3]">
                   <Network className="h-4 w-4" strokeWidth={1.9} />
                 </span>
                 <span>
-                  <span className="block text-[12px] font-semibold leading-tight text-white">
+                  <span className="block text-[12px] font-semibold leading-tight text-navy-900">
                     Réseau &amp; infrastructure
                   </span>
-                  <span className="block font-mono text-[8.5px] uppercase tracking-[0.18em] text-white/40">
+                  <span className="block font-mono text-[8.5px] uppercase tracking-[0.18em] text-ink-soft">
                     Topologie supervisée
                   </span>
                 </span>
               </div>
-              <span className="h-2 w-2 rounded-full bg-[#7FD1FF] shadow-[0_0_10px_2px_rgba(127,209,255,0.55)]" />
+              <span className="h-2 w-2 rounded-full bg-[#2E6FE3] shadow-[0_0_10px_2px_rgba(46,111,227,0.35)]" />
             </div>
 
             <svg viewBox="0 0 242 96" className="mt-2.5 h-[96px] w-full" fill="none">
               <defs>
                 <pattern id="netDots" width="12" height="12" patternUnits="userSpaceOnUse">
-                  <circle cx="1" cy="1" r="0.8" fill="rgba(255,255,255,0.12)" />
+                  <circle cx="1" cy="1" r="0.8" fill="rgba(20,33,61,0.14)" />
                 </pattern>
               </defs>
               <rect x="0" y="0" width="242" height="96" rx="10" fill="url(#netDots)" />
               {/* Liens */}
-              <g stroke="rgba(127,209,255,0.32)" strokeWidth="1.2">
+              <g stroke="rgba(46,111,227,0.32)" strokeWidth="1.2">
                 <path d="M121 48 L38 20" />
                 <path d="M121 48 L204 22" />
                 <path d="M121 48 L44 78" />
@@ -346,11 +346,11 @@ export function EcosystemVisual() {
               </g>
               {/* Nœuds */}
               {[
-                { cx: 38, cy: 20, r: 5, color: "#7FD1FF" },
-                { cx: 204, cy: 22, r: 5, color: "#7FD1FF" },
-                { cx: 44, cy: 78, r: 4.5, color: "#FFFFFF" },
+                { cx: 38, cy: 20, r: 5, color: "#2E6FE3" },
+                { cx: 204, cy: 22, r: 5, color: "#2E6FE3" },
+                { cx: 44, cy: 78, r: 4.5, color: "#14213D" },
                 { cx: 198, cy: 76, r: 5, color: "#F2933A" },
-                { cx: 121, cy: 9, r: 4, color: "#FFFFFF" },
+                { cx: 121, cy: 9, r: 4, color: "#14213D" },
               ].map((node, index) => (
                 <g key={index}>
                   <circle cx={node.cx} cy={node.cy} r={node.r + 4} fill={node.color} fillOpacity="0.14" />
@@ -358,8 +358,8 @@ export function EcosystemVisual() {
                 </g>
               ))}
               {/* Hub central */}
-              <circle cx="121" cy="48" r="22" fill="#0B1428" stroke="rgba(127,209,255,0.45)" strokeWidth="1.4" />
-              <circle cx="121" cy="48" r="29" stroke="rgba(127,209,255,0.16)" strokeWidth="1" strokeDasharray="3 5" />
+              <circle cx="121" cy="48" r="22" fill="#FFFFFF" stroke="rgba(46,111,227,0.45)" strokeWidth="1.4" />
+              <circle cx="121" cy="48" r="29" stroke="rgba(46,111,227,0.22)" strokeWidth="1" strokeDasharray="3 5" />
               <path
                 d="M113 48a8 8 0 0 1 16 0v5.5h-16z"
                 fill="none"
@@ -370,12 +370,12 @@ export function EcosystemVisual() {
               <path d="M117.5 48v-2.5a3.5 3.5 0 0 1 7 0V48" stroke="#F2933A" strokeWidth="1.8" strokeLinecap="round" />
             </svg>
 
-            <div className="mt-1 flex items-center justify-between font-mono text-[8.5px] uppercase tracking-[0.12em] text-white/40">
+            <div className="mt-1 flex items-center justify-between font-mono text-[8.5px] uppercase tracking-[0.12em] text-ink-soft">
               <span className="flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 Nœuds connectés
               </span>
-              <span className="flex items-center gap-1.5 text-[#9BD9FF]">
+              <span className="flex items-center gap-1.5 text-[#2E6FE3]">
                 <ShieldCheck className="h-3 w-3" />
                 Chiffré
               </span>
@@ -388,29 +388,29 @@ export function EcosystemVisual() {
           style={{ x: appX, y: appY }}
           className="absolute bottom-[34px] right-[-8px] z-20 w-[218px]"
         >
-          <div className="anim-float rounded-[20px] border border-white/[0.14] bg-navy-850/90 p-3.5 shadow-[0_30px_60px_-24px_rgba(0,0,0,0.85)] backdrop-blur-xl [animation-delay:-1.2s]">
+          <div className="anim-float rounded-[20px] border border-navy-900/10 bg-white/95 p-3.5 shadow-[0_30px_60px_-28px_rgba(20,33,61,0.34)] backdrop-blur-xl [animation-delay:-1.2s]">
             <div className="flex items-center justify-between">
-              <span className="flex items-center gap-2 text-[12px] font-semibold text-white">
-                <Layers className="h-4 w-4 text-accent-400" strokeWidth={1.9} />
+              <span className="flex items-center gap-2 text-[12px] font-semibold text-navy-900">
+                <Layers className="h-4 w-4 text-accent-600" strokeWidth={1.9} />
                 Applications
               </span>
-              <span className="font-mono text-[8.5px] uppercase tracking-[0.16em] text-white/35">
+              <span className="font-mono text-[8.5px] uppercase tracking-[0.16em] text-ink-soft">
                 Produits
               </span>
             </div>
             <div className="mt-3 grid grid-cols-2 gap-1.5">
               {[
-                { label: "Web", icon: Globe, tint: "text-[#7FD1FF]" },
-                { label: "Mobile", icon: Smartphone, tint: "text-accent-400" },
-                { label: "SaaS", icon: Layers, tint: "text-[#A5E075]" },
-                { label: "IA", icon: Cpu, tint: "text-[#C792EA]" },
+                { label: "Web", icon: Globe, tint: "text-[#2E6FE3]" },
+                { label: "Mobile", icon: Smartphone, tint: "text-accent-600" },
+                { label: "SaaS", icon: Layers, tint: "text-emerald-600" },
+                { label: "IA", icon: Cpu, tint: "text-purple-700" },
               ].map((item) => (
                 <div
                   key={item.label}
-                  className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.04] px-2.5 py-2"
+                  className="flex items-center gap-2 rounded-xl border border-navy-900/10 bg-navy-50/70 px-2.5 py-2"
                 >
                   <item.icon className={`h-3.5 w-3.5 ${item.tint}`} strokeWidth={1.9} />
-                  <span className="text-[10.5px] font-medium text-white/80">{item.label}</span>
+                  <span className="text-[10.5px] font-medium text-navy-700">{item.label}</span>
                 </div>
               ))}
             </div>
@@ -422,16 +422,16 @@ export function EcosystemVisual() {
           style={{ x: chipX, y: chipY }}
           className="absolute bottom-[2px] left-1/2 z-30 -translate-x-1/2"
         >
-          <div className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/[0.1] bg-navy-900/80 px-3 py-1.5 font-mono text-[8.5px] uppercase tracking-[0.18em] text-white/50 backdrop-blur-md">
-            <ShieldCheck className="h-3 w-3 text-accent-400" />
+          <div className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-navy-900/10 bg-white/90 px-3 py-1.5 font-mono text-[8.5px] uppercase tracking-[0.18em] text-ink-soft backdrop-blur-md">
+            <ShieldCheck className="h-3 w-3 text-accent-600" />
             Sécurité intégrée dès la conception
           </div>
         </motion.div>
 
         {/* Croix décoratives */}
-        <span className="absolute left-[268px] top-[452px] font-mono text-[14px] leading-none text-white/20">+</span>
-        <span className="absolute right-[22px] top-[176px] font-mono text-[14px] leading-none text-white/20">+</span>
-        <span className="absolute left-[36px] top-[428px] font-mono text-[14px] leading-none text-accent-500/50">+</span>
+        <span className="absolute left-[268px] top-[452px] font-mono text-[14px] leading-none text-navy-900/20">+</span>
+        <span className="absolute right-[22px] top-[176px] font-mono text-[14px] leading-none text-navy-900/20">+</span>
+        <span className="absolute left-[36px] top-[428px] font-mono text-[14px] leading-none text-accent-500/60">+</span>
       </div>
     </div>
   );
@@ -448,7 +448,7 @@ function CodeLine({
 }) {
   return (
     <div className="flex whitespace-pre">
-      <span className="w-[26px] shrink-0 select-none text-right text-[#3E4C66]">{number}</span>
+      <span className="w-[26px] shrink-0 select-none text-right text-slate-400">{number}</span>
       <span className="ml-3.5" style={{ paddingLeft: `${indent * 16}px` }}>
         {children}
       </span>

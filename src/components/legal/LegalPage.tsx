@@ -37,7 +37,7 @@ const pageIcons: Record<string, typeof FileText> = {
 };
 
 /**
- * Gabarit partagé des pages légales : héros sombre, sommaire latéral
+ * Gabarit partagé des pages légales : héros clair, sommaire latéral
  * collant, contenu lisible et navigation entre les trois documents.
  */
 export function LegalPage({
@@ -60,7 +60,7 @@ export function LegalPage({
         backdrop="grid"
         backdropSeed={121}
       >
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.05] px-4 py-2 font-mono text-[0.64rem] uppercase tracking-[0.16em] text-white/70">
+        <span className="inline-flex items-center gap-2 rounded-full border border-navy-900/12 bg-white/70 px-4 py-2 font-mono text-[0.64rem] uppercase tracking-[0.16em] text-navy-700">
           Dernière mise à jour : {updatedAt}
         </span>
       </PageHero>
@@ -75,7 +75,7 @@ export function LegalPage({
                 aria-label="Sommaire de la page"
                 className="glass-card rounded-[28px] p-6 sm:p-7"
               >
-                <p className="font-mono text-[0.62rem] uppercase tracking-[0.22em] text-accent-300">
+                <p className="font-mono text-[0.62rem] uppercase tracking-[0.22em] text-accent-700">
                   Sommaire
                 </p>
                 <ol className="mt-4 space-y-1">
@@ -83,7 +83,7 @@ export function LegalPage({
                     <li key={section.title}>
                       <a
                         href={`#${slugifySection(section.title, index)}`}
-                        className="block rounded-xl px-3 py-2 text-[0.86rem] leading-snug text-navy-100 transition-colors hover:bg-white/[0.06] hover:text-accent-300"
+                        className="block rounded-xl px-3 py-2 text-[0.86rem] leading-snug text-navy-700 transition-colors hover:bg-white hover:text-accent-700"
                       >
                         {section.title}
                       </a>
@@ -93,7 +93,7 @@ export function LegalPage({
               </nav>
 
               <div className="glass-card rounded-[28px] p-6 sm:p-7">
-                <p className="font-mono text-[0.62rem] uppercase tracking-[0.22em] text-navy-300">
+                <p className="font-mono text-[0.62rem] uppercase tracking-[0.22em] text-ink-soft">
                   Documents légaux
                 </p>
                 <ul className="mt-4 space-y-1.5">
@@ -108,8 +108,8 @@ export function LegalPage({
                           className={cn(
                             "group flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-[0.88rem] font-medium transition-colors",
                             active
-                              ? "border border-accent-500/50 bg-accent-500/15 text-white"
-                              : "border border-transparent text-navy-100 hover:bg-white/[0.06] hover:text-accent-300",
+                              ? "border border-accent-500/50 bg-accent-500/10 text-navy-900"
+                              : "border border-transparent text-navy-700 hover:bg-white hover:text-accent-700",
                           )}
                         >
                           <span className="flex items-center gap-2.5">
@@ -117,7 +117,7 @@ export function LegalPage({
                               aria-hidden="true"
                               className={cn(
                                 "h-4 w-4 shrink-0",
-                                active ? "text-accent-400" : "text-navy-300",
+                                active ? "text-accent-700" : "text-navy-400",
                               )}
                             />
                             {link.label}
@@ -126,7 +126,7 @@ export function LegalPage({
                             aria-hidden="true"
                             className={cn(
                               "h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5",
-                              active ? "text-accent-400" : "text-navy-300",
+                              active ? "text-accent-700" : "text-navy-400",
                             )}
                           />
                         </Link>
@@ -137,11 +137,11 @@ export function LegalPage({
               </div>
 
               <p className="flex items-start gap-2.5 px-2 text-[0.82rem] leading-relaxed text-ink-soft">
-                <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-navy-300" />
+                <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-navy-400" />
                 Une question sur ce document ? Écrivez-nous depuis la{" "}
                 <Link
                   href="/contact"
-                  className="font-semibold text-white underline decoration-accent-500/60 underline-offset-4 transition-colors hover:text-accent-300"
+                  className="font-semibold text-navy-900 underline decoration-accent-500/60 underline-offset-4 transition-colors hover:text-accent-700"
                 >
                   page contact
                 </Link>
@@ -154,8 +154,8 @@ export function LegalPage({
           <div className="lg:col-span-8">
             {showIncompleteNotice ? (
               <Reveal>
-                <div className="mb-10 flex items-start gap-3 rounded-2xl border border-accent-500/30 bg-accent-500/10 px-5 py-4 text-[0.9rem] leading-relaxed text-white">
-                  <Info aria-hidden="true" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-accent-400" />
+                <div className="mb-10 flex items-start gap-3 rounded-2xl border border-accent-500/30 bg-accent-500/10 px-5 py-4 text-[0.9rem] leading-relaxed text-navy-900">
+                  <Info aria-hidden="true" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-accent-600" />
                   <p>
                     Les éléments signalés « {incompleteMark} » ne sont pas encore renseignés par
                     l’éditeur du site. Ils seront complétés dès réception des informations
@@ -174,7 +174,7 @@ export function LegalPage({
                     id={slugifySection(section.title, index)}
                     className="scroll-mt-28"
                   >
-                    <h2 className="font-display text-[1.45rem] font-semibold leading-snug tracking-[-0.03em] text-white sm:text-[1.7rem]">
+                    <h2 className="font-display text-[1.45rem] font-semibold leading-snug tracking-[-0.03em] text-navy-900 sm:text-[1.7rem]">
                       {section.title}
                     </h2>
                     {section.paragraphs?.length ? (
@@ -190,7 +190,7 @@ export function LegalPage({
                                 <span key={partIndex}>
                                   {part}
                                   {partIndex < parts.length - 1 ? (
-                                    <mark className="mx-0.5 rounded-md bg-accent-500/25 px-1.5 py-0.5 font-medium text-accent-200">
+                                    <mark className="mx-0.5 rounded-md bg-accent-500/20 px-1.5 py-0.5 font-medium text-accent-800">
                                       {incompleteMark}
                                     </mark>
                                   ) : null}
@@ -206,7 +206,7 @@ export function LegalPage({
                         {section.list.map((item) => (
                           <li
                             key={item}
-                            className="flex items-start gap-3 text-[0.95rem] leading-relaxed text-white"
+                            className="flex items-start gap-3 text-[0.95rem] leading-relaxed text-navy-800"
                           >
                             <span
                               aria-hidden="true"
@@ -218,7 +218,7 @@ export function LegalPage({
                       </ul>
                     ) : null}
                     {index < sections.length - 1 ? (
-                      <div aria-hidden="true" className="mt-10 h-px bg-white/10" />
+                      <div aria-hidden="true" className="mt-10 h-px bg-navy-900/10" />
                     ) : null}
                   </article>
                 </Reveal>
@@ -227,7 +227,7 @@ export function LegalPage({
 
             <div className="mt-14 flex flex-col gap-4 rounded-[26px] border border-accent-500/25 bg-accent-500/[0.07] p-6 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between sm:p-7">
               <div>
-                <p className="font-display text-[1.08rem] font-semibold tracking-[-0.02em] text-white">
+                <p className="font-display text-[1.08rem] font-semibold tracking-[-0.02em] text-navy-900">
                   Besoin d’un complément d’information ?
                 </p>
                 <p className="mt-1 text-[0.9rem] leading-relaxed text-ink-soft">

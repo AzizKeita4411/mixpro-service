@@ -39,15 +39,15 @@ export function PageHero({
   return (
     <section
       className={cn(
-        "relative isolate overflow-hidden pb-20 pt-32 text-white sm:pb-24 sm:pt-40",
+        "relative isolate overflow-hidden pb-20 pt-32 text-navy-900 sm:pb-24 sm:pt-40",
         className,
       )}
     >
       {/* Fond : constellation / motif technique, halos et poussière d’étoiles */}
       <TechBackdrop variant={backdrop} seed={backdropSeed} stars={40} />
-      {/* Voile de lisibilité : assombrit légèrement la zone de texte (à gauche) sans masquer le motif. */}
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(4,7,15,0.74)_0%,rgba(4,7,15,0.5)_36%,rgba(4,7,15,0.12)_64%,transparent_84%)]" />
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+      {/* Voile de lisibilité : éclaircit légèrement la zone de texte (à gauche) sans masquer le motif. */}
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(255,255,255,0.9)_0%,rgba(255,255,255,0.68)_36%,rgba(255,255,255,0.18)_64%,transparent_84%)]" />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-navy-900/10 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-accent-500/30 to-transparent" />
 
       {aside ? (
@@ -62,23 +62,23 @@ export function PageHero({
       <div className="shell relative">
         {crumbs && crumbs.length > 0 ? (
           <nav aria-label="Fil d’Ariane" className="mb-9">
-            <ol className="flex flex-wrap items-center gap-1.5 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-white/45">
+            <ol className="flex flex-wrap items-center gap-1.5 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-ink-soft">
               {crumbs.map((crumb, index) => {
                 const last = index === crumbs.length - 1;
                 return (
                   <li key={crumb.label} className="flex items-center gap-1.5">
                     {index > 0 ? (
-                      <ChevronRight aria-hidden="true" className="h-3 w-3 text-white/25" />
+                      <ChevronRight aria-hidden="true" className="h-3 w-3 text-navy-900/30" />
                     ) : null}
                     {crumb.href && !last ? (
                       <Link
                         href={crumb.href}
-                        className="transition-colors hover:text-accent-400"
+                        className="transition-colors hover:text-accent-700"
                       >
                         {crumb.label}
                       </Link>
                     ) : (
-                      <span aria-current={last ? "page" : undefined} className="text-white/80">
+                      <span aria-current={last ? "page" : undefined} className="text-navy-800">
                         {crumb.label}
                       </span>
                     )}
@@ -91,7 +91,7 @@ export function PageHero({
 
         <div className={cn("max-w-4xl", centered && "mx-auto text-center")}>
           <Reveal y={14} duration={0.6}>
-            <p className={cn("eyebrow text-accent-400", centered && "justify-center")}>
+            <p className={cn("eyebrow text-accent-700", centered && "justify-center")}>
               {eyebrow}
             </p>
           </Reveal>
@@ -104,7 +104,7 @@ export function PageHero({
             <Reveal delay={0.14} y={18} duration={0.7}>
               <p
                 className={cn(
-                  "mt-6 max-w-2xl text-base leading-relaxed text-navy-200 sm:text-lg",
+                  "mt-6 max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg",
                   centered && "mx-auto",
                 )}
               >

@@ -4,17 +4,17 @@ import type { Product } from "@/content/solutions";
 import { cn } from "@/lib/utils";
 
 const accentRing: Record<Product["accent"], string> = {
-  emerald: "hover:border-emerald-400/40",
+  emerald: "hover:border-emerald-500/45",
   orange: "hover:border-accent-500/45",
-  sky: "hover:border-sky-400/40",
-  violet: "hover:border-violet-400/40",
+  sky: "hover:border-sky-500/45",
+  violet: "hover:border-violet-500/45",
 };
 
 const accentText: Record<Product["accent"], string> = {
-  emerald: "text-emerald-300",
-  orange: "text-accent-300",
-  sky: "text-sky-300",
-  violet: "text-violet-300",
+  emerald: "text-emerald-700",
+  orange: "text-accent-700",
+  sky: "text-sky-700",
+  violet: "text-violet-700",
 };
 
 type ProductCardProps = {
@@ -95,12 +95,12 @@ export function ProductCard({ product, priority = false, className }: ProductCar
         <p className={cn("font-mono text-[0.66rem] font-medium uppercase tracking-[0.2em]", accentText[product.accent])}>
           {product.category}
         </p>
-        <h3 className="mt-3 font-display text-[1.65rem] font-semibold leading-tight tracking-[-0.03em] text-white">
-          <Link href={href} className="transition-colors hover:text-accent-200">
+        <h3 className="mt-3 font-display text-[1.65rem] font-semibold leading-tight tracking-[-0.03em] text-navy-900">
+          <Link href={href} className="transition-colors hover:text-accent-700">
             {product.name}
           </Link>
         </h3>
-        <p className="mt-2.5 text-[0.95rem] font-semibold leading-snug text-navy-100">
+        <p className="mt-2.5 text-[0.95rem] font-semibold leading-snug text-navy-700">
           {product.tagline}
         </p>
         <p className="mt-3 text-[0.92rem] leading-relaxed text-ink-soft">
@@ -110,7 +110,7 @@ export function ProductCard({ product, priority = false, className }: ProductCar
         <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-6">
           <Link
             href={href}
-            className="group/link inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-accent-300"
+            className="group/link inline-flex items-center gap-2 text-sm font-semibold text-navy-900 transition-colors hover:text-accent-700"
           >
             Découvrir {product.name}
             <ArrowRight
@@ -123,7 +123,7 @@ export function ProductCard({ product, priority = false, className }: ProductCar
               href={product.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-soft transition-colors hover:text-white"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-soft transition-colors hover:text-navy-950"
             >
               {product.urlLabel}
               <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />

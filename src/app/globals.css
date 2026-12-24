@@ -30,15 +30,15 @@
   --color-accent-700: #9a4a08;
   --color-accent-800: #7c3a07;
 
-  /* Tokens sémantiques — déclinés pour la scène sombre cinématographique */
-  --color-ink: #f3f6fd;
-  --color-ink-soft: #a9b8d4;
-  --color-mist: #0c1730;
-  --color-line: rgba(255, 255, 255, 0.1);
+  /* Tokens sémantiques — déclinés pour la scène claire (fond blanc, encre bleu nuit) */
+  --color-ink: #0f1a33;
+  --color-ink-soft: #44546f;
+  --color-mist: #f4f6fa;
+  --color-line: rgba(20, 33, 61, 0.1);
 
-  --shadow-soft: 0 1px 0 0 rgba(255, 255, 255, 0.05) inset, 0 24px 60px -32px rgba(0, 0, 0, 0.75);
-  --shadow-lift: 0 1px 0 0 rgba(255, 255, 255, 0.08) inset, 0 34px 80px -32px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(242, 147, 58, 0.12);
-  --shadow-glow: 0 18px 50px -18px rgba(242, 147, 58, 0.55);
+  --shadow-soft: 0 1px 0 0 rgba(255, 255, 255, 0.9) inset, 0 24px 60px -34px rgba(20, 33, 61, 0.18);
+  --shadow-lift: 0 1px 0 0 rgba(255, 255, 255, 0.95) inset, 0 34px 80px -34px rgba(20, 33, 61, 0.24), 0 0 0 1px rgba(242, 147, 58, 0.14);
+  --shadow-glow: 0 18px 50px -18px rgba(242, 147, 58, 0.45);
 }
 
 /* ─────────────────────────── Base ─────────────────────────── */
@@ -52,7 +52,7 @@
   }
 
   body {
-    background-color: #04070f;
+    background-color: #ffffff;
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv11";
@@ -135,70 +135,70 @@
   }
 
   .text-gradient-warm {
-    background-image: linear-gradient(100deg, #f8b06a 0%, #f2933a 45%, #ffd9ae 100%);
+    background-image: linear-gradient(100deg, #dd7a1f 0%, #f2933a 45%, #c25a0d 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 0 26px rgba(242, 147, 58, 0.22));
+    filter: drop-shadow(0 0 22px rgba(242, 147, 58, 0.16));
   }
 
   .text-gradient-ink {
-    background-image: linear-gradient(100deg, #ffffff 0%, #e3ecff 36%, #f7b374 78%, #f2933a 100%);
+    background-image: linear-gradient(100deg, #0b1428 0%, #1b2c50 36%, #dd7a1f 78%, #f2933a 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 0 26px rgba(242, 147, 58, 0.18));
+    filter: drop-shadow(0 0 22px rgba(242, 147, 58, 0.12));
   }
 
   .glass-dark {
-    background-color: rgba(11, 20, 40, 0.72);
+    background-color: rgba(255, 255, 255, 0.86);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(20, 33, 61, 0.1);
   }
 
-  /* Carte translucide de la scène sombre : verre teinté, liseré clair, reflet haut. */
+  /* Carte translucide de la scène claire : verre blanc, liseré bleu nuit, reflet haut. */
   .glass-card {
-    background-image: linear-gradient(158deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.022) 48%, rgba(255, 255, 255, 0.035) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    background-image: linear-gradient(158deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 248, 252, 0.9) 48%, rgba(255, 255, 255, 0.94) 100%);
+    border: 1px solid rgba(20, 33, 61, 0.1);
     box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
-      0 28px 60px -34px rgba(0, 0, 0, 0.85);
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+      0 28px 60px -36px rgba(20, 33, 61, 0.22);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
   }
 
   .glass-chip {
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    background-color: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(20, 33, 61, 0.12);
+    background-color: rgba(255, 255, 255, 0.78);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
   }
 
   .card-light {
-    background-image: linear-gradient(158deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.022) 48%, rgba(255, 255, 255, 0.035) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    background-image: linear-gradient(158deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 246, 250, 0.92) 48%, rgba(255, 255, 255, 0.94) 100%);
+    border: 1px solid rgba(20, 33, 61, 0.1);
     box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
-      0 28px 60px -34px rgba(0, 0, 0, 0.85);
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+      0 28px 60px -36px rgba(20, 33, 61, 0.2);
   }
 
   .card-dark {
-    background-image: linear-gradient(160deg, rgba(18, 30, 60, 0.62) 0%, rgba(9, 16, 34, 0.52) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.97) 0%, rgba(244, 247, 253, 0.94) 100%);
+    border: 1px solid rgba(20, 33, 61, 0.1);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 20px 46px -32px rgba(20, 33, 61, 0.2);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
   }
 
   .hairline-light {
-    border-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(20, 33, 61, 0.1);
   }
 
   /* Filet lumineux horizontal, à poser entre deux sections. */
   .tech-hairline {
     height: 1px;
-    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.14) 30%, rgba(242, 147, 58, 0.38) 50%, rgba(255, 255, 255, 0.14) 70%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, rgba(20, 33, 61, 0.12) 30%, rgba(242, 147, 58, 0.55) 50%, rgba(20, 33, 61, 0.12) 70%, transparent 100%);
   }
 
   .link-underline {
@@ -219,8 +219,8 @@
 
 .bg-blueprint-dark {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(20, 33, 61, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 33, 61, 0.055) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
@@ -237,22 +237,22 @@
 }
 
 .bg-dots-dark {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(20, 33, 61, 0.12) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
 /* Grille technique fine (motif « circuit imprimé »). */
 .bg-grid-tech {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(20, 33, 61, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 33, 61, 0.055) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 
 .bg-grid-tech-warm {
   background-image:
-    linear-gradient(to right, rgba(242, 147, 58, 0.09) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(242, 147, 58, 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgba(242, 147, 58, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 147, 58, 0.11) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 
@@ -264,14 +264,14 @@
   bottom: -16%;
   height: 72%;
   background-image:
-    linear-gradient(to right, rgba(242, 147, 58, 0.28) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(242, 147, 58, 0.22) 1px, transparent 1px);
+    linear-gradient(to right, rgba(242, 147, 58, 0.26) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 147, 58, 0.2) 1px, transparent 1px);
   background-size: 78px 78px;
   transform: perspective(540px) rotateX(63deg);
   transform-origin: center bottom;
   -webkit-mask-image: radial-gradient(ellipse 62% 92% at 50% 100%, black 8%, transparent 74%);
   mask-image: radial-gradient(ellipse 62% 92% at 50% 100%, black 8%, transparent 74%);
-  opacity: 0.6;
+  opacity: 0.45;
 }
 
 /* Étoile de champ : la taille, la couleur et le rythme sont posés en style inline. */
@@ -284,7 +284,7 @@
 
 /* Vignette douce qui referme les bords d’une section. */
 .tech-vignette {
-  background: radial-gradient(ellipse 78% 72% at 50% 42%, transparent 34%, rgba(3, 6, 14, 0.78) 100%);
+  background: radial-gradient(ellipse 78% 72% at 50% 42%, transparent 42%, rgba(214, 223, 240, 0.55) 100%);
 }
 
 /* Colonne de code décorative : masque latéral pour se fondre dans le décor. */
@@ -329,7 +329,7 @@
 }
 
 .text-outline-dark {
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.09);
+  -webkit-text-stroke: 1px rgba(20, 33, 61, 0.14);
   color: transparent;
 }
 
@@ -500,7 +500,7 @@
 /* ─────────────────────────── Article / legal prose ─────────────────────────── */
 
 .prose-mix {
-  color: #b4c2dc;
+  color: #44546f;
   font-size: 1.0625rem;
   line-height: 1.85;
 }
@@ -516,7 +516,7 @@
   font-size: clamp(1.35rem, 2.2vw, 1.7rem);
   font-weight: 600;
   letter-spacing: -0.025em;
-  color: #ffffff;
+  color: #0f1a33;
 }
 
 .prose-mix h3 {
@@ -524,16 +524,16 @@
   font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 600;
-  color: #ffffff;
+  color: #0f1a33;
 }
 
 .prose-mix strong {
-  color: #ffffff;
+  color: #0f1a33;
   font-weight: 700;
 }
 
 .prose-mix a {
-  color: var(--color-accent-300);
+  color: var(--color-accent-700);
   font-weight: 600;
   text-decoration: underline;
   text-decoration-color: rgba(242, 147, 58, 0.55);
@@ -542,7 +542,7 @@
 }
 
 .prose-mix a:hover {
-  color: var(--color-accent-200);
+  color: var(--color-accent-600);
 }
 
 .prose-mix ul {
@@ -578,7 +578,7 @@
 }
 
 .prose-mix ol li::marker {
-  color: var(--color-accent-400);
+  color: var(--color-accent-600);
   font-family: var(--font-mono);
   font-weight: 600;
 }
@@ -586,14 +586,14 @@
 .prose-mix blockquote {
   border-left: 2px solid var(--color-accent-500);
   padding: 0.25rem 0 0.25rem 1.25rem;
-  color: var(--color-navy-100);
+  color: var(--color-navy-700);
   font-style: italic;
 }
 
-/* Barre de défilement discrète, accordée à la scène sombre. */
+/* Barre de défilement discrète, accordée à la scène claire. */
 @media (min-width: 768px) {
   html {
-    scrollbar-color: rgba(143, 166, 206, 0.28) transparent;
+    scrollbar-color: rgba(20, 33, 61, 0.26) transparent;
   }
 }
 

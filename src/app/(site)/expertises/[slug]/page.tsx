@@ -117,14 +117,14 @@ export default async function ExpertiseDetailPage({ params }: PageProps) {
           <div className="space-y-14 lg:col-span-8">
             {/* Présentation */}
             <div>
-              <p className="eyebrow text-accent-400">Le domaine en détail</p>
+              <p className="eyebrow text-accent-700">Le domaine en détail</p>
               <div className="mt-6 space-y-5">
                 {expertise.description.map((paragraph, index) => (
                   <p
                     key={paragraph}
                     className={
                       index === 0
-                        ? "text-[1.08rem] font-medium leading-[1.85] text-white sm:text-[1.15rem]"
+                        ? "text-[1.08rem] font-medium leading-[1.85] text-navy-900 sm:text-[1.15rem]"
                         : "text-[1rem] leading-[1.85] text-ink-soft sm:text-[1.03rem]"
                     }
                   >
@@ -132,14 +132,14 @@ export default async function ExpertiseDetailPage({ params }: PageProps) {
                   </p>
                 ))}
               </div>
-              <p className="mt-6 rounded-2xl border border-accent-500/25 bg-accent-500/10 px-5 py-4 text-[0.94rem] font-medium leading-relaxed text-white">
+              <p className="mt-6 rounded-2xl border border-accent-500/25 bg-accent-500/10 px-5 py-4 text-[0.94rem] font-medium leading-relaxed text-navy-900">
                 {expertise.summary}
               </p>
             </div>
 
             {/* Prestations */}
             <div>
-              <h2 className="font-display text-[1.65rem] font-semibold leading-tight tracking-[-0.03em] text-white sm:text-[2rem]">
+              <h2 className="font-display text-[1.65rem] font-semibold leading-tight tracking-[-0.03em] text-navy-900 sm:text-[2rem]">
                 Ce que nous réalisons
               </h2>
               <p className="mt-3 text-[0.96rem] leading-relaxed text-ink-soft">
@@ -149,7 +149,7 @@ export default async function ExpertiseDetailPage({ params }: PageProps) {
                 {expertise.services.map((service) => (
                   <li
                     key={service}
-                    className="flex items-start gap-3 rounded-2xl border border-white/[0.08] bg-mist/50 px-5 py-4 text-[0.94rem] font-medium leading-snug text-white transition-colors duration-300 hover:border-accent-500/35 hover:bg-white/[0.06]"
+                    className="flex items-start gap-3 rounded-2xl border border-navy-900/10 bg-mist/50 px-5 py-4 text-[0.94rem] font-medium leading-snug text-navy-800 transition-colors duration-300 hover:border-accent-500/35 hover:bg-white"
                   >
                     <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-500 text-navy-950">
                       <Check aria-hidden="true" className="h-3 w-3" strokeWidth={3} />
@@ -161,9 +161,9 @@ export default async function ExpertiseDetailPage({ params }: PageProps) {
             </div>
 
             {/* Applications concrets */}
-            <div className="relative isolate overflow-hidden rounded-[30px] border border-accent-500/25 bg-[#070e1d] p-7 text-white sm:p-9">
+            <div className="relative isolate overflow-hidden rounded-[30px] border border-accent-500/25 bg-[#eef3fb] p-7 text-navy-900 sm:p-9">
               <TechBackdrop variant="network" seed={101} stars={18} glow="warm" />
-              <p className="eyebrow relative text-accent-400">Cas d’usage</p>
+              <p className="eyebrow relative text-accent-700">Cas d’usage</p>
               <h2 className="relative mt-4 font-display text-[1.55rem] font-semibold leading-tight tracking-[-0.03em] sm:text-[1.85rem]">
                 Applications concrètes
               </h2>
@@ -171,9 +171,9 @@ export default async function ExpertiseDetailPage({ params }: PageProps) {
                 {expertise.applications.map((application) => (
                   <li
                     key={application}
-                    className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-[0.92rem] leading-snug text-white/85"
+                    className="flex items-start gap-3 rounded-2xl border border-navy-900/10 bg-white/80 px-4 py-3.5 text-[0.92rem] leading-snug text-navy-800"
                   >
-                    <CircleDot aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-accent-400" />
+                    <CircleDot aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-accent-600" />
                     {application}
                   </li>
                 ))}
@@ -182,7 +182,7 @@ export default async function ExpertiseDetailPage({ params }: PageProps) {
 
             {/* Méthode */}
             <div>
-              <h2 className="font-display text-[1.65rem] font-semibold leading-tight tracking-[-0.03em] text-white sm:text-[2rem]">
+              <h2 className="font-display text-[1.65rem] font-semibold leading-tight tracking-[-0.03em] text-navy-900 sm:text-[2rem]">
                 Notre façon d’intervenir
               </h2>
               <p className="mt-3 text-[0.96rem] leading-relaxed text-ink-soft">
@@ -196,12 +196,12 @@ export default async function ExpertiseDetailPage({ params }: PageProps) {
                     className="glass-card rounded-[24px] p-6"
                   >
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-[0.66rem] tracking-[0.2em] text-accent-400">
+                      <span className="font-mono text-[0.66rem] tracking-[0.2em] text-accent-700">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <span aria-hidden="true" className="h-px flex-1 bg-white/10" />
+                      <span aria-hidden="true" className="h-px flex-1 bg-navy-900/10" />
                     </div>
-                    <h3 className="mt-3 font-display text-[1.08rem] font-semibold leading-snug tracking-[-0.02em] text-white">
+                    <h3 className="mt-3 font-display text-[1.08rem] font-semibold leading-snug tracking-[-0.02em] text-navy-900">
                       {step.title}
                     </h3>
                     <p className="mt-2 text-[0.9rem] leading-relaxed text-ink-soft">{step.text}</p>
@@ -212,7 +212,7 @@ export default async function ExpertiseDetailPage({ params }: PageProps) {
 
             {/* FAQ */}
             <div>
-              <h2 className="font-display text-[1.65rem] font-semibold leading-tight tracking-[-0.03em] text-white sm:text-[2rem]">
+              <h2 className="font-display text-[1.65rem] font-semibold leading-tight tracking-[-0.03em] text-navy-900 sm:text-[2rem]">
                 Questions fréquentes
               </h2>
               <div className="mt-6">
@@ -226,34 +226,34 @@ export default async function ExpertiseDetailPage({ params }: PageProps) {
             <div className="space-y-5 lg:sticky lg:top-28">
               {/* Fiche « En bref » */}
               <div className="glass-card rounded-[28px] p-6 sm:p-7">
-                <p className="font-mono text-[0.64rem] uppercase tracking-[0.22em] text-accent-300">
+                <p className="font-mono text-[0.64rem] uppercase tracking-[0.22em] text-accent-700">
                   En bref
                 </p>
                 <dl className="mt-5 space-y-4 text-[0.9rem]">
                   <div>
-                    <dt className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-navy-300">
+                    <dt className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-ink-soft">
                       Pôle
                     </dt>
-                    <dd className="mt-1 font-semibold text-white">{pole.title}</dd>
+                    <dd className="mt-1 font-semibold text-navy-900">{pole.title}</dd>
                   </div>
                   <div>
-                    <dt className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-navy-300">
+                    <dt className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-ink-soft">
                       Domaine
                     </dt>
-                    <dd className="mt-1 font-semibold text-white">
+                    <dd className="mt-1 font-semibold text-navy-900">
                       {expertise.number} sur {String(expertises.length).padStart(2, "0")}
                     </dd>
                   </div>
                 </dl>
 
-                <p className="mt-6 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-navy-300">
+                <p className="mt-6 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-ink-soft">
                   Technologies &amp; outils
                 </p>
                 <ul className="mt-2.5 flex flex-wrap gap-1.5">
                   {expertise.technologies.map((technology) => (
                     <li
                       key={technology}
-                      className="rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-1 font-mono text-[0.64rem] text-navy-100"
+                      className="rounded-full border border-navy-900/10 bg-white px-2.5 py-1 font-mono text-[0.64rem] text-navy-700"
                     >
                       {technology}
                     </li>
@@ -283,7 +283,7 @@ export default async function ExpertiseDetailPage({ params }: PageProps) {
                     />
                   </Link>
                   <div className="p-6">
-                    <p className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-emerald-300">
+                    <p className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-emerald-700">
                       {relatedProduct.name} · {relatedProduct.statusLabel}
                     </p>
                     <p className="mt-2 text-[0.92rem] leading-relaxed text-ink-soft">
@@ -291,7 +291,7 @@ export default async function ExpertiseDetailPage({ params }: PageProps) {
                     </p>
                     <Link
                       href={`/solutions/${relatedProduct.slug}`}
-                      className="group/link mt-4 inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-accent-300"
+                      className="group/link mt-4 inline-flex items-center gap-2 text-sm font-semibold text-navy-900 transition-colors hover:text-accent-700"
                     >
                       {expertise.relatedSolution.label}
                       <ArrowRight
@@ -304,7 +304,7 @@ export default async function ExpertiseDetailPage({ params }: PageProps) {
               ) : null}
 
               {/* Carte d’action */}
-              <div className="relative isolate overflow-hidden rounded-[28px] border border-accent-500/25 bg-[#070e1d] p-6 text-white sm:p-7">
+              <div className="relative isolate overflow-hidden rounded-[28px] border border-accent-500/25 bg-[#eef3fb] p-6 text-navy-900 sm:p-7">
                 <TechBackdrop variant="network" seed={103} stars={14} glow="warm" />
                 <span className="relative inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-accent-500 text-navy-950">
                   <Sparkles aria-hidden="true" className="h-5 w-5" />
@@ -312,7 +312,7 @@ export default async function ExpertiseDetailPage({ params }: PageProps) {
                 <h2 className="relative mt-5 font-display text-[1.3rem] font-semibold leading-snug tracking-[-0.02em]">
                   Un projet dans ce domaine ?
                 </h2>
-                <p className="mt-2.5 text-[0.9rem] leading-relaxed text-navy-200">
+                <p className="mt-2.5 text-[0.9rem] leading-relaxed text-ink-soft">
                   Expliquez-nous votre besoin : nous vous dirons ce qui est réaliste, dans quel
                   délai et comment avancer sereinement.
                 </p>
@@ -347,7 +347,7 @@ export default async function ExpertiseDetailPage({ params }: PageProps) {
               {/* Autres domaines du pôle */}
               {samePole.length > 0 ? (
                 <div className="glass-card rounded-[28px] p-6">
-                  <p className="font-mono text-[0.64rem] uppercase tracking-[0.22em] text-navy-300">
+                  <p className="font-mono text-[0.64rem] uppercase tracking-[0.22em] text-ink-soft">
                     Dans le même pôle
                   </p>
                   <ul className="mt-4 space-y-2">
@@ -355,15 +355,15 @@ export default async function ExpertiseDetailPage({ params }: PageProps) {
                       <li key={item.slug}>
                         <Link
                           href={`/expertises/${item.slug}`}
-                          className="group flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-[0.9rem] font-medium text-white transition-colors hover:bg-white/[0.06] hover:text-accent-300"
+                          className="group flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-[0.9rem] font-medium text-navy-800 transition-colors hover:bg-navy-900/[0.05] hover:text-accent-700"
                         >
                           <span className="flex items-center gap-2.5">
-                            <Icon name={item.icon} className="h-4 w-4 text-accent-400" />
+                            <Icon name={item.icon} className="h-4 w-4 text-accent-600" />
                             {item.shortTitle}
                           </span>
                           <ArrowUpRight
                             aria-hidden="true"
-                            className="h-3.5 w-3.5 text-navy-300 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                            className="h-3.5 w-3.5 text-navy-400 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                           />
                         </Link>
                       </li>
@@ -377,19 +377,19 @@ export default async function ExpertiseDetailPage({ params }: PageProps) {
       </section>
 
       {/* Autres expertises à découvrir */}
-      <section className="relative isolate overflow-hidden border-t border-white/[0.06] bg-mist/45 py-16 backdrop-blur-[2px] sm:py-20">
+      <section className="relative isolate overflow-hidden border-t border-navy-900/10 bg-mist/45 py-16 backdrop-blur-[2px] sm:py-20">
         <TechBackdrop variant="orbit" seed={105} stars={26} />
         <div className="shell relative">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="eyebrow text-accent-400">Poursuivre la découverte</p>
-              <h2 className="mt-4 font-display text-[1.7rem] font-semibold leading-tight tracking-[-0.03em] text-white sm:text-[2.1rem]">
+              <p className="eyebrow text-accent-700">Poursuivre la découverte</p>
+              <h2 className="mt-4 font-display text-[1.7rem] font-semibold leading-tight tracking-[-0.03em] text-navy-900 sm:text-[2.1rem]">
                 Nos autres domaines d’expertise
               </h2>
             </div>
             <Link
               href="/expertises"
-              className="link-underline inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-accent-300"
+              className="link-underline inline-flex items-center gap-2 text-sm font-semibold text-navy-900 transition-colors hover:text-accent-700"
             >
               Voir les 10 expertises
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -404,20 +404,20 @@ export default async function ExpertiseDetailPage({ params }: PageProps) {
                   className="glass-card group flex h-full flex-col rounded-[26px] p-6 transition-all duration-500 hover:-translate-y-1.5 hover:border-accent-500/35 hover:shadow-lift sm:p-7"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-accent-500/25 bg-accent-500/10 text-accent-300 transition-colors duration-300 group-hover:bg-accent-500 group-hover:text-navy-950">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-accent-500/25 bg-accent-500/10 text-accent-700 transition-colors duration-300 group-hover:bg-accent-500 group-hover:text-navy-950">
                       <Icon name={item.icon} className="h-5 w-5" />
                     </span>
-                    <span className="font-mono text-[0.64rem] tracking-[0.2em] text-navy-300">
+                    <span className="font-mono text-[0.64rem] tracking-[0.2em] text-ink-soft">
                       {item.number}
                     </span>
                   </div>
-                  <h3 className="mt-5 font-display text-[1.15rem] font-semibold leading-snug tracking-[-0.02em] text-white">
+                  <h3 className="mt-5 font-display text-[1.15rem] font-semibold leading-snug tracking-[-0.02em] text-navy-900">
                     {item.title}
                   </h3>
                   <p className="mt-2 text-[0.89rem] leading-relaxed text-ink-soft">
                     {item.tagline}
                   </p>
-                  <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-accent-400">
+                  <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-accent-700">
                     Découvrir
                     <ArrowRight
                       aria-hidden="true"
@@ -429,16 +429,16 @@ export default async function ExpertiseDetailPage({ params }: PageProps) {
             ))}
           </div>
 
-          <div className="mt-9 flex items-center justify-between gap-4 border-t border-white/10 pt-6 text-sm">
+          <div className="mt-9 flex items-center justify-between gap-4 border-t border-navy-900/10 pt-6 text-sm">
             <Link
               href={`/expertises/${expertises[0].slug}`}
-              className="font-medium text-navy-200 transition-colors hover:text-accent-300"
+              className="font-medium text-navy-600 transition-colors hover:text-accent-700"
             >
               ← {expertises[0].shortTitle}
             </Link>
             <Link
               href={`/expertises/${nextExpertise.slug}`}
-              className="inline-flex items-center gap-2 font-semibold text-white transition-colors hover:text-accent-300"
+              className="inline-flex items-center gap-2 font-semibold text-navy-900 transition-colors hover:text-accent-700"
             >
               Suivant : {nextExpertise.shortTitle}
               <ArrowRight aria-hidden="true" className="h-4 w-4" />

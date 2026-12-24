@@ -76,7 +76,7 @@ export function PortfolioGrid({ items }: { items: Product[] }) {
           <div
             role="group"
             aria-label="Filtrer par nature de projet"
-            className="inline-flex w-fit items-center gap-1 rounded-full border border-white/10 bg-white/[0.035] p-1 backdrop-blur-md"
+            className="inline-flex w-fit items-center gap-1 rounded-full border border-navy-900/10 bg-white/70 p-1 backdrop-blur-md"
           >
             {kindFilters.map((item) => {
               const active = kind === item.key;
@@ -90,7 +90,7 @@ export function PortfolioGrid({ items }: { items: Product[] }) {
                     "rounded-full px-4 py-2 text-[0.8rem] font-semibold transition-all duration-300",
                     active
                       ? "bg-accent-500 text-navy-950 shadow-[0_10px_24px_-12px_rgba(242,147,58,0.85)]"
-                      : "text-navy-200 hover:text-white",
+                      : "text-navy-600 hover:text-navy-950",
                   )}
                 >
                   {item.label}
@@ -102,7 +102,7 @@ export function PortfolioGrid({ items }: { items: Product[] }) {
 
         <p
           aria-live="polite"
-          className="font-mono text-[0.66rem] uppercase tracking-[0.2em] text-navy-300"
+          className="font-mono text-[0.66rem] uppercase tracking-[0.2em] text-ink-soft"
         >
           {visible.length} {visible.length > 1 ? "projets affichés" : "projet affiché"}
           {filtered ? " · filtre actif" : " · catalogue complet"}
@@ -142,9 +142,9 @@ export function PortfolioGrid({ items }: { items: Product[] }) {
               initial={reduce ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="flex flex-col items-center justify-center rounded-[28px] border border-dashed border-white/15 bg-white/[0.025] px-6 py-16 text-center backdrop-blur-sm"
+              className="flex flex-col items-center justify-center rounded-[28px] border border-dashed border-navy-900/15 bg-white/60 px-6 py-16 text-center backdrop-blur-sm"
             >
-              <span className="glass-chip flex h-14 w-14 items-center justify-center rounded-2xl text-accent-300">
+              <span className="glass-chip flex h-14 w-14 items-center justify-center rounded-2xl text-accent-600">
                 <SearchX aria-hidden="true" className="h-6 w-6" />
               </span>
               <p className="mt-5 font-display text-lg font-semibold text-ink">
@@ -157,7 +157,7 @@ export function PortfolioGrid({ items }: { items: Product[] }) {
               <button
                 type="button"
                 onClick={reset}
-                className="glass-chip mt-6 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-accent-500/45 hover:bg-white/[0.07]"
+                className="glass-chip mt-6 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-navy-900 transition-colors hover:border-accent-500/45 hover:bg-white"
               >
                 <RotateCcw aria-hidden="true" className="h-4 w-4" />
                 Réinitialiser les filtres
@@ -188,7 +188,7 @@ function FilterButton({
         "rounded-full border px-5 py-2.5 text-sm font-semibold transition-all duration-300",
         active
           ? "border-accent-500 bg-accent-500 text-navy-950 shadow-[0_14px_28px_-16px_rgba(242,147,58,0.85)]"
-          : "border-white/10 bg-white/[0.04] text-navy-100 backdrop-blur-md hover:border-accent-500/40 hover:bg-white/[0.08] hover:text-white",
+          : "border-navy-900/12 bg-white/70 text-navy-700 backdrop-blur-md hover:border-accent-500/40 hover:bg-white hover:text-navy-950",
       )}
     >
       {children}

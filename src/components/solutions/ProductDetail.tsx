@@ -109,7 +109,7 @@ export function ProductDetail({ product, context = "solutions" }: ProductDetailP
                     className="h-auto w-full"
                   />
                 </div>
-                <figcaption className="mt-3 font-mono text-[0.64rem] uppercase tracking-[0.18em] text-navy-300">
+                <figcaption className="mt-3 font-mono text-[0.64rem] uppercase tracking-[0.18em] text-ink-soft">
                   {product.coverCaption}
                 </figcaption>
               </figure>
@@ -120,15 +120,15 @@ export function ProductDetail({ product, context = "solutions" }: ProductDetailP
               <div
                 className={
                   isLive
-                    ? "flex items-start gap-4 rounded-[24px] border border-emerald-400/25 bg-emerald-400/10 p-6"
+                    ? "flex items-start gap-4 rounded-[24px] border border-emerald-500/30 bg-emerald-500/10 p-6"
                     : "flex items-start gap-4 rounded-[24px] border border-accent-500/30 bg-accent-500/10 p-6"
                 }
               >
                 <span
                   className={
                     isLive
-                      ? "flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-400/15 text-emerald-300"
-                      : "flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-accent-500/15 text-accent-400"
+                      ? "flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-700"
+                      : "flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-accent-500/15 text-accent-700"
                   }
                 >
                   {isLive ? (
@@ -141,27 +141,27 @@ export function ProductDetail({ product, context = "solutions" }: ProductDetailP
                   <p
                     className={
                       isLive
-                        ? "font-mono text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-emerald-200"
-                        : "font-mono text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-accent-200"
+                        ? "font-mono text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-emerald-700"
+                        : "font-mono text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-accent-700"
                     }
                   >
                     {product.statusLabel}
                   </p>
-                  <p className="mt-2 text-[0.94rem] leading-relaxed text-white">{product.note}</p>
+                  <p className="mt-2 text-[0.94rem] leading-relaxed text-navy-900">{product.note}</p>
                 </div>
               </div>
             </Reveal>
 
             {/* Présentation */}
             <div>
-              <p className="eyebrow text-accent-400">Le projet</p>
+              <p className="eyebrow text-accent-700">Le projet</p>
               <div className="mt-5 space-y-5">
                 {product.longDescription.map((paragraph, index) => (
                   <p
                     key={paragraph}
                     className={
                       index === 0
-                        ? "text-[1.06rem] font-medium leading-[1.85] text-white sm:text-[1.13rem]"
+                        ? "text-[1.06rem] font-medium leading-[1.85] text-navy-900 sm:text-[1.13rem]"
                         : "text-[1rem] leading-[1.85] text-ink-soft sm:text-[1.03rem]"
                     }
                   >
@@ -186,7 +186,7 @@ export function ProductDetail({ product, context = "solutions" }: ProductDetailP
                 {product.highlights.map((highlight, index) => (
                   <Reveal key={highlight.title} delay={0.04 * index} className="h-full">
                     <article className="glass-card group flex h-full flex-col rounded-[24px] p-6 transition-all duration-500 hover:-translate-y-1 hover:border-accent-500/35 hover:shadow-lift">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-accent-500/25 bg-accent-500/10 font-mono text-[0.68rem] font-semibold text-accent-300 transition-colors duration-300 group-hover:bg-accent-500 group-hover:text-navy-950">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-accent-500/25 bg-accent-500/10 font-mono text-[0.68rem] font-semibold text-accent-700 transition-colors duration-300 group-hover:bg-accent-500 group-hover:text-navy-950">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <h3 className="mt-4 font-display text-[1.1rem] font-semibold leading-snug tracking-[-0.02em] text-ink">
@@ -210,11 +210,11 @@ export function ProductDetail({ product, context = "solutions" }: ProductDetailP
                 href={`/expertises/${expertise.slug}`}
                 className="glass-card group mt-5 flex flex-col gap-4 rounded-[24px] bg-mist/40 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-accent-500/40 hover:shadow-lift sm:flex-row sm:items-center"
               >
-                <span className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl border border-accent-500/25 bg-accent-500/10 p-3 text-accent-300 transition-colors duration-300 group-hover:bg-accent-500 group-hover:text-navy-950">
+                <span className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl border border-accent-500/25 bg-accent-500/10 p-3 text-accent-700 transition-colors duration-300 group-hover:bg-accent-500 group-hover:text-navy-950">
                   <Icon name={expertise.icon} className="h-6 w-6" />
                 </span>
                 <span className="flex-1">
-                  <span className="block font-mono text-[0.62rem] uppercase tracking-[0.2em] text-accent-400">
+                  <span className="block font-mono text-[0.62rem] uppercase tracking-[0.2em] text-accent-700">
                     Domaine {expertise.number} · {expertise.shortTitle}
                   </span>
                   <span className="mt-1 block font-display text-[1.12rem] font-semibold leading-snug tracking-[-0.02em] text-ink">
@@ -226,7 +226,7 @@ export function ProductDetail({ product, context = "solutions" }: ProductDetailP
                 </span>
                 <ArrowUpRight
                   aria-hidden="true"
-                  className="h-5 w-5 shrink-0 text-navy-300 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-300"
+                  className="h-5 w-5 shrink-0 text-navy-400 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-600"
                 />
               </Link>
             </div>
@@ -237,16 +237,16 @@ export function ProductDetail({ product, context = "solutions" }: ProductDetailP
             <div className="space-y-5 lg:sticky lg:top-28">
               {/* Fiche signalétique */}
               <div className="glass-card rounded-[28px] p-6 sm:p-7">
-                <p className="font-mono text-[0.64rem] uppercase tracking-[0.22em] text-accent-300">
+                <p className="font-mono text-[0.64rem] uppercase tracking-[0.22em] text-accent-700">
                   Fiche signalétique
                 </p>
-                <dl className="mt-4 divide-y divide-white/[0.08]">
+                <dl className="mt-4 divide-y divide-navy-900/10">
                   {product.facts.map((fact) => (
                     <div key={fact.label} className="flex items-start justify-between gap-4 py-3">
-                      <dt className="shrink-0 text-[0.78rem] font-medium text-navy-300">
+                      <dt className="shrink-0 text-[0.78rem] font-medium text-ink-soft">
                         {fact.label}
                       </dt>
-                      <dd className="text-right text-[0.84rem] font-semibold leading-snug text-white">
+                      <dd className="text-right text-[0.84rem] font-semibold leading-snug text-navy-900">
                         {fact.value}
                       </dd>
                     </div>
@@ -255,13 +255,13 @@ export function ProductDetail({ product, context = "solutions" }: ProductDetailP
               </div>
 
               {/* Fiche produit */}
-              <div className="rounded-[28px] border border-white/[0.08] bg-white/[0.03] p-6 backdrop-blur-md sm:p-7">
-                <p className="font-mono text-[0.64rem] uppercase tracking-[0.22em] text-navy-300">
+              <div className="rounded-[28px] border border-navy-900/10 bg-white/70 p-6 backdrop-blur-md sm:p-7">
+                <p className="font-mono text-[0.64rem] uppercase tracking-[0.22em] text-ink-soft">
                   {isLive ? "Fiche produit" : "Ce que nous pouvons déjà dire"}
                 </p>
                 <ul className="mt-4 space-y-3">
                   {product.sheet.map((line) => (
-                    <li key={line} className="flex items-start gap-2.5 text-[0.88rem] leading-snug text-white">
+                    <li key={line} className="flex items-start gap-2.5 text-[0.88rem] leading-snug text-navy-800">
                       <span className="mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-accent-500 text-navy-950">
                         <Check aria-hidden="true" className="h-2.5 w-2.5" strokeWidth={3} />
                       </span>
@@ -272,7 +272,7 @@ export function ProductDetail({ product, context = "solutions" }: ProductDetailP
               </div>
 
               {/* Carte d’action */}
-              <div className="relative isolate overflow-hidden rounded-[28px] border border-accent-500/25 bg-[#070e1d] p-6 text-white sm:p-7">
+              <div className="relative isolate overflow-hidden rounded-[28px] border border-accent-500/25 bg-white p-6 text-navy-900 sm:p-7">
                 <TechBackdrop variant="network" seed={35} stars={14} glow="warm" />
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-accent-500 text-navy-950">
                   <Sparkles aria-hidden="true" className="h-5 w-5" />
@@ -280,7 +280,7 @@ export function ProductDetail({ product, context = "solutions" }: ProductDetailP
                 <h2 className="mt-5 font-display text-[1.3rem] font-semibold leading-snug tracking-[-0.02em]">
                   {isLive ? "Envie d’un outil aussi bien pensé pour votre métier ?" : "Ce concept vous parle ?"}
                 </h2>
-                <p className="mt-2.5 text-[0.9rem] leading-relaxed text-navy-200">
+                <p className="mt-2.5 text-[0.9rem] leading-relaxed text-ink-soft">
                   {isLive
                     ? "Parlons de votre activité et de ce qu’un logiciel sur mesure ou une plateforme adaptée pourrait vous apporter."
                     : "Échangez avec nous pour comprendre notre vision, poser vos questions ou imaginer une collaboration autour de ce projet."}
@@ -337,7 +337,7 @@ export function ProductDetail({ product, context = "solutions" }: ProductDetailP
       </section>
 
       {/* Autres solutions */}
-      <section className="relative isolate overflow-hidden border-y border-white/[0.06] bg-mist/45 py-16 backdrop-blur-[2px] sm:py-20">
+      <section className="relative isolate overflow-hidden border-y border-navy-900/10 bg-mist/45 py-16 backdrop-blur-[2px] sm:py-20">
         <TechBackdrop variant="network" seed={37} stars={22} />
         <div className="shell relative">
           <SectionLite
@@ -386,8 +386,8 @@ export function ProductDetail({ product, context = "solutions" }: ProductDetailP
 function SectionLite({ eyebrow, title }: { eyebrow: string; title: string }) {
   return (
     <div>
-      <p className="eyebrow text-accent-400">{eyebrow}</p>
-      <h2 className="mt-4 font-display text-[1.7rem] font-semibold leading-tight tracking-[-0.03em] text-white sm:text-[2.1rem]">
+      <p className="eyebrow text-accent-700">{eyebrow}</p>
+      <h2 className="mt-4 font-display text-[1.7rem] font-semibold leading-tight tracking-[-0.03em] text-navy-900 sm:text-[2.1rem]">
         {title}
       </h2>
     </div>

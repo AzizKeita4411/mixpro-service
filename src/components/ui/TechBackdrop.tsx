@@ -67,11 +67,11 @@ function Starfield({
               top: `${star.y}%`,
               width: `${star.size}px`,
               height: `${star.size}px`,
-              backgroundColor: star.warm ? "#ffd9a0" : "#c4d8ff",
+              backgroundColor: star.warm ? "#F2933A" : "#345085",
               boxShadow: star.warm
-                ? `0 0 ${round(star.size * 4)}px rgba(255, 186, 104, 0.85)`
-                : `0 0 ${round(star.size * 4)}px rgba(140, 180, 255, 0.75)`,
-              "--tw-min": "0.15",
+                ? `0 0 ${round(star.size * 4)}px rgba(242, 147, 58, 0.55)`
+                : `0 0 ${round(star.size * 4)}px rgba(52, 80, 133, 0.45)`,
+              "--tw-min": "0.14",
               "--tw-max": star.opacity,
               "--tw-dur": `${star.dur}s`,
               "--tw-delay": `${star.delay}s`,
@@ -90,9 +90,9 @@ function GlowField({ accents }: { accents: Array<"amber" | "blue" | "violet"> })
     <>
       {accents.map((accent, index) => {
         const palette = {
-          amber: "bg-accent-500/[0.16]",
-          blue: "bg-[#2E6FE3]/[0.2]",
-          violet: "bg-[#6D4BE0]/[0.14]",
+          amber: "bg-accent-500/[0.10]",
+          blue: "bg-[#2E6FE3]/[0.08]",
+          violet: "bg-[#6D4BE0]/[0.055]",
         } as const;
         const positions = [
           "-right-32 -top-28 h-[30rem] w-[30rem]",
@@ -165,12 +165,12 @@ function NetworkMotif({ id, seed }: { id: string; seed: number }) {
     >
       <defs>
         <linearGradient id={`${id}-gold`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FFD9A0" stopOpacity="0.85" />
-          <stop offset="1" stopColor="#F2933A" stopOpacity="0.25" />
+          <stop offset="0" stopColor="#F2933A" stopOpacity="0.75" />
+          <stop offset="1" stopColor="#F2933A" stopOpacity="0.2" />
         </linearGradient>
         <linearGradient id={`${id}-ice`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#9CC4FF" stopOpacity="0.75" />
-          <stop offset="1" stopColor="#2E6FE3" stopOpacity="0.2" />
+          <stop offset="0" stopColor="#2E6FE3" stopOpacity="0.65" />
+          <stop offset="1" stopColor="#345085" stopOpacity="0.16" />
         </linearGradient>
       </defs>
 
@@ -188,7 +188,7 @@ function NetworkMotif({ id, seed }: { id: string; seed: number }) {
                 y2={b.y}
                 stroke={stroke}
                 strokeWidth={edge.flow ? 1.2 : 0.8}
-                opacity={edge.flow ? 0.7 : 0.42}
+                opacity={edge.flow ? 0.65 : 0.42}
               />
               {edge.flow ? (
                 <line
@@ -196,7 +196,7 @@ function NetworkMotif({ id, seed }: { id: string; seed: number }) {
                   y1={a.y}
                   x2={b.x}
                   y2={b.y}
-                  stroke={edge.warm ? "#FFD9A0" : "#B9D4FF"}
+                  stroke={edge.warm ? "#F2933A" : "#2E6FE3"}
                   strokeWidth="2.2"
                   pathLength={420}
                   className="anim-trace"
@@ -216,21 +216,21 @@ function NetworkMotif({ id, seed }: { id: string; seed: number }) {
                 cx={node.x}
                 cy={node.y}
                 r={round(node.r * 5.5)}
-                fill={node.warm ? "#F2933A" : "#5B9BFF"}
-                opacity="0.1"
+                fill={node.warm ? "#F2933A" : "#2E6FE3"}
+                opacity="0.09"
               />
             )}
             <circle
               cx={node.x}
               cy={node.y}
               r={node.r}
-              fill={node.warm ? "#FFD9A0" : "#C4D8FF"}
+              fill={node.warm ? "#F2933A" : "#2E6FE3"}
               className="anim-node"
               style={{
                 animationDelay: `${-((index * 0.43) % 4.2)}s`,
                 filter: node.warm
-                  ? "drop-shadow(0 0 6px rgba(242,147,58,0.9))"
-                  : "drop-shadow(0 0 6px rgba(110,160,255,0.85))",
+                  ? "drop-shadow(0 0 5px rgba(242,147,58,0.55))"
+                  : "drop-shadow(0 0 5px rgba(46,111,227,0.5))",
               }}
             />
           </g>
@@ -272,14 +272,14 @@ function Chip({ x, y, id }: { x: number; y: number; id: string }) {
   const pins = [0, 1, 2, 3, 4];
   return (
     <g transform={`translate(${x} ${y})`}>
-      <rect x="-96" y="-96" width="192" height="192" rx="26" fill={`url(#${id}-chip)`} opacity="0.5" />
-      <rect x="-96" y="-96" width="192" height="192" rx="26" stroke="#F2933A" strokeOpacity="0.55" strokeWidth="1.4" />
-      <rect x="-62" y="-62" width="124" height="124" rx="14" stroke="#FFD9A0" strokeOpacity="0.4" strokeWidth="1" />
-      <rect x="-26" y="-26" width="52" height="52" rx="8" fill="#F2933A" fillOpacity="0.22" stroke="#FFD9A0" strokeOpacity="0.7" />
+      <rect x="-96" y="-96" width="192" height="192" rx="26" fill={`url(#${id}-chip)`} opacity="0.55" />
+      <rect x="-96" y="-96" width="192" height="192" rx="26" stroke="#F2933A" strokeOpacity="0.5" strokeWidth="1.4" />
+      <rect x="-62" y="-62" width="124" height="124" rx="14" stroke="#14213D" strokeOpacity="0.2" strokeWidth="1" />
+      <rect x="-26" y="-26" width="52" height="52" rx="8" fill="#F2933A" fillOpacity="0.18" stroke="#F2933A" strokeOpacity="0.6" />
       {pins.map((pin) => {
         const offset = -64 + pin * 32;
         return (
-          <g key={pin} stroke="#F5A150" strokeOpacity="0.55" strokeWidth="1.4">
+          <g key={pin} stroke="#F2933A" strokeOpacity="0.48" strokeWidth="1.4">
             <line x1={offset} y1="-96" x2={offset} y2="-124" />
             <line x1={offset} y1="96" x2={offset} y2="124" />
             <line x1="-96" y1={offset} x2="-124" y2={offset} />
@@ -302,16 +302,16 @@ function CircuitMotif({ id, seed }: { id: string; seed: number }) {
     >
       <defs>
         <radialGradient id={`${id}-chip`} cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#F2933A" stopOpacity="0.5" />
-          <stop offset="1" stopColor="#2E6FE3" stopOpacity="0.05" />
+          <stop offset="0" stopColor="#F2933A" stopOpacity="0.2" />
+          <stop offset="1" stopColor="#2E6FE3" stopOpacity="0.04" />
         </radialGradient>
         <linearGradient id={`${id}-trace-gold`} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#F2933A" stopOpacity="0.05" />
-          <stop offset="1" stopColor="#FFD9A0" stopOpacity="0.7" />
+          <stop offset="1" stopColor="#F2933A" stopOpacity="0.62" />
         </linearGradient>
         <linearGradient id={`${id}-trace-ice`} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#2E6FE3" stopOpacity="0.05" />
-          <stop offset="1" stopColor="#9CC4FF" stopOpacity="0.6" />
+          <stop offset="1" stopColor="#2E6FE3" stopOpacity="0.5" />
         </linearGradient>
       </defs>
 
@@ -325,15 +325,15 @@ function CircuitMotif({ id, seed }: { id: string; seed: number }) {
                 cx={trace.x}
                 cy={trace.y}
                 r="3.4"
-                fill={trace.warm ? "#FFD9A0" : "#9CC4FF"}
-                opacity="0.8"
+                fill={trace.warm ? "#F2933A" : "#2E6FE3"}
+                opacity="0.72"
               />
               <circle
                 cx={trace.x}
                 cy={trace.y}
                 r="9"
-                stroke={trace.warm ? "#F2933A" : "#5B9BFF"}
-                strokeOpacity="0.4"
+                stroke={trace.warm ? "#F2933A" : "#2E6FE3"}
+                strokeOpacity="0.35"
               />
             </g>
           );
@@ -359,18 +359,18 @@ function OrbitMotif({ id }: { id: string }) {
     >
       <defs>
         <linearGradient id={`${id}-ring-gold`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FFD9A0" stopOpacity="0.85" />
-          <stop offset="0.55" stopColor="#F2933A" stopOpacity="0.32" />
+          <stop offset="0" stopColor="#F2933A" stopOpacity="0.8" />
+          <stop offset="0.55" stopColor="#F2933A" stopOpacity="0.3" />
           <stop offset="1" stopColor="#F2933A" stopOpacity="0" />
         </linearGradient>
         <linearGradient id={`${id}-ring-ice`} x1="1" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#9CC4FF" stopOpacity="0.8" />
-          <stop offset="0.6" stopColor="#2E6FE3" stopOpacity="0.25" />
+          <stop offset="0" stopColor="#2E6FE3" stopOpacity="0.7" />
+          <stop offset="0.6" stopColor="#2E6FE3" stopOpacity="0.22" />
           <stop offset="1" stopColor="#2E6FE3" stopOpacity="0" />
         </linearGradient>
         <radialGradient id={`${id}-core`} cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#FFD9A0" stopOpacity="0.55" />
-          <stop offset="0.55" stopColor="#F2933A" stopOpacity="0.14" />
+          <stop offset="0" stopColor="#F2933A" stopOpacity="0.2" />
+          <stop offset="0.55" stopColor="#F2933A" stopOpacity="0.07" />
           <stop offset="1" stopColor="#F2933A" stopOpacity="0" />
         </radialGradient>
       </defs>
@@ -384,14 +384,14 @@ function OrbitMotif({ id }: { id: string }) {
           cy={cy}
           rx="372"
           ry="128"
-          stroke="#FFD9A0"
+          stroke="#F2933A"
           strokeOpacity="0.35"
           strokeDasharray="1 11"
           strokeLinecap="round"
           strokeWidth="2.4"
         />
-        <circle cx={cx + 430} cy={cy} r="5" fill="#FFD9A0" className="anim-node" />
-        <circle cx={cx - 372} cy={cy} r="3.5" fill="#9CC4FF" className="anim-node" style={{ animationDelay: "-1.4s" }} />
+        <circle cx={cx + 430} cy={cy} r="5" fill="#F2933A" className="anim-node" />
+        <circle cx={cx - 372} cy={cy} r="3.5" fill="#2E6FE3" className="anim-node" style={{ animationDelay: "-1.4s" }} />
       </g>
 
       <g
@@ -405,8 +405,8 @@ function OrbitMotif({ id }: { id: string }) {
           cy={cy}
           rx="286"
           ry="92"
-          stroke="#9CC4FF"
-          strokeOpacity="0.3"
+          stroke="#2E6FE3"
+          strokeOpacity="0.32"
           strokeDasharray="1 9"
           strokeLinecap="round"
           strokeWidth="2"
@@ -415,15 +415,15 @@ function OrbitMotif({ id }: { id: string }) {
       </g>
 
       <g transform={`rotate(32 ${cx} ${cy})`} opacity="0.75">
-        <ellipse cx={cx} cy={cy} rx="250" ry="86" stroke="#FFD9A0" strokeOpacity="0.28" strokeWidth="1" />
+        <ellipse cx={cx} cy={cy} rx="250" ry="86" stroke="#14213D" strokeOpacity="0.16" strokeWidth="1" />
       </g>
 
-      <circle cx={cx} cy={cy} r="78" stroke="#FFD9A0" strokeOpacity="0.45" strokeWidth="1.2" />
+      <circle cx={cx} cy={cy} r="78" stroke="#F2933A" strokeOpacity="0.45" strokeWidth="1.2" />
       <circle cx={cx} cy={cy} r="54" stroke="#F2933A" strokeOpacity="0.65" strokeWidth="1.4" strokeDasharray="18 8" />
-      <circle cx={cx} cy={cy} r="16" fill="#FFD9A0" fillOpacity="0.85" />
+      <circle cx={cx} cy={cy} r="16" fill="#F2933A" fillOpacity="0.8" />
 
       {/* Graduations façon cadran holographique */}
-      <g stroke="#FFD9A0" strokeOpacity="0.4" strokeWidth="1.2">
+      <g stroke="#14213D" strokeOpacity="0.35" strokeWidth="1.2">
         {Array.from({ length: 24 }, (_, index) => {
           const angle = (index / 24) * Math.PI * 2;
           const inner = 100;
@@ -492,10 +492,10 @@ const codeColumns: CodeToken[][] = [
 ];
 
 const toneClass: Record<CodeToken["tone"], string> = {
-  kw: "text-accent-400/55",
-  fn: "text-sky-300/45",
-  str: "text-emerald-300/35",
-  dim: "text-white/20",
+  kw: "text-accent-600/75",
+  fn: "text-sky-700/65",
+  str: "text-emerald-700/60",
+  dim: "text-navy-900/45",
 };
 
 function CodeBlock({ muted = false }: { muted?: boolean }) {
@@ -510,7 +510,7 @@ function CodeBlock({ muted = false }: { muted?: boolean }) {
       <code>
         {codeColumns.map((line, index) => (
           <span key={index} className="block whitespace-pre">
-            <span className="mr-4 inline-block w-4 select-none text-right text-white/10">
+            <span className="mr-4 inline-block w-4 select-none text-right text-navy-900/20">
               {index + 1}
             </span>
             {line.map((token, tokenIndex) => (
@@ -528,10 +528,10 @@ function CodeBlock({ muted = false }: { muted?: boolean }) {
 function CodeMotif() {
   return (
     <>
-      <span className="pointer-events-none absolute -left-6 top-1/2 hidden -translate-y-1/2 select-none font-display text-[16rem] font-bold leading-none tracking-[-0.08em] text-white/[0.028] lg:block">
+      <span className="pointer-events-none absolute -left-6 top-1/2 hidden -translate-y-1/2 select-none font-display text-[16rem] font-bold leading-none tracking-[-0.08em] text-navy-900/[0.04] lg:block">
         {"{ }"}
       </span>
-      <span className="pointer-events-none absolute -right-4 bottom-0 hidden select-none font-display text-[13rem] font-bold leading-none tracking-[-0.08em] text-white/[0.028] lg:block">
+      <span className="pointer-events-none absolute -right-4 bottom-0 hidden select-none font-display text-[13rem] font-bold leading-none tracking-[-0.08em] text-navy-900/[0.04] lg:block">
         {"</>"}
       </span>
       <div className="tech-code-mask-y absolute right-[5%] top-[12%] hidden opacity-55 lg:block xl:right-[8%]">
@@ -582,7 +582,7 @@ function DataMotif({ seed }: { seed: number }) {
             key={index}
             className={cn(
               "absolute top-0 font-mono text-[0.62rem] leading-[1.35] tracking-[0.32em]",
-              column.accent ? "text-accent-400/25" : "text-white/[0.09]",
+              column.accent ? "text-accent-500/40" : "text-navy-900/[0.1]",
             )}
             style={{ left: `${column.left}%` }}
           >
@@ -604,13 +604,13 @@ function DataMotif({ seed }: { seed: number }) {
       >
         <defs>
           <linearGradient id="tb-data-fill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#F2933A" stopOpacity="0.22" />
+            <stop offset="0" stopColor="#F2933A" stopOpacity="0.14" />
             <stop offset="1" stopColor="#F2933A" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="tb-data-line" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#5B9BFF" stopOpacity="0.15" />
-            <stop offset="0.55" stopColor="#F5A150" stopOpacity="0.75" />
-            <stop offset="1" stopColor="#FFD9A0" stopOpacity="0.35" />
+            <stop offset="0" stopColor="#2E6FE3" stopOpacity="0.15" />
+            <stop offset="0.55" stopColor="#F2933A" stopOpacity="0.72" />
+            <stop offset="1" stopColor="#F2933A" stopOpacity="0.32" />
           </linearGradient>
         </defs>
         <path d={area} fill="url(#tb-data-fill)" />
@@ -622,7 +622,7 @@ function DataMotif({ seed }: { seed: number }) {
               cx={x}
               cy={y}
               r="3.2"
-              fill="#FFD9A0"
+              fill="#F2933A"
               className="anim-node"
               style={{ animationDelay: `${-((index * 0.5) % 4)}s` }}
             />
@@ -657,11 +657,11 @@ function GridMotif() {
       <div className="absolute inset-0 bg-grid-tech opacity-70 mask-fade-y" />
       <div className="absolute inset-0 bg-grid-tech-warm opacity-50 [background-size:220px_220px] mask-fade-y" />
       <div className="holo-floor" />
-      <div className="anim-scan absolute inset-x-[8%] top-0 h-px bg-gradient-to-r from-transparent via-accent-400/70 to-transparent" />
-      <span className="absolute left-[12%] top-[22%] font-mono text-[0.6rem] uppercase tracking-[0.3em] text-white/15">
+      <div className="anim-scan absolute inset-x-[8%] top-0 h-px bg-gradient-to-r from-transparent via-accent-500/70 to-transparent" />
+      <span className="absolute left-[12%] top-[22%] font-mono text-[0.6rem] uppercase tracking-[0.3em] text-navy-900/25">
         node · 04
       </span>
-      <span className="absolute right-[10%] top-[38%] hidden font-mono text-[0.6rem] uppercase tracking-[0.3em] text-accent-400/25 sm:block">
+      <span className="absolute right-[10%] top-[38%] hidden font-mono text-[0.6rem] uppercase tracking-[0.3em] text-accent-600/40 sm:block">
         sync · ok
       </span>
     </>
@@ -677,7 +677,7 @@ function AuroraMotif({ id }: { id: string }) {
         className="anim-breathe absolute -left-40 top-[-14%] h-[36rem] w-[36rem] rounded-full opacity-70 blur-[120px]"
         style={{
           background:
-            "radial-gradient(circle at 35% 35%, rgba(242,147,58,0.55), rgba(242,147,58,0.08) 52%, transparent 72%)",
+            "radial-gradient(circle at 35% 35%, rgba(242,147,58,0.26), rgba(242,147,58,0.05) 52%, transparent 72%)",
         }}
       />
       <div
@@ -685,7 +685,7 @@ function AuroraMotif({ id }: { id: string }) {
         style={{
           animationDelay: "-5s",
           background:
-            "radial-gradient(circle at 60% 40%, rgba(46,111,227,0.55), rgba(46,111,227,0.08) 52%, transparent 72%)",
+            "radial-gradient(circle at 60% 40%, rgba(46,111,227,0.22), rgba(46,111,227,0.04) 52%, transparent 72%)",
         }}
       />
       <svg
@@ -696,9 +696,9 @@ function AuroraMotif({ id }: { id: string }) {
       >
         <defs>
           <linearGradient id={`${id}-aurora`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#FFD9A0" stopOpacity="0.5" />
-            <stop offset="0.5" stopColor="#F2933A" stopOpacity="0.12" />
-            <stop offset="1" stopColor="#2E6FE3" stopOpacity="0.3" />
+            <stop offset="0" stopColor="#F2933A" stopOpacity="0.45" />
+            <stop offset="0.5" stopColor="#F2933A" stopOpacity="0.16" />
+            <stop offset="1" stopColor="#2E6FE3" stopOpacity="0.32" />
           </linearGradient>
         </defs>
         <circle cx="1180" cy="180" r="320" stroke={`url(#${id}-aurora)`} strokeWidth="1" />
@@ -745,7 +745,7 @@ const defaultGlow: Record<TechBackdropVariant, TechBackdropProps["glow"]> = {
 };
 
 /**
- * Décor de section « scène sombre cinématographique ».
+ * Décor de section « scène claire lumineuse ».
  * Purement décoratif (aria-hidden) et rendu côté serveur : étoiles scintillantes,
  * halos ambre/bleu, et un motif informatique au choix (constellation réseau,
  * circuit imprimé, anneaux holographiques, code, données, grille, aurore).
@@ -796,7 +796,7 @@ export function TechBackdrop({
       {starCount > 0 ? <Starfield count={starCount} seed={seed * 13 + 5} /> : null}
 
       <div className="tech-vignette absolute inset-0" />
-      <div className="grain absolute inset-0 opacity-70" />
+      <div className="grain absolute inset-0 opacity-40" />
     </>
   );
 
@@ -815,25 +815,25 @@ export function TechBackdrop({
 }
 
 /**
- * Fond ambiant global, fixé derrière tout le site : dégradé nuit profonde,
- * halos lents, poussière d’étoiles et grille technique très discrète.
+ * Fond ambiant global, fixé derrière tout le site : dégradé blanc lumineux,
+ * halos lents, poussière de points colorés et grille technique très discrète.
  */
 export function SiteBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#04070f]"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-white"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(125%_85%_at_50%_-12%,#0e1d3d_0%,#081126_42%,#04070f_100%)]" />
-      <div className="anim-breathe absolute -left-48 top-[6%] h-[40rem] w-[40rem] rounded-full bg-[#2E6FE3]/[0.15] blur-[160px]" />
+      <div className="absolute inset-0 bg-[radial-gradient(125%_85%_at_50%_-12%,#ffffff_0%,#f7f9fd_46%,#eef3fb_100%)]" />
+      <div className="anim-breathe absolute -left-48 top-[6%] h-[40rem] w-[40rem] rounded-full bg-[#2E6FE3]/[0.08] blur-[160px]" />
       <div
-        className="anim-breathe absolute -right-48 top-[40%] h-[44rem] w-[44rem] rounded-full bg-accent-500/[0.11] blur-[170px]"
+        className="anim-breathe absolute -right-48 top-[40%] h-[44rem] w-[44rem] rounded-full bg-accent-500/[0.08] blur-[170px]"
         style={{ animationDelay: "-5s" }}
       />
-      <div className="absolute bottom-[-14rem] left-[24%] h-[34rem] w-[34rem] rounded-full bg-[#6D4BE0]/[0.08] blur-[170px]" />
-      <Starfield count={72} seed={41} className="opacity-75" />
+      <div className="absolute bottom-[-14rem] left-[24%] h-[34rem] w-[34rem] rounded-full bg-[#6D4BE0]/[0.05] blur-[170px]" />
+      <Starfield count={72} seed={41} className="opacity-70" />
       <div className="absolute inset-0 bg-grid-tech opacity-40 mask-fade-y" />
-      <div className="grain absolute inset-0 opacity-60" />
+      <div className="grain absolute inset-0 opacity-35" />
     </div>
   );
 }
