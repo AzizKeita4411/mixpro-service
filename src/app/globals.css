@@ -1,0 +1,628 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Sora Variable", "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Bleu nuit — couleur institutionnelle */
+  --color-navy-950: #070d1b;
+  --color-navy-900: #0b1428;
+  --color-navy-850: #0f1a33;
+  --color-navy-800: #14213d;
+  --color-navy-700: #1b2c50;
+  --color-navy-600: #263b68;
+  --color-navy-500: #345085;
+  --color-navy-400: #5a77ad;
+  --color-navy-300: #8fa6ce;
+  --color-navy-200: #c2d0e8;
+  --color-navy-100: #e2e9f5;
+  --color-navy-50: #f2f5fb;
+
+  /* Orange — couleur d’accent */
+  --color-accent-50: #fff7ee;
+  --color-accent-100: #ffe9d3;
+  --color-accent-200: #fbcd9c;
+  --color-accent-300: #f8b06c;
+  --color-accent-400: #f5a150;
+  --color-accent-500: #f2933a;
+  --color-accent-600: #dd7a1f;
+  --color-accent-700: #9a4a08;
+  --color-accent-800: #7c3a07;
+
+  /* Tokens sémantiques — déclinés pour la scène sombre cinématographique */
+  --color-ink: #f3f6fd;
+  --color-ink-soft: #a9b8d4;
+  --color-mist: #0c1730;
+  --color-line: rgba(255, 255, 255, 0.1);
+
+  --shadow-soft: 0 1px 0 0 rgba(255, 255, 255, 0.05) inset, 0 24px 60px -32px rgba(0, 0, 0, 0.75);
+  --shadow-lift: 0 1px 0 0 rgba(255, 255, 255, 0.08) inset, 0 34px 80px -32px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(242, 147, 58, 0.12);
+  --shadow-glow: 0 18px 50px -18px rgba(242, 147, 58, 0.55);
+}
+
+/* ─────────────────────────── Base ─────────────────────────── */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: #04070f;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-500);
+    color: var(--color-navy-950);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-500);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  img, svg {
+    max-width: 100%;
+  }
+}
+
+/* ─────────────────────────── Layout helpers ─────────────────────────── */
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .shell {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .shell {
+      max-width: 86rem;
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 1.65rem;
+    height: 1px;
+    border-radius: 0;
+    background: linear-gradient(90deg, var(--color-accent-500), rgba(242, 147, 58, 0.25));
+    box-shadow: 0 0 12px rgba(242, 147, 58, 0.55);
+    flex: none;
+  }
+
+  .text-gradient-warm {
+    background-image: linear-gradient(100deg, #f8b06a 0%, #f2933a 45%, #ffd9ae 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 26px rgba(242, 147, 58, 0.22));
+  }
+
+  .text-gradient-ink {
+    background-image: linear-gradient(100deg, #ffffff 0%, #e3ecff 36%, #f7b374 78%, #f2933a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 26px rgba(242, 147, 58, 0.18));
+  }
+
+  .glass-dark {
+    background-color: rgba(11, 20, 40, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Carte translucide de la scène sombre : verre teinté, liseré clair, reflet haut. */
+  .glass-card {
+    background-image: linear-gradient(158deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.022) 48%, rgba(255, 255, 255, 0.035) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
+      0 28px 60px -34px rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .glass-chip {
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background-color: rgba(255, 255, 255, 0.045);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .card-light {
+    background-image: linear-gradient(158deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.022) 48%, rgba(255, 255, 255, 0.035) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
+      0 28px 60px -34px rgba(0, 0, 0, 0.85);
+  }
+
+  .card-dark {
+    background-image: linear-gradient(160deg, rgba(18, 30, 60, 0.62) 0%, rgba(9, 16, 34, 0.52) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .hairline-light {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  /* Filet lumineux horizontal, à poser entre deux sections. */
+  .tech-hairline {
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.14) 30%, rgba(242, 147, 58, 0.38) 50%, rgba(255, 255, 255, 0.14) 70%, transparent 100%);
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* ─────────────────────────── Decorative backgrounds ─────────────────────────── */
+
+.bg-blueprint-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-blueprint-light {
+  background-image:
+    linear-gradient(to right, rgba(20, 33, 61, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 33, 61, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-dots-light {
+  background-image: radial-gradient(rgba(20, 33, 61, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.bg-dots-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Grille technique fine (motif « circuit imprimé »). */
+.bg-grid-tech {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.bg-grid-tech-warm {
+  background-image:
+    linear-gradient(to right, rgba(242, 147, 58, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 147, 58, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Sol holographique en perspective (plan incliné vers l’horizon). */
+.holo-floor {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  bottom: -16%;
+  height: 72%;
+  background-image:
+    linear-gradient(to right, rgba(242, 147, 58, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 147, 58, 0.22) 1px, transparent 1px);
+  background-size: 78px 78px;
+  transform: perspective(540px) rotateX(63deg);
+  transform-origin: center bottom;
+  -webkit-mask-image: radial-gradient(ellipse 62% 92% at 50% 100%, black 8%, transparent 74%);
+  mask-image: radial-gradient(ellipse 62% 92% at 50% 100%, black 8%, transparent 74%);
+  opacity: 0.6;
+}
+
+/* Étoile de champ : la taille, la couleur et le rythme sont posés en style inline. */
+.tech-star {
+  position: absolute;
+  border-radius: 999px;
+  opacity: var(--tw-min, 0.25);
+  animation: mp-twinkle var(--tw-dur, 4s) ease-in-out var(--tw-delay, 0s) infinite;
+}
+
+/* Vignette douce qui referme les bords d’une section. */
+.tech-vignette {
+  background: radial-gradient(ellipse 78% 72% at 50% 42%, transparent 34%, rgba(3, 6, 14, 0.78) 100%);
+}
+
+/* Colonne de code décorative : masque latéral pour se fondre dans le décor. */
+.tech-code-mask {
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, black 20%, transparent 82%);
+  mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, black 20%, transparent 82%);
+}
+
+.tech-code-mask-y {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 72%, transparent 100%);
+}
+
+.mask-fade-y {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 82%, transparent 100%);
+}
+
+.mask-fade-x {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+.mask-radial-center {
+  -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 78%);
+  mask-image: radial-gradient(ellipse at center, black 35%, transparent 78%);
+}
+
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+}
+
+.text-outline-light {
+  -webkit-text-stroke: 1px rgba(20, 33, 61, 0.12);
+  color: transparent;
+}
+
+.text-outline-dark {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.09);
+  color: transparent;
+}
+
+/* ─────────────────────────── Keyframes & animations ─────────────────────────── */
+
+@keyframes mp-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes mp-spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mp-spin-reverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes mp-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+@keyframes mp-pulse-soft {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.85; }
+}
+
+@keyframes mp-shimmer {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(220%); }
+}
+
+@keyframes mp-blink {
+  0%, 48% { opacity: 1; }
+  49%, 100% { opacity: 0; }
+}
+
+@keyframes mp-bar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes mp-dash {
+  to { stroke-dashoffset: -48; }
+}
+
+@keyframes mp-ping-soft {
+  0% { transform: scale(0.7); opacity: 0.75; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+@keyframes mp-pulse-node {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+@keyframes mp-scroll-hint {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(14px); opacity: 0; }
+}
+
+.anim-marquee {
+  animation: mp-marquee 44s linear infinite;
+}
+
+.anim-spin-slow {
+  animation: mp-spin-slow 70s linear infinite;
+  transform-origin: center;
+}
+
+.anim-spin-slower {
+  animation: mp-spin-reverse 110s linear infinite;
+  transform-origin: center;
+}
+
+.anim-float {
+  animation: mp-float 7s ease-in-out infinite;
+}
+
+.anim-float-delayed {
+  animation: mp-float 8.5s ease-in-out -2.5s infinite;
+}
+
+.anim-pulse-soft {
+  animation: mp-pulse-soft 4.5s ease-in-out infinite;
+}
+
+.anim-blink {
+  animation: mp-blink 1.15s steps(1) infinite;
+}
+
+.anim-dash {
+  stroke-dasharray: 6 6;
+  animation: mp-dash 2.4s linear infinite;
+}
+
+.anim-scroll-hint {
+  animation: mp-scroll-hint 2.2s ease-in-out infinite;
+}
+
+@keyframes mp-bar-anim {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: mp-bar-anim 1.1s ease-in-out infinite;
+}
+
+@keyframes mp-twinkle {
+  0%, 100% { opacity: var(--tw-min, 0.25); transform: scale(0.8); }
+  50% { opacity: var(--tw-max, 1); transform: scale(1.2); }
+}
+
+@keyframes mp-breathe {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.95; transform: scale(1.07); }
+}
+
+@keyframes mp-scan {
+  0% { transform: translateY(0); opacity: 0; }
+  12% { opacity: 0.75; }
+  88% { opacity: 0.75; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+@keyframes mp-trace {
+  to { stroke-dashoffset: -420; }
+}
+
+@keyframes mp-rise {
+  0% { transform: scaleY(0.18); opacity: 0.35; }
+  50% { transform: scaleY(1); opacity: 0.95; }
+  100% { transform: scaleY(0.18); opacity: 0.35; }
+}
+
+.anim-breathe {
+  animation: mp-breathe 10s ease-in-out infinite;
+}
+
+.anim-scan {
+  animation: mp-scan 11s linear infinite;
+}
+
+.anim-trace {
+  stroke-dasharray: 36 384;
+  animation: mp-trace 7s linear infinite;
+}
+
+.anim-node {
+  animation: mp-pulse-node 4.2s ease-in-out infinite;
+}
+
+.anim-rise {
+  transform-origin: bottom;
+  animation: mp-rise 3.4s ease-in-out infinite;
+}
+
+.group:hover .group-hover-pause,
+.anim-pause-hover:hover .anim-marquee,
+.anim-pause-hover:hover .eq-bar {
+  animation-play-state: paused;
+}
+
+/* ─────────────────────────── Article / legal prose ─────────────────────────── */
+
+.prose-mix {
+  color: #b4c2dc;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+}
+
+.prose-mix > * + * {
+  margin-top: 1.15rem;
+}
+
+.prose-mix h2 {
+  margin-top: 2.75rem;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.prose-mix h3 {
+  margin-top: 2rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.prose-mix strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.prose-mix a {
+  color: var(--color-accent-300);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(242, 147, 58, 0.55);
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
+
+.prose-mix a:hover {
+  color: var(--color-accent-200);
+}
+
+.prose-mix ul {
+  display: grid;
+  gap: 0.65rem;
+  margin-block: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.prose-mix ul li {
+  position: relative;
+  padding-left: 1.6rem;
+}
+
+.prose-mix ul li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.72em;
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--color-accent-500);
+}
+
+.prose-mix ol {
+  display: grid;
+  gap: 0.65rem;
+  margin-block: 1.25rem;
+  padding-left: 1.4rem;
+  list-style: decimal;
+}
+
+.prose-mix ol li::marker {
+  color: var(--color-accent-400);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.prose-mix blockquote {
+  border-left: 2px solid var(--color-accent-500);
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  color: var(--color-navy-100);
+  font-style: italic;
+}
+
+/* Barre de défilement discrète, accordée à la scène sombre. */
+@media (min-width: 768px) {
+  html {
+    scrollbar-color: rgba(143, 166, 206, 0.28) transparent;
+  }
+}
+
+/* ─────────────────────────── Misc ─────────────────────────── */
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+::selection {
+  background: var(--color-accent-500);
+  color: var(--color-navy-950);
+}
+
+/* Respect des préférences de mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

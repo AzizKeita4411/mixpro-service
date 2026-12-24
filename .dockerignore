@@ -1,0 +1,27 @@
+# Dépendances et artefacts de build
+node_modules
+.next
+out
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Variables d’environnement locales (les valeurs publiques se passent en --build-arg)
+.env
+.env.local
+.env.*.local
+
+# Outils et fichiers système
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+
+# Documentation et exemples sans utilité dans l’image
+README.md
+docker-compose*.yml
+playwright-report
+test-results

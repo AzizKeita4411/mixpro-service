@@ -1,0 +1,110 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  MIXPRO-SERVICE — exemple de configuration Nginx pour un VPS
+#  Site 100 % statique généré dans `out/` par `npm run build`.
+#  Ce fichier est également utilisé tel quel par le Dockerfile fourni.
+#
+#  Installation type :
+#    1. npm run build (avec les variables NEXT_PUBLIC_* souhaitées)
+#    2. copier le contenu de `out/` vers /var/www/mixpro-service
+#    3. copier ce fichier vers /etc/nginx/sites-available/mixpro-service
+#    4. certbot --nginx -d mixpro-service.com -d www.mixpro-service.com
+# ─────────────────────────────────────────────────────────────────────────────
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    charset utf-8;
+    server_tokens off;
+
+    # ── Compression ──────────────────────────────────────────────────────────
+    gzip on;
+    gzip_vary on;
+    gzip_comp_level 6;
+    gzip_min_length 1024;
+    gzip_types
+        text/plain
+        text/css
+        text/javascript
+        application/javascript
+        application/json
+        application/manifest+json
+        application/xml
+        image/svg+xml
+        font/woff2;
+
+    # ── En-têtes de sécurité ─────────────────────────────────────────────────
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()" always;
+    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+    add_header Cross-Origin-Opener-Policy "same-origin" always;
+
+    # Politique de contenu (CSP). Le site étant statique, Next.js injecte de
+    # petits scripts en ligne : 'unsafe-inline' est donc nécessaire.
+    # Si vous utilisez un autre service de formulaire que Formspree ou
+    # Web3Forms, ajoutez son domaine dans connect-src et form-action.
+    # Si vous n’utilisez pas Plausible Analytics, retirez https://plausible.io.
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://plausible.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://formspree.io https://api.web3forms.com https://plausible.io; form-action 'self' https://formspree.io https://api.web3forms.com https://wa.me; frame-src 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests" always;
+
+    # ── Routage du site statique (trailingSlash: true) ───────────────────────
+    # /expertises/kopar/  →  /expertises/kopar/index.html
+    location / {
+        try_files $uri $uri/index.html $uri.html $uri/ =404;
+    }
+
+    error_page 404 /404.html;
+
+    # ── Cache ────────────────────────────────────────────────────────────────
+    # Rappel Nginx : dès qu’un bloc `location` définit un `add_header`, il
+    # n’hérite plus des `add_header` du bloc `server`. On répète donc ici les
+    # en-têtes de sécurité indispensables (nosniff, CSP) pour ces fichiers.
+    location /_next/static/ {
+        expires 1y;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://plausible.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://formspree.io https://api.web3forms.com https://plausible.io; form-action 'self' https://formspree.io https://api.web3forms.com https://wa.me; frame-src 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests" always;
+        access_log off;
+    }
+
+    location ~* \.(?:woff2|png|jpg|jpeg|webp|avif|svg|ico)$ {
+        expires 7d;
+        add_header Cache-Control "public, max-age=604800, stale-while-revalidate=604800";
+        add_header X-Content-Type-Options "nosniff" always;
+    }
+
+    location = /robots.txt {
+        expires 1h;
+    }
+
+    location = /sitemap.xml {
+        expires 1h;
+    }
+
+    location = /manifest.webmanifest {
+        expires 1h;
+        types { } default_type application/manifest+json;
+    }
+}
+
+# ── Exemple HTTPS (généré par Certbot) ───────────────────────────────────────
+# server {
+#     listen 443 ssl http2;
+#     listen [::]:443 ssl http2;
+#     server_name mixpro-service.com www.mixpro-service.com;
+#     ssl_certificate     /etc/letsencrypt/live/mixpro-service.com/fullchain.pem;
+#     ssl_certificate_key /etc/letsencrypt/live/mixpro-service.com/privkey.pem;
+#     # … reprendre les mêmes directives que le bloc ci-dessus …
+# }
+#
+# server {
+#     listen 80;
+#     listen [::]:80;
+#     server_name mixpro-service.com www.mixpro-service.com;
+#     return 301 https://$host$request_uri;
+# }
